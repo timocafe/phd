@@ -2,6 +2,8 @@
 
 PhD thesis by **Timothée Ewart**.
 
+Official thesis record: [theses.fr/2007AIX11053](https://theses.fr/2007AIX11053).
+
 ## French edition
 
 The original French thesis is the authoritative edition. Its entry point is `main.tex`, with source chapters and assets under `French/`. The Publications appendix containing full research-paper PDFs is intentionally omitted from the compiled thesis.
