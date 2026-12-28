@@ -23,6 +23,8 @@ jobs:
           sudo apt-get install --no-install-recommends -y \
             ghostscript \
             texlive-bibtex-extra \
+            texlive-extra-utils \
+            texlive-font-utils \
             texlive-fonts-recommended \
             texlive-lang-french \
             texlive-latex-extra
