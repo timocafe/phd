@@ -14,6 +14,10 @@ make pdf
 
 The PDF is written to `French/main.pdf`.
 
+## License
+
+Original material created by Timothée Ewart is licensed under [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/). Third-party and publisher-owned material is excluded; see [LICENSE](LICENSE).
+
 ## Formatting
 
 Run `make format` to format the root entry points and TeX sources under `French/` and `English/`. Prose is wrapped at 100 columns where possible; generated figure-coordinate commands may remain longer.
