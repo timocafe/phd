@@ -1,0 +1,255 @@
+
+\chapter*{Introduction}
+\addcontentsline{toc}{chapter}{Introduction}
+\markboth{Introduction}{Introduction}
+L'avènement des microdispositifs  ou Micro-Electro-Mechanical Systems (MEMS) à permis  au
+cours des 20 dernières années un renouveau de l'étude des écoulements gazeux dans ces
+microdispositifs où la raréfaction joue une rôle prédominant.  Le développement de la
+microfluidique gazeuse a rendu plus évidentes les zones d'ombres qui subsistaient  dans la
+connaissance des milieux raréfiés. Sans entrer ici dans les détails on peut rappeler que
+les questions en suspends dans ce domaine tournent autour de la difficulté rencontrée
+dans la modélisation de l'écoulement lorsque la raréfaction devient importante et que les
+équations de conservation classiques ne sont plus utilisables. Nous n'aborderons ici
+que quelques aspects de ce problème puisque nous nous limitons à l'étude des écoulements
+isothermes stationnaires. Mais en revanche ces problèmes seront abordés sous
+un triple point de vue, théorique, numérique et expérimental ce qui permettra quelques
+recoupements intéressants. Avant de préciser les questions abordées et les résultats
+obtenus, il nous a paru nécessaire de rappeler   quelques notions fondamentales. Nous
+pensons ainsi rendre plus faciles la compréhension des problèmes posés et l'évaluation
+des améliorations apportées par ce travail.
+
+\section*{Nombre de Knudsen}
+
+L'état et les propriétés des écoulements raréfiés sont  caractérisés d'abord  par un
+nombre adimensionné appelé nombre de Knudsen :
+\begin{eqnarray}
+  Kn = \frac{ \lambda}{l}. \nonumber
+\end{eqnarray}
+$\lambda$ est le libre parcours moyen, \emph{i.e.}  la distance moyenne parcourue par une
+molécule entre deux collisions intermoléculaires,  et $l$ est une longueur
+caractéristique du microdispositif qui sera ici  la hauteur d'un microcanal ou le
+diamètre d'un microtube.
+
+On sait que ce nombre apparaît dans la forme adimensionnée de l'équation  de Boltzmann.
+Dans cette équation il indique alors l'influence relative de l'opérateur collisionel
+par rapport à celle de l'opérateur de transport : l'opérateur collisionel devient de plus
+en plus prépondérant quand $Kn \rightarrow 0$. Ce nombre est donc utilisé pour classifier
+les différents régimes d'écoulements (\cite{Beskok:2002}) qui vont du régime
+hydrodynamique continu ($Kn  < 0.01$) au régime moléculaire libre ($Kn > 10$).  Cette
+classification  est donnée sur la figure \ref{Intro01}.
+\begin{figure}[h]
+  \begin{center}
+    \begin{picture}(0,0)%
+      \epsfig{file=regime.eps}%
+    \end{picture}%
+    \setlength{\unitlength}{3947sp}%
+    %
+    \begingroup\makeatletter\ifx\SetFigFont\undefined%
+    \gdef\SetFigFont#1#2#3#4#5{%
+      \reset@font\fontsize{#1}{#2pt}%
+      \fontfamily{#3}\fontseries{#4}\fontshape{#5}%
+    \selectfont}%
+    \fi\endgroup%
+    \begin{picture}(5196,1305)(505,-1654)
+      \put(4576,-1111){\makebox(0,0)[lb]{\smash{{\SetFigFont{11}{13.2}{\rmdefault}{\mddefault}{\updefault}{\color[rgb]{0,0,0}libre}%
+      }}}}
+      \put(517,-1546){\makebox(0,0)[lb]{\smash{{\SetFigFont{11}{13.2}{\rmdefault}{\mddefault}{\updefault}{\color[rgb]{0,0,0}$Kn$}%
+      }}}}
+      \put(3203,-1654){\makebox(0,0)[lb]{\smash{{\SetFigFont{11}{13.2}{\rmdefault}{\mddefault}{\updefault}{\color[rgb]{0,0,0}0.1}%
+      }}}}
+      \put(4506,-1654){\makebox(0,0)[lb]{\smash{{\SetFigFont{11}{13.2}{\rmdefault}{\mddefault}{\updefault}{\color[rgb]{0,0,0}10}%
+      }}}}
+      \put(1901,-1636){\makebox(0,0)[lb]{\smash{{\SetFigFont{11}{13.2}{\rmdefault}{\mddefault}{\updefault}{\color[rgb]{0,0,0}0.01}%
+      }}}}
+      \put(2026,-661){\makebox(0,0)[lb]{\smash{{\SetFigFont{11}{13.2}{\rmdefault}{\mddefault}{\updefault}{\color[rgb]{0,0,0}r\'egime
+              de}%
+      }}}}
+      \put(526,-886){\makebox(0,0)[lb]{\smash{{\SetFigFont{11}{13.2}{\rmdefault}{\mddefault}{\updefault}{\color[rgb]{0,0,0}hydrodynamique}%
+      }}}}
+      \put(751,-1111){\makebox(0,0)[lb]{\smash{{\SetFigFont{11}{13.2}{\rmdefault}{\mddefault}{\updefault}{\color[rgb]{0,0,0}continu}%
+      }}}}
+      \put(751,-661){\makebox(0,0)[lb]{\smash{{\SetFigFont{11}{13.2}{\rmdefault}{\mddefault}{\updefault}{\color[rgb]{0,0,0}r\'egime}%
+      }}}}
+      \put(2026,-886){\makebox(0,0)[lb]{\smash{{\SetFigFont{11}{13.2}{\rmdefault}{\mddefault}{\updefault}{\color[rgb]{0,0,0}glissement}%
+      }}}}
+      \put(3301,-886){\makebox(0,0)[lb]{\smash{{\SetFigFont{11}{13.2}{\rmdefault}{\mddefault}{\updefault}{\color[rgb]{0,0,0}transition}%
+      }}}}
+      \put(3301,-661){\makebox(0,0)[lb]{\smash{{\SetFigFont{11}{13.2}{\rmdefault}{\mddefault}{\updefault}{\color[rgb]{0,0,0}r\'egime
+              de}%
+      }}}}
+      \put(4576,-661){\makebox(0,0)[lb]{\smash{{\SetFigFont{11}{13.2}{\rmdefault}{\mddefault}{\updefault}{\color[rgb]{0,0,0}r\'egime}%
+      }}}}
+      \put(4576,-886){\makebox(0,0)[lb]{\smash{{\SetFigFont{11}{13.2}{\rmdefault}{\mddefault}{\updefault}{\color[rgb]{0,0,0}mol\'eculaire}%
+      }}}}
+    \end{picture}%
+    \caption{Classifications des régimes d'écoulements en fonction du nombre de Knudsen.
+    \label{Intro01}}
+  \end{center}
+\end{figure}
+Comme toutes les classifications, celle-ci est sujette à discussion et comporte une part
+d'arbitraire; les valeurs limites
+des différents domaines apparaissant sur la figure doivent être interprétées comme des
+ordres de grandeurs
+car la transition d'un régime à un autre
+(\emph{e.g.} continu/glissement)  n'est pas brutale mais progressive. Nous verrons dans
+un prochain chapitre que
+le traitement théorique de ces régimes d'écoulements se fait soit par une approche
+continue incluant des conditions
+limites propres au régime  de glissement, soit par une approche cinétique pour les régimes
+transitionnel et moléculaire libre. L'ensemble de ces modélisations théoriques dépendent
+aussi  de l'interaction gaz paroi,
+%ainsi qu'un bibliographie sur le thème seront expliciter dans le chapitre \ref{chapitretheorie}.
+que nous traduirons par des rebonds des particules sur les surfaces solides dans la simulation DSMC.
+
+\section*{Interaction gaz/paroi}
+L'interaction des molécules avec la paroi joue un rôle très important lorsque la
+raréfaction augmente. Dans ces conditions
+l'influence relative des collisions molécules / molécules décroît  devant celle des
+rebonds des molécules à la paroi : en effet le nombre des premières
+décroît plus vite que celui des secondes et l'influence de la surface sur le comportement
+de l'écoulement augmente.
+L'étude de l'interaction gaz / paroi traduite par les rebonds sera détaillée dans le
+chapitre  \ref{chapitretheorie}. Néanmoins
+quelques aspects de   ce phénomène sont illustrés  ici sur la figure \ref{Intro02}, qui
+montre le rebond
+d'une particule sur une paroi dans deux cas extrêmes :
+\begin{enumerate}
+  \item Sur la figure \ref{Intro02}a, après la réflexion la température de la particule
+    est identique à celle d'avant la collision. Il n'y a pas
+    d'échange d'énergie entre la particule et la paroi : l'accommodation est nulle et la
+    réflexion est dite spéculaire.
+  \item Sur la figure \ref{Intro02}b, après la réflexion la direction et le module de la
+    vitesse de la particule réfléchie prennent place dans une distribution
+    maxwellienne à la température de la paroi, centrée sur la vitesse de cette paroi :
+    les deux entités collisionnelles ont échangé de l'énergie: ici l'accommodation est
+    dite totale et la réflexion diffuse.
+\end{enumerate}
+
+\begin{figure}
+  \begin{center}
+    \begin{picture}(0,0)%
+      \epsfig{file=rebond.eps}%
+    \end{picture}%
+    \setlength{\unitlength}{3947sp}%
+    %
+    \begingroup\makeatletter\ifx\SetFigFont\undefined%
+    \gdef\SetFigFont#1#2#3#4#5{%
+      \reset@font\fontsize{#1}{#2pt}%
+      \fontfamily{#3}\fontseries{#4}\fontshape{#5}%
+    \selectfont}%
+    \fi\endgroup%
+    \begin{picture}(5430,2073)(583,-1615)
+      \put(4726,-661){\makebox(0,0)[lb]{\smash{{\SetFigFont{12}{14.4}{\rmdefault}{\mddefault}{\updefault}{\color[rgb]{0,0,0}\textbf{\^{n}}}%
+      }}}}
+      \put(1051,-1561){\makebox(0,0)[lb]{\smash{{\SetFigFont{12}{14.4}{\rmdefault}{\mddefault}{\updefault}{\color[rgb]{0,0,0}r\'eflexion
+              sp\'eculaire}%
+      }}}}
+      \put(4201,-1561){\makebox(0,0)[lb]{\smash{{\SetFigFont{12}{14.4}{\rmdefault}{\mddefault}{\updefault}{\color[rgb]{0,0,0}r\'eflexion
+              diffuse}%
+      }}}}
+      \put(601,-286){\makebox(0,0)[lb]{\smash{{\SetFigFont{12}{14.4}{\rmdefault}{\mddefault}{\updefault}{\color[rgb]{0,0,0}(1)}%
+      }}}}
+      \put(2701,-286){\makebox(0,0)[lb]{\smash{{\SetFigFont{12}{14.4}{\rmdefault}{\mddefault}{\updefault}{\color[rgb]{0,0,0}(2)}%
+      }}}}
+      \put(3601,-286){\makebox(0,0)[lb]{\smash{{\SetFigFont{12}{14.4}{\rmdefault}{\mddefault}{\updefault}{\color[rgb]{0,0,0}(1)}%
+      }}}}
+      \put(5401,
+      14){\makebox(0,0)[lb]{\smash{{\SetFigFont{12}{14.4}{\rmdefault}{\mddefault}{\updefault}{\color[rgb]{0,0,0}(2)}%
+      }}}}
+      \put(601,314){\makebox(0,0)[lb]{\smash{{\SetFigFont{12}{14.4}{\rmdefault}{\mddefault}{\updefault}{\color[rgb]{0,0,0}a)}%
+    }}}}
+    \put(3601,314){\makebox(0,0)[lb]{\smash{{\SetFigFont{12}{14.4}{\rmdefault}{\mddefault}{\updefault}{\color[rgb]{0,0,0}b)}%
+  }}}}
+  \put(1751,-661){\makebox(0,0)[lb]{\smash{{\SetFigFont{12}{14.4}{\rmdefault}{\mddefault}{\updefault}{\color[rgb]{0,0,0}\textbf{\^{n}}}%
+  }}}}
+\end{picture}%
+\caption{Réflexion spéculaire ou difffuse d'une particule sur une paroi. \label{Intro02}}
+\end{center}
+\end{figure}
+
+En fait nous utilisons dans ce mémoire, une loi de réflexion de Maxwell qui exprime un
+flux de particules réfléchies compris
+entre ces deux cas extrêmes. Cette loi d'interaction que Maxwell a choisie sur des bases
+phénoménologiques
+exprime  qu'une proportion $\alpha$ des particules  est réfléchie de façon diffuse, et
+une proportion  $(1-\alpha)$  de façon spéculaire : $\alpha$ est alors
+appelé coefficient d'accommodation. La définition exacte ainsi que l'interprétation de ce
+coefficient seront données
+dans le chapitre \ref{chapitretheorie}. Par ailleurs nous évoquerons aussi les limites de
+cette loi qui reste pourtant la plus utilisée pour exprimer les conditions limites
+cinétiques de paroi.
+
+\section*{Etapes et objectifs de notre recherche}
+
+L'étude expérimentale des écoulements isothermes en microconduits concerne
+essentiellement  des mesures de débits. Il s'agit en effet de la grandeur macroscopique
+la plus facile à atteindre. On constate pourtant que ces mesures sont assez rares et
+rarement très précises dès lors que l'on s'intéresse à une large gamme de nombres
+de Knudsen comme on le fait ici. Ainsi en microcanaux, au cours des cinquante dernières
+années on ne compte qu'une seule étude de ce type (\cite{Porodonov:1974}).
+De plus cette étude ne concerne pas le type de conditions de pression auxquelles on va
+s'intéresser ici. Dans les microtubes les travaux expérimentaux
+sont à peine plus nombreux (\cite{Dong:1956}, \cite{Porodnov:1979},  \cite{Tison:1993}),
+mais là encore les conditions expérimentales  ne correspondent pas à celles que nous nous fixons
+et sur lesquelles nous reviendrons plus loin. De plus ces mesures concernent rarement un
+seul conduit mais plutôt un paquet de microtubes montés en parallèles
+pour lesquels on estime un diamètre moyen.
+
+Compte tenu de l'état de l'art dans ce domaine, nous avons choisi d'explorer
+systéma-tiquement les débits en microtubes et en microcanaux dans une large gamme de Knudsen
+en recherchant une bonne précision et des conditions expérimentales (entrée/sortie) qui
+facilitent la modélisation. Dans le chapitre  \ref{chapitreexp}, on présente un banc de mesure
+qui a permis de mettre en oeuvre une méthode partiellement nouvelle, basée sur la mesure
+d'une faible variation de pression des réservoirs pendant l'expérience. On a pu
+ainsi augmenter significativement la précision des mesures et enrichir leurs
+interprétations. La validation de cette nouvelle méthode  ainsi que la description
+détaillée des conditions
+expérimentales figurent aussi dans le chapitre \ref{chapitreexp}.
+
+%Pour pourvoir étudier les écoulements microscopiques la premières de choses à faire et
+% de développer un banc de mesure adapté et performant.
+%Ce banc de mesure sera destiné à mesurer uniquement des débits massiques dans des
+% microtubes et microcanaux. Plutôt que de rechercher à reproduire une méthode utilisée
+% dans la littérature, nous avons préférer développer notre propre outil de mesure basé
+% sur l'évolution temporelle de la pression dans les réservoirs. La méthode de mesure et
+% les conditions expérimentales seront présentées dans le chapitre \ref{chapitreexp}.
+
+La deuxième partie, importante, de cette recherche est présentée dans le chapitre
+\ref{ChapitreDSMC}. Elle porte sur la mise au point d'une simulation numérique dans les
+microcanaux, basée sur la méthode de Monte Carlo.  Cette simulation est réalisée avec
+l'aide des principes de la programmation orientée objet. Ces principes nous ont permis de
+faciliter l'introduction de nouveaux concepts parmi lesquels : le traitement des
+conditions limites par création de réservoirs, la représentativité variable de la
+particule de simulation, et surtout la mise en place d'une fonction \guillemotleft
+zoom\guillemotright \, qui associée à la représentativité variable nous permettra une
+meilleur obtention des valeurs macroscopiques de l'écoulement  en certains points du
+microcanal.  D'une manière générale  ces innovations permettent  d'améliorer l'efficacité du calcul.
+
+La troisième partie de cette étude, présentée dans le chapitre \ref{chapitreres}, est
+basée sur l'analyse des résultats obtenus  dans les microtubes. Nous avons conduit cette
+analyse en nous  appuyant sur les rappels de modélisations préalablement  exposés dans le
+chapitre \ref{chapitretheorie}. Dans ce chapitre  \ref{chapitreres}, nous nous sommes
+notamment  intéressés à la délimitation du régime de glissement
+avec des conditions limites du premier ou du second ordre ainsi qu'à la détermination des
+valeurs expérimentales du coefficient d'accommodation dans le cadre de la  loi de
+réflexion de Maxwell.
+Cette étude a été  menée dans des microtubes de différents diamètres, en vue d'évaluer
+aussi l'influence de la courbure. Enfin l'obtention de résultats dans le régime
+transitionnel et moléculaire libre  a permis une comparaison avec les rares modèles
+cinétiques existant dans ces domaines et d'en tirer quelques conclusions.
+
+Enfin, la quatrième partie  exposée dans le chapitre \ref{chapitreres2} est  consacrée,
+quand à elle,  à l'étude des écoulements  en microcanal.
+Ici  encore l'étude est focalisée sur le domaine de  validité  du régime continu assorti
+de conditions limites de différents types suivant  le nombre
+de Knudsen et sur la comparaison de différents modèles cinétiques sur l'ensemble des
+régimes d'écoulements.
+Mais de plus, dans ce chapitre, nous avons appliqué la méthode de  calcul de Monte Carlo
+exposée dans le chapitre \ref{ChapitreDSMC}.
+Ainsi nous  avons comparé  nos débits expérimentaux    aux résultats de cette  simulation
+sur l'ensemble des régimes d'écoulements.
+Enfin cette méthode de simulation directe a été appliquée pour déterminer les profils de
+vitesse dans une section du microcanal \emph{i.e.}
+pour explorer un domaine  où il n'existe pas  de résultats expérimentaux; mais nous avons
+pu comparer les résultats de notre simulation dans ce domaine
+avec  d'autres modèles  théoriques, y compris avec le modèle continu en régime de glissement.

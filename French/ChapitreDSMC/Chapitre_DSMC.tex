@@ -1,0 +1,1440 @@
+%\documentclass[oneside,11pt]{Classes/CUEDthesisPSnPDF}
+%\usepackage{graphicx}
+%\usepackage{graphics}
+%\usepackage[psfrag]{xfigfrag}
+%\usepackage{amsfonts}
+%\usepackage{epstopdf}
+%\usepackage{epsfig}
+%\usepackage{color}
+%\usepackage{latexsym}
+%\usepackage{amsmath}
+%\usepackage[frenchb]{babel}
+%\usepackage[applemac]{inputenc}
+%\begin{document}
+%\graphicspath{ChapitreDSMC_Figs}
+\chapter{Monte Carlo}
+\label{ChapitreDSMC}
+\section{Direct Simulation Monte Carlo}
+C'est à l'occasion de la mise au point de l'arme atomique qu'est apparue l'utilisation
+des nombres aléatoires  dans la simulation numérique des phénomènes physiques.
+Depuis, l'utilisation de ces nombres  s'est développée dans plusieurs domaines de la
+physique des supra conducteurs  jusqu'aux gaz raréfiés.
+Dans ce dernier domaine, la méthode de Monte Carlo a  d'abord été utilisée pour les
+problèmes  de rentrées atmosphériques des engins spatiaux et plus récemment
+dans les écoulements microfluidiques subsoniques.
+
+Par abus de langage,  toutes les techniques qui ont  recours aux tirages aléatoires sont
+dénommées méthode de Monte Carlo en référence au fameux casino situé dans cette ville.
+
+\subsection{Réflexions sur la  méthode DSMC }
+Les propriétés macroscopiques des gaz dilués peuvent être décrites en faisant quelques
+hypothèses simples sur le mouvement des molécules du gaz :
+\begin{itemize}
+  \item  Les molécules ne subissent que des collisions élastiques binaires, ce qui
+    résulte de la faible densité du gaz.
+  \item  La durée du choc est très petite devant le temps moyen entre deux collisions.
+    C'est à la fois, la conséquence de la courte portée des interactions moléculaires et
+    des valeurs les plus probables des vitesses d'agitation thermique des molécules aux
+    températures usuelles. On considèrera donc des chocs comme instantanés.
+  \item  Entre les chocs, chaque molécule évolue indépendamment de ses voisines, animée
+    d'un mouvement rectiligne uniforme. C'est l'hypothèse du chaos moléculaire.
+\end{itemize}
+Pour résumer, dans un gaz dilué, la trajectoire de chaque molécule est une succession de
+lignes droites brisées qui s'inscrivent entre les parois du dispositif contenant le gaz.
+Par conséquent, pour décrire complètement le mouvement d'une molécule, il suffit de connaître :
+\begin{itemize}
+  \item  Sa position et sa vitesse initiale dans le gaz.
+  \item  La façon dont deux molécules se comportent pendant un choc.
+  \item  La manière dont elle rebondit sur les parois.
+\end{itemize}
+Exposé ainsi le problème paraît très simple, mais il est rigoureusement impossible de le
+résoudre exactement, car, même dans les faibles volumes considérés en micro fluidique le
+nombre de molécules emprisonnées dans le dispositif expérimental est bien trop grand pour
+les capacités de calcul des ordinateurs.
+On peut noter aussi, que du point de vue  expérimental, on se contente  de mesurer des
+quantités moyennes qualifiées de macroscopiques comme la pression, la température, le
+flux de chaleur, le débit, la vitesse de l'écoulement … Au niveau théorique on va
+transformer un problème discret et déterministe en un problème probabiliste continu qui
+conduit, dans le cadre des hypothèses énoncées plus haut, à l'établissement de l'équation
+de Boltzmann.
+Par nature, le traitement informatique n'opère que sur des quantités discrètes. C'est
+pourquoi la résolution numérique des problèmes aux dérivées partielles utilise des
+maillages de l'espace et des pas de temps (différences finies ou éléments finis).  Face à
+la très grande complexité de la résolution de l'équation de Boltzmann différentes
+stratégies sont possibles. On peut d'abord considérer les équations macroscopiques  de
+transfert déduites de l'équation de Boltzmann à partir des moments des invariants
+collisionnels. Ces équations correspondent aux équations de conservation de la mécaniques
+des fluides et décrivent l'évolution des paramètres de la particule fluide. Toutefois
+cette démarche nécessite l'introduction de relation de fermeture (ou une connaissance de
+solutions approchées de l'équation de Boltzmann) pour expliciter les coefficients de
+transports. Or cette connaissance explicite n'existe quand régime hydrodynamique ou en
+régime de glissement (équations NS). En régime transitionnel ou moléculaire libre on ne
+peut éviter l'approche cinétique. Pour alléger le traitement numérique de cette approche
+cinétique, il existe des modèles discrétisant l'espace des  vitesses (et les positions).
+Ces modèles s'apparentent ainsi aux modèles de gaz sur réseau voire aux automates
+cellulaires (\cite{Gardner:1970}).
+
+Dans le milieu des années 70, \cite{Bird:1994} propose de revenir au problème du
+mouvement des molécules. Il donne des algorithmes qui permettent de traiter ce mouvement
+d'une manière probabiliste. Puisqu'il est hors de question de décrire le mouvement de
+toute les molécules du gaz. On étudie simplement, à la manière de ce qui se fait dans les
+sondages d'opinion, le mouvement d'un nombre réduit de particules test. D'autre part, les
+collisions de ces particules test entre elles ne sont pas traitées de manière exacte mais
+de manière statistique à partir de la connaissance de la section efficace de diffusion
+qui est liée à la densité de  probabilité pour que la particule réduite dans le repère de
+centre masse reparte, après le choc, dans une direction donnée. Pour fixer les idées,
+imaginons que les molécules soient représentées par des sphères dures, la collision de
+deux molécules en mécanique classique se traite exactement en fonction du paramètre
+d'impact. Cette notion de paramètre d'impact \footnote{Du point de vue pratique, il n'est
+  pas sûr que la précision des représentation des nombres en virgule flottante assure une
+  précision suffisante pour déterminer le paramètre d'impact qui est de l'ordre de la
+taille de la molécule.} n'est pas ici complètement pertinente pour des particules test
+qui représentent chacune un grand nombre de molécules auxquelles il est difficile
+d'attribuer le même   paramètre d'impact. Néanmoins, en moyenne, ces collisions
+conduiront à  des distributions de vitesses de sortie conformes à celles prévues par
+l'utilisation de la section efficace de  de diffusion dans la cinétique des molécules réelles.
+
+\subsection{Objectif de la simulation}
+L'objectif principal de notre simulation est de calculer des paramètres macroscopiques
+caractéristiques des écoulements (notamment en régime transitionnel et proche moléculaire
+libre) dans les microtubes et les microcanaux. La question que l'on peut se poser est :
+pourquoi élaborer son propre programme alors qu'il existe de nombreux logiciels
+commerciaux ou universitaires qui permettent de traiter de nombreux problèmes de DSMC. En
+fait ces logiciels sont généralement de très gros codes qui ont pour but de simuler, les
+entrées d'engins spatiaux dans des atmosphères raréfiés \cite{Dietrich:1996}. Pour les
+problèmes que nous voulons traiter (calcul des débits massiques, des  profils
+de vitesses $\ldots$ dans les microtubes et les microcanaux) ils ne sont pas adaptés car
+ils traitent d'écoulements largement supersoniques  \cite{Dietrich:1996}, \cite{Wu:2001},
+alors  que les notres ont des vitesses de quelques mètres par seconde. Il nous faut donc
+réduire drastiquement le bruit statistique en multipliant le nombre de particules test
+(\emph{i.e.} de simulation) dans chaque cellule (jusqu'à 100000 \cite{Sun:2002}) et par
+conséquent diminuer le nombre de cellules.
+De plus dans les problèmes de microfluidique les conditions d'entrées et de sorties
+tournent autour de la détermination de conditions de flux. Alors que dans les problèmes
+de rentrée atmosphérique les conditions amont loin de la paroi (où la vitesse du gaz est
+l'opposée de celle de l'engin) sont parfaitement connues.
+
+Enfin, comme de plus nous voulons  gérer un grand nombre de particules, notre code doit
+être capable de fonctionner en parallèle  sur les machines en réseau multi-processeurs
+de notre laboratoire. Toutes ces exigences nous ont dissuadé d'utiliser le  code
+commercial de \cite{Bird:1994} comme l'ont fait \cite{Xue:2000}, \cite{Wang:2004} et ont
+rendu, selon nous, nécessaire  la conception de notre propre logiciel.
+
+Ce logiciel doit être sûr et facilement évolutif pour être en adéquation permanente avec
+nos besoins qui changent en fonction du développement de notre recherche. Cet outil sera
+programmé suivant les principes de la programmation orientée objet. En effet, elle permet
+la réutilisation des codes, \emph{i.e.} son caractère évolutif, par la mise en oeuvre de
+l'héritage et du polymorphisme. De plus l'encapsulation des données et des fonctions
+sensibles accroît la sécurité du  logiciel. A notre connaissance, il n'existe qu'un seul
+programme de DSMC basé sur ces principes celui de \cite{Dietrich:1996}.
+
+\section{DSMC et programmation orientée objet }
+La programmation orientée objet (POD) a permis de faire progresser la fiabilité, la
+maintenance et le caractère évolutif des logiciels dans de nombreux domaines.
+Traditionnellement, depuis \cite{Bird:1994} , les programmes de DSMC sont écrits en
+Fortran. Nous allons voir ici ce que peut apporter la POO dans ce type programme
+lorsqu'il est écrit en C++ \cite{Stroustrup:1991} et \cite{Milewski:2001}.
+Penser objet, c'est d'abord analyser les constituants de notre problème, leurs
+comportements et leurs interactions. Cette analyse nous guidera dans la conception des
+classes à partir desquelles nous fabriquerons les objets qui simuleront de manière
+correcte et efficace les propriétés physiques d'un système expérimental ou d'un modèle.
+\subsection{Les particules tests}
+Il s'agit tout d'abord de décrire le mouvement des particules test, donc de connaître
+leurs positions et leurs vitesses. Les positions changent à chaque pas de temps en
+fonction de la vitesse. En fin de pas de temps les vitesses changent sous l'effet des
+collisions conformement au modèle de section efficace que l'on adopte. Pour cela, il faut
+des données supplémentaires qui sont caractéristiques des espèces moléculaires
+représentées par les particules tests comme la masse, le rayon, l'exposant de la loi de
+puissance qui décrit l'interaction en fonction de la température  et que l'on peut relier
+simplement à la viscosité, au moins en régime continu,  (modèle VHS)  \cite{Bird:1994}.
+% \footnote{ Penser aux paramètres pour le VSS} .
+Si on étudie des espèces moléculaires qui ont une structure interne (diatomique par
+exemple), il faut encore d'autres données pour décrire les modes internes (vibrations,
+rotations), leurs couplages et leur effets sur la dynamique de la collision.
+Par conséquent, chaque particule test sera caractérisée par ses vecteurs position et
+vitesse ainsi que par les propriétés physiques de son espèce \footnote{Ce sont ces
+  caractéristiques qui se traduiront en données membres de la classe décrivant les objets
+particules test.}.
+\subsection{Les parois}
+Pour déterminer complètement le mouvement des particules test, il faut connaître la
+manière dont elles rebondissent sur les parois du dispositif. Différents opérateurs
+kernels peuvent être employés pour traiter les rebonds sur différents types de parois
+imperméables :  parois parfaitement diffuses, purement spéculaires, parois à réflexion
+Maxwellienne isotropes  (\cite{Maxwell:1878}), réflexion de type Cercignani-Lampis
+(\cite{Cercignani:1971}), ou  réflexions anisotropes Dadzie-Méolans (\cite{Kokou:2004},
+\cite{Meo:2005}).  Ces opérateurs représentent une probabilité permettant de  relier le
+flux de molécules réfléchies  par la paroi au flux de molécules incidentes. Dans
+l'approche DSMC, il faut traduire tout  cela en terme  de probabilité :  notamment la
+probabilité pour les molécules de quitter la paroi dans une direction donnée avec une
+vitesse donnée \footnote{Compte tenu des caractéristiques de la particule incidente}.
+Pour garder le maximum de flexibilité au programme, les objets parois sont mis en œuvre a
+travers une hiérarchie de classes en utilisant le mécanisme des fonctions virtuelles.
+\subsection{Les cellules}
+Une fois le mouvement des particules test déterminé, il faut être capable de calculer des
+valeurs moyennes comme des pressions, des températures, des flux thermiques, des vitesses
+d'écoulement, des débits \dots \, Dans le cadre de l'hypothèse des milieux continus ces
+quantités apparaissent comme des champs scalaires, vectoriels ou tensoriels dépendant du
+temps, reliées entre eux par des équations intégro-différentielles. Les propriétés de
+symétrie permettent d'envisager des solutions de dimension réduite plus facile à trouver.
+Dans un problème de DSMC, l'évaluation des valeurs moyennes des propriétés moléculaires
+est dévolue aux cellules. Pour que les valeurs moyennes ne soient pas trop fluctuantes,
+il faut un nombre suffisant de particules test par cellules \footnote{Ce nombre dépend du
+  cas physique étudié, de quelques dizaines pour un écoulement supersonique à quelques
+milliers pour un écoulement subsonique microfluidique} . C'est donc la précision
+souhaitée sur  ses valeurs moyennes que va dépendre le temps de calcul. Pour caractériser
+une cellule, il faudra, bien sûr, des données géométriques de position et de
+dimensionnement mais aussi la donnée du nombre de molécules que représente, dans chaque
+cellule, une particule test. La donnée de ce nombre permet de comparer les valeurs
+moyennes calculées sur les particules test aux quantités physiquement mesurables.
+\subsection{Les sous cellules}
+\label{souscellparph}
+Comment peut on relier les particules test au cellules ? Il faut analyser  pour cela la
+manière dont sont traitées les collisions entre particules test. Comme le traitement des
+collisions est séparé  du mouvement, il faut choisir  un pas de temps qui est petit
+devant le temps moyen entre deux collisions pour ne pas introduire un biais trop
+important. Du point de vue algorithmique, nous verrons dans le paragraphe \ref{paraphcol}
+que le problème des collisions qui est normalement de complexité $N^2$, peut se réduire à
+un problème de complexité $N$.  Cet algorithme ne met pas en jeu les positions relatives
+des particules. Mais cette insuffisance
+n'est pas très grave si les collisions s'effectuent dans un volume réduit c'est pourquoi,
+pour accroître la pertinence de la simulation, on divise les cellules en sous cellules de
+taille convenable et c'est au sein d'une même sous-cellule que seront traitées les
+collisions. Ce sont donc les sous cellules qui stockeront les particules tests.
+\subsection{La classe de simulation}
+La précédente analyse du rôle respectif des cellules et sous-cellules permet de
+comprendre la façon dont doit se faire le découpage  de l'espace contenu dans le
+dispositif à simuler. La taille et le nombre de cellules sont déterminés par la nature de
+la propriété physique que l'on veut étudier. Par exemple, quand on étudie le débit
+massique \footnote{Il s'agit de l'unique  quantité qui soit pour l'instant directement
+accessible dans nos expériences} du gaz dans un micro-canal, celui-ci peut être décrit
+par une seule cellule puisque, en régime permanent, cette quantité est conservée à
+travers toutes les sections du tube. Par contre pour ce même microcanal, si l'on veut
+déterminer comment se comporte
+la pression le long de l'axe du tube, nous découperons le conduit suivant ses sections
+droites en cellules équidistantes si nous pressentons que le gradient de pression est
+constant ou quasi constant. Si nous voulons ensuite déterminer le profil transversal de
+la vitesse de l'écoulement  parallèle à l'axe, nous subdiviserons les cellules
+précédentes suivant la hauteur du microcanal.
+
+D'autre part le découpage en sous-cellules, qui ne sert qu'à traiter de la manière la
+plus réaliste possible, les collisions des particules test, doit être basé sur un rapport
+adéquat entre le pas de temps et le temps moyen entre collision (courament 1/20).
+Le rôle de la classe simulation sera de traduire cette analyse en programme en organisant
+l'interactions des briques élémentaires que nous avons décrites dans les paragraphes
+précédents. Cette classe connaît donc la géométrie du problème à résoudre et les
+quantités dont on veut déterminer les valeurs moyennes. Cela signifie que c'est elle qui
+fixe la manière dont les cellules et les sous-cellules sont réparties dans l'espace.
+C'est elle qui gère le mouvement des particules test, y compris les rebonds sur les
+parois, qui ont lieu durant le pas de temps. A la fin du pas de temps, elle indique, en
+fonction de la position de la particule, à quelle cellule et sous cellule elle va
+appartenir. Elle s'occupe du reclassement des particules en fonction de cette information
+et finalement elle gère les collisions. En cas  de parallèlisation du code, elle gère
+aussi les échanges de particules test entre les processeurs.
+
+%\subsection{Les objets et la géométrie de la simulation}
+%Maintenant que nous avons décrit l'ensemble des objets utilisés dans  la simulation.
+% Nous allons voir leur hiérarchie, leur organisation vis à vis de la géométrie
+%du système étudié.  La géométrie du système est composée de deux réservoirs reliés par
+% un microsystème.
+%La géométrie des réservoirs dépendent du microsystème:  un parallélépipède rectangle
+% pour un microcanal ouun tube pour un microtube. Dans les deux
+%cas la taille caractéristique des réservoirs est plus grande que celle du
+% microdispositif.  La raison et la discussion sur  la présence des réservoirs
+%seront expliquées dans la section \ref{reservoir}. Les réservoirs tout comme le
+% microdispositif sont divisés en cellule.
+%Le nombre de cellule a été fixé à 32, 4 cellules pour le réservoir d'entrée et de
+% sortie, et 24 cellules pour le microdispositif, chaque cellule est subdivisée
+%en 32 sous cellules dans les réservoirs et 16 sous cellules dans le microdispositif.
+% Nous verons par la suite (section \ref{repmul}) que le nombre ainsi que l'orientation
+%des cellules et des sous cellules dépend du type de résultats recherchés (débit massique
+% ou profil de vitesse). Plus généralement, nous nous intéresserons à la détermination du
+% débit massique, et dans ce cas une géométrie subdivisée par 32 cellules est suffisant.
+% Les parois des cellules seront soit élastique soit maxwellien en fonction du problème.
+
+\section{Problèmes liés à la mise en oeuvre du programme}
+Nous avons maintenant une idée claire des objectifs que doit atteindre notre programme.
+Il s'agit maintenant d'envisager les moyens qui vont permettre d'optimiser l'utilisation
+de la mémoire et le temps de calcul.
+\subsection{Utilisation de pointeurs}
+Chaque particule test doit connaître les propriétés de l'espèce moléculaire à laquelle
+elle appartient. Le nombre d'espèce est bien plus petit que le nombre de particules test
+puisque un échantillon représentatif de notre problème doit avoir un nombre suffisant de
+particules test par espèce. Pour économiser de la mémoire chaque particule test connaîtra
+son espèce par l'adresse (pointeur) de la zone mémoire où sont stockées les valeurs
+numériques caractéristiques.
+Pour les propriétés des espèces moléculaires, chaque classe de simulation permettant de
+générer des objets pour chaque processeur est caractérisée par un tableau de pointeurs
+sur les données caractéristiques des espèces moléculaires à considérer.
+Pour gagner du temps, et ne pas encombrer inutilement la mémoire de l'ordinateur hôte par
+des réservations mémoires  impliquant des  tableaux de taille abusive, pour mettre en jeu
+chaque fois qu'il est utile le mécanisme des fonctions virtuelles, les objets dont nous
+aurons besoin seront manipulés uniquement à partir de leurs adresses obtenues par
+allocation dynamique de mémoire et stockées dans des variables pointeurs \footnote{ Des
+  langages comme C\# ou Java font cela tout naturellement. Cependant, ils ralentissent
+  l'exécution du programme puisque celui-ci s'exécute a travers le CLR ou la machine
+virtuelle Java.}. La seule exception à cette règle se trouve au niveau de  la gestion des
+échanges d'informations entre processeurs en cas de programmation parallèle; car chaque
+processeur ne peut travailler que dans son propre \guillemotleft espace
+d'adressage\guillemotright \, même si la mémoire est partagée. L'échange s'effectue alors
+sur les données membres des particules (positions,vitesses) avec l'aide d'API
+(Application Programming Interface) MPI (Message Passing Interface) qui permettent la
+synchronisation
+et la communication des différents processeurs.
+
+\subsection{Tableaux ou listes }
+Tableaux et listes sont des objets dynamiques dans lesquels on peut ranger différentes
+sortes d'objet élémentaires; ici la plupart du temps ces objets élémentaires
+seront des pointeurs. Précisons  que les tableaux et les listes dont nous allons parler
+sont des containers, \guillemotleft vector\guillemotright \, pour les tableaux ou
+\guillemotleft  list\guillemotright \, pour les listes, qui appartiennent à la STL
+(Standard Template Library)  livrée avec tout compilateur C++ \cite{Milewski:2001}. Le
+choix du mode de stockage   des poiteurs d'objets élémentaires dans des tableaux ou dans
+des  listes dépend de la nature du problème. Lorsqu'il s'agit de ranger des pointeurs sur
+objet de type particule              il est préférable d'utiliser des listes qui
+permettent de gérer de manière simple l'adjonction ou la suppression d'éléments.  On
+évite  ainsi les coûts induits par les remaniements de tableaux que provoqueraient les
+mouvements des particules test lors des changements de sous-cellules.
+Néanmoins, il est  plus difficile de retrouver un élément dans une liste que dans un
+tableau. Pour remédier à ce problème en opère de la manière suivante : a chaque pas de
+temps la liste des pointeurs sur objet de type particule contenue dans chaque sous
+cellule est parcourue d'un bout
+à l'autre : à chaque itération que l'on effectue sur les pointeurs de la liste  l'adresse
+de la particule
+correspondante est ôtée de la liste,  sa nouvelle position est calculée (rebond(s)
+compris), la cellule et la sous-cellule de destination sont déterminées et l'adresse de
+cette particule test est stockée en début de la liste de destination. Cette façon de
+faire n'est pas pénalisante puisque le temps d'exécution est proportionnel à la taille de
+la liste de départ exactement comme le serait le temps de parcourt séquentiel des
+éléments d'un tableau. On réalise ici que les l'utilisation des pointeurs sur objet dans
+le cadre de liste  permet d'exploiter à fond l'avantage que constitue la manipulation des
+objets à partir de leur adresse :
+nous transportons ainsi d'une liste à l'autre la seule adresse de la zone mémoire où est contenue
+l'information concernant la particule test; nous n'avons pas à procéder au transport du
+contenu de l'information elle même.
+
+Par contre quand on doit gérer un nombre fixe d'éléments, ce qui le cas pour les cellules
+et au sein d'une cellule pour  les sous-cellules, il est  alors plus économique
+d'utiliser des tableaux. Ainsi la classe de  simulation utilisera un alors  tableau de
+pointeurs sur cellules et la classe cellule utilisera un tableau de pointeurs sur sous-cellules.
+
+\subsection{Calcul parallèle}
+\label{parallele}
+Le moyen le plus direct pour diminuer le temps de calcul est d'effectuer un calcul
+parallèle  en sollicitant un nombre plus ou moins important de processeurs. Mettre en oeuvre
+une parallèlisation dans un code DSMC  n'est pas une chose aisée, car contrairement  à
+ce qui ce passe pour un code aux différences ou aux éléments finis, la quantité
+d'éléments à transmettre et la destination sont différentes à chaque pas de temps.
+
+La géométrie du système est découpée en plusieurs tranches,  et chaque tranche  est gérée
+par un  processeur différent. Le processeur doit être capable de gérer l'ensemble des
+particules lui appartenant durant un pas de temps même si elles quittent leur domaine
+spatiale d'origine. Si une particule quitte
+son domaine initial à l'issu du pas temps, le processeur doit être capable de l'envoyer
+au voisin approprié.
+
+Les librairies utilisées pour le calcul parallèle (MPI 1.1) ne sont pas adaptées à
+l'utilisation des pointeurs car l'allocation dynamique de mémoire est impossible entre
+processeurs.  Une particule ne peut pas être échangée entre processeur par un simple
+échange de pointeurs. L'échange doit donc être fait par l'intermédiaire  d'une structure
+MPI permettant de transférer les données elles mêmes :
+or ce choix est très coûteux en bande passante et en  temps de calcul \cite{Aoyama:1999}.
+En effet la taille d'un pointeur sur une particule est de 8 octets \footnote{Les
+  pointeurs sur particule sont soit codés sur 8 octets si l'on génère un exécutable en 64
+bit où 4 octets si l'exécutable est en 32 bit.} , tandis que l'échange d'une particule nécessite
+au minimum six \texttt{double} pour la position et la vitesse ($x,y,z,v_x,v_y,v_z$) qui
+sont codés chacun sur huit octets et deux  \texttt{unsigned short in}t codés chacun sur 4
+octets pour l'indexation finale de la particule dans la  cellule et la sous cellule.
+Finalement, l'échange d'une seule particule par une structure  MPI nécessite  56 octets contre
+8 pour un échange de pointeur. Ainsi, l'échange d'une molécule entre 2 processeurs
+demandent 7 fois plus de temps que le déplacement une particule dans le domaine d'un même
+processeur.
+De plus, ce temps ne prend pas en compte le temps nécessaire pour la suppression la
+particule de son domaine d'origine et sa reconstruction dans son nouveau domaine.
+
+\section{Principes et algorithmes  d'une simulation Monte Carlo}
+
+Dans les simulations de type Monte Carlo, la totalité des  molécules ne sont pas simulées
+car cela demanderait une puissance de calcul
+extraordinaire. Ainsi, la simulation s'effectue sur des particules qui représentent un
+grand nombre de molécules réelles : il s'agit d'une représentation des molécules.
+Lors de la simulation les mouvements et les collisions entre les molécules sont
+dissociés; le mouvement consiste à déplacer la totalité des  particules  simulées
+suivant leur vitesse durant un pas de temps en prenant en compte les différents rebonds
+possibles avec les parois.
+Naturellement, le traitement \guillemotleft exact\guillemotright \,des collisions entre
+particules simulées consisteraient à faire collisioner l'ensemble des particules de
+simulation par paire. Or,  ce principe est totalement inefficace et  très coûteux en
+calcul car la probabilité de collision de simulation entre deux particules est très
+faible. Pour contourner ce problème
+\cite{Bird:1994} a développé une méthode performante dite \guillemotleft
+no-time-counter\guillemotright \,  (NTC) basée sur un nombre réduit de collisions. Bien
+qu'approchée, cette méthode  donne d'excellents résultats. Elle sera examinée  en détail
+par la suite (section \ref{paraphcol}).
+
+\subsection{Initialisation}
+\label{repmul}
+Pour démarrer la simulation, il faut une configuration initiale réaliste pour les
+particules tests. Dans chaque cellule, ou du moins pour celles du microconduit, la
+situation initiale  sera
+une situation  d'équilibre thermodynamique, avec une pression et une température les plus
+proches possibles de celles de la configuration finale : ceci pour diminuer le temps de
+calcul et pour ne pas converger vers un autre état stationnaire différent de celui que
+nous souhaitons. Dans un cas d'écoulement isotherme
+la distribution initiale des pressions de chaque  cellule du conduit obéit à une loi
+linéaire. Dans ces conditions, nous écrivons à l'instant initial :
+\begin{eqnarray}
+  P_{Cell} V_{Cell} = n_V k T_{Cell},
+\end{eqnarray}
+où $P_{Cell}$ , $V_{Cell}$, $T_{Cell}$ sont la pression,  le volume, la température
+d'initialisation dans la cellule, et $n_V$ le nombre de molécules réelles dans ce volume.
+Si l'on note $N_S$ le nombre de particules de simulation dans ce même volume, alors le
+nombre $N_R$ de molécules réelles  représentées  par une particule de simulation est égal  à,
+\begin{eqnarray}
+  N_R = \frac{P_{Cell}V_{Cell}/kT_{Cell}}{N_S}\quad \textrm{avec}\quad n_V = N_R N_S.
+\end{eqnarray}
+La distribution des particules tests sera aléatoire suivant une distribution uniforme
+dans le volume de la cellule et leurs vitesses seront choisies conformément
+à la distribution de Maxwell (voir annexe \ref{annexeA}, page \pageref{annexeA}).
+
+Pour la détermination de $N_R$, nous sommes dès lors confronté à un choix pour fixer
+$N_R$. La première possibilité, la  plus naturelle et le plus simple à mettre en oeuvre,
+consisterait à fixer un même $N_R$ pour tout le système. Ce choix est celui qui est
+adopté le plus souvent car il facilite la programmation du logiciel. Mais un tel choix
+aurait pour conséquence un nombre de particules simulées par cellule dépendant des
+conditions thermodynamiques de la cellule. Dans nos problèmes d'écoulements isothermes la
+pression de sortie est couramment  trois fois plus faibles  que    la pression d'entrée,
+si bien qu'avec ce choix classique le nombre de particules simulées varierait dans un
+rapport trois entre les  cellules d'entrée et de sortie.  Comme
+par ailleurs les fluctuations des valeurs moyennes  varient comme la racine carrée du
+nombre des particules tests, pour conserver partout aux valeurs moyennes la  précision
+que permettraient les données d'entrées, il faudrait se résoudre à  multiplier par trois
+le nombre de particules par cellule. Il est nettement préférable d'affecter à chaque
+cellule un nombre constant de particules test ce qui conduit alors à  un facteur $N_R$
+variable avec la cellule.
+
+Ce choix qui pourrait  compliquer énormément la programmation du logiciel si on stockait
+les particules tests dans un tableau, n'entraîne  que des modifications
+mineures si nous utilisons des listes comme nous le faisons ici.  Chaque cellule aura un
+$N_R$ spécifique  en fonction de sa pression initiale, et lorsqu'une
+particule quitte sa cellule initiale pour une autre, elle  est soit détruite, soit
+multipliée de façon à  ce que la conservation du  nombre de molécules réelles transmises
+soit respectée.
+
+Les autres avantages de cette méthode sont  la possibilité de créer  une fonction zoom et
+celle d'équilibrer la charge de calcul \emph{i.e.} d'améliorer l'efficacité de la
+parallélisation. Nous reviendrons en détail sur tous ces points dans la section \ref{molsim}.
+
+\begin{figure}
+  \centering
+  %\input{tube_canal.pstex_t}
+  \begin{picture}(0,0)%
+    \epsfig{file=tube_canal.eps}%
+  \end{picture}%
+  \setlength{\unitlength}{3947sp}%
+  %
+  \begingroup\makeatletter\ifx\SetFigFont\undefined%
+  \gdef\SetFigFont#1#2#3#4#5{%
+    \reset@font\fontsize{#1}{#2pt}%
+    \fontfamily{#3}\fontseries{#4}\fontshape{#5}%
+  \selectfont}%
+  \fi\endgroup%
+  \begin{picture}(5087,2367)(645,-2210)
+    \put(1426,-2161){\makebox(0,0)[lb]{\smash{{\SetFigFont{11}{13.2}{\rmdefault}{\mddefault}{\updefault}{\color[rgb]{0,0,0}Paroi
+            spéculaire}%
+    }}}}
+    \put(751,-1486){\rotatebox{90.0}{\makebox(0,0)[lb]{\smash{{\SetFigFont{11}{13.2}{\rmdefault}{\mddefault}{\updefault}{\color[rgb]{0,0,0}Paroi
+              maxwellienne}%
+    }}}}}
+    \put(1306,-691){\makebox(0,0)[lb]{\smash{{\SetFigFont{10}{12.0}{\rmdefault}{\mddefault}{\updefault}{\color[rgb]{0,0,0}(A)}%
+    }}}}
+    \put(1576,-1156){\makebox(0,0)[lb]{\smash{{\SetFigFont{11}{13.2}{\rmdefault}{\mddefault}{\updefault}{\color[rgb]{0,0,0}(B)}%
+    }}}}
+    \put(3586,-1456){\rotatebox{90.0}{\makebox(0,0)[lb]{\smash{{\SetFigFont{11}{13.2}{\rmdefault}{\mddefault}{\updefault}{\color[rgb]{0,0,0}Paroi
+              maxwellienne}%
+    }}}}}
+    \put(4141,-781){\makebox(0,0)[lb]{\smash{{\SetFigFont{11}{13.2}{\rmdefault}{\mddefault}{\updefault}{\color[rgb]{0,0,0}(B)}%
+    }}}}
+    \put(5296,-571){\makebox(0,0)[lb]{\smash{{\SetFigFont{10}{12.0}{\rmdefault}{\mddefault}{\updefault}{\color[rgb]{0,0,0}(A)}%
+    }}}}
+  \end{picture}%
+  \caption{Sur le schéma ci-dessus, les traits pleins représentent le mouvement d'une
+    particule de (A) vers (B) durant un pas de temps dans un microtube et un microcanal en prenant
+  en compte l'action des différentes parois sur sa trajectoire.}
+  \label{rebondtubecanal}
+\end{figure}
+
+\subsection{Mouvements et rebonds de la particule sur un pas temps}
+A première vue le mouvement des particules est simple : comme on l'a énoncé dans
+l'introduction, il s'agit d'un mouvement rectiligne dont la direction change si la
+molécule entre en collision avec une autre  particule ou rebondit sur la paroi. Les
+collisions sont traitées à la fin de chaque pas de temps tandis que les rebonds sont
+traités au cours du pas de temps.
+
+Lorsque la trajectoire  de la particule rencontre une paroi, la particule rebondit avec
+sa nouvelle vitesse déterminée suivant les caractéristiques du rebond (maxwellien,
+spéculaire, ...) puis elle continue son mouvement  sur la durée
+qui reste dans le pas de temps considéré. Cet algorithme s'implante  facilement dans une
+géométrie simple. Mais, dans notre étude  les simulations sont effectuées en microcanaux
+et en microtubes. Or, à cette échelle,  dans les  microdispoditifs  une particule peut
+subir plusieurs collisions avec différentes parois pendant la durée d'un pas de temps.
+Cette situation est illustrée sur la figure \ref{rebondtubecanal}.
+Lorsque nous effectuons un calcul classique le nombre de particules est fixé au alentour
+de $2 \times10^5$ et le nombre de pas de temps et de  $4 \times 10^6$, ainsi le nombre
+total de configuration différentes est égal à $8 \times 10^{11}$. Devant  ce nombre et
+devant la complexité des trajectoires, qui lui sont associées, il faut créer une fonction
+indépendante des cellules mais prenant en compte la géométrie du système à simuler. Une
+telle fonction peut être décrite à travers   l'algorithme suivant,
+
+\begin{itemize}
+  \item A partir de la position et de la vitesse initiale d'une particule, nous calculons
+    l'ensemble des temps nécessaires pour rejoindre toutes les parois du système.
+  \item Tous les temps négatifs ou supérieurs à la valeur du pas temps sont supprimés car
+    ils représentent des temps de rencontre avec les parois physiquement impossible.
+    Si après cette étape il ne reste aucune valeur (de temps physiquement acceptable)
+    cela signifie  que  la particule ne touche aucune paroi durant le pas de temps
+    considéré et nous la déplaçons sur la position finale qu'elle atteint compte tenu de
+    sa vitesse et du pas de temps considéré.
+    Si au contraire on trouve différentes valeurs possibles du temps de rencontre avec
+    les parois, on choisit la valeur minimale car c'est elle qui correspond au temps
+    physique nécessaire pour atteindre  réellement la première paroi.
+  \item La particule est alors déplacée jusqu'à cette  paroi avec sa vitesse initiale et
+    en utilisant  le temps ainsi sélectionné. En fonction de la nature de la  réflexion à
+    la  paroi (spéculaire ou maxwellienne)  la vitesse est modifiée en conséquence.
+  \item Avec la nouvelle vitesse ainsi déterminée  et à partir de la nouvelle position
+    atteinte sur la paroi, nous calculons les temps nécessaires à la particule  pour
+    joindre les autres parois du système. Les critères précédent sont à nouveaux
+    appliqués par rapport à  la fraction du pas de  temps restant.
+\end{itemize}
+
+Cet algorithme est illustré par un exemple simple sur la figure \ref{algofr}.
+
+\begin{figure}[h]
+  \centering
+  %\includegraphics{algorebond.eps}
+  %\input{test.pstex_t}
+  \begin{picture}(0,0)%
+    \epsfig{file=test.eps}%
+  \end{picture}%
+  \setlength{\unitlength}{3947sp}%
+  %
+  \begingroup\makeatletter\ifx\SetFigFont\undefined%
+  \gdef\SetFigFont#1#2#3#4#5{%
+    \reset@font\fontsize{#1}{#2pt}%
+    \fontfamily{#3}\fontseries{#4}\fontshape{#5}%
+  \selectfont}%
+  \fi\endgroup%
+  \begin{picture}(5808,2748)(3889,-4315)
+    \put(5176,-2686){\makebox(0,0)[lb]{\smash{{\SetFigFont{12}{14.4}{\rmdefault}{\mddefault}{\updefault}{\color[rgb]{0,0,0}A}%
+    }}}}
+    \put(4951,-1711){\makebox(0,0)[lb]{\smash{{\SetFigFont{12}{14.4}{\rmdefault}{\mddefault}{\updefault}{\color[rgb]{0,0,0}Paroi
+            spéculaire 1}%
+    }}}}
+    \put(7876,-1711){\makebox(0,0)[lb]{\smash{{\SetFigFont{12}{14.4}{\rmdefault}{\mddefault}{\updefault}{\color[rgb]{0,0,0}Paroi
+            spéculaire  1}%
+    }}}}
+    \put(4351,-3811){\rotatebox{90.0}{\makebox(0,0)[lb]{\smash{{\SetFigFont{12}{14.4}{\rmdefault}{\mddefault}{\updefault}{\color[rgb]{0,0,0}Paroi
+              maxwellienne}%
+    }}}}}
+    \put(4951,-4261){\makebox(0,0)[lb]{\smash{{\SetFigFont{12}{14.4}{\rmdefault}{\mddefault}{\updefault}{\color[rgb]{0,0,0}Paroi
+            spéculaire  2}%
+    }}}}
+    \put(7951,-4261){\makebox(0,0)[lb]{\smash{{\SetFigFont{12}{14.4}{\rmdefault}{\mddefault}{\updefault}{\color[rgb]{0,0,0}Paroi
+            spéculaire  2}%
+    }}}}
+    \put(8476,-3901){\makebox(0,0)[lb]{\smash{{\SetFigFont{12}{14.4}{\rmdefault}{\mddefault}{\updefault}{\color[rgb]{0,0,0}C}%
+    }}}}
+    \put(8116,-3211){\makebox(0,0)[lb]{\smash{{\SetFigFont{12}{14.4}{\rmdefault}{\mddefault}{\updefault}{\color[rgb]{0,0,0}E}%
+    }}}}
+    \put(8176,-2686){\makebox(0,0)[lb]{\smash{{\SetFigFont{12}{14.4}{\rmdefault}{\mddefault}{\updefault}{\color[rgb]{0,0,0}A}%
+    }}}}
+    \put(7576,-2161){\makebox(0,0)[lb]{\smash{{\SetFigFont{12}{14.4}{\rmdefault}{\mddefault}{\updefault}{\color[rgb]{0,0,0}B}%
+    }}}}
+    \put(7351,-1786){\makebox(0,0)[lb]{\smash{{\SetFigFont{12}{14.4}{\rmdefault}{\mddefault}{\updefault}{\color[rgb]{0,0,0}D}%
+    }}}}
+    \put(4201,-1786){\makebox(0,0)[lb]{\smash{{\SetFigFont{12}{14.4}{\rmdefault}{\mddefault}{\updefault}{\color[rgb]{0,0,0}D}%
+    }}}}
+    \put(4576,-2161){\makebox(0,0)[lb]{\smash{{\SetFigFont{12}{14.4}{\rmdefault}{\mddefault}{\updefault}{\color[rgb]{0,0,0}B}%
+    }}}}
+    \put(9461,-4261){\makebox(0,0)[lb]{\smash{{\SetFigFont{12}{14.4}{\rmdefault}{\mddefault}{\updefault}{\color[rgb]{0,0,0}b)}%
+  }}}}
+  \put(6461,-4261){\makebox(0,0)[lb]{\smash{{\SetFigFont{12}{14.4}{\rmdefault}{\mddefault}{\updefault}{\color[rgb]{0,0,0}a)}%
+}}}}
+\put(6301,-3886){\makebox(0,0)[lb]{\smash{{\SetFigFont{12}{14.4}{\rmdefault}{\mddefault}{\updefault}{\color[rgb]{0,0,0}C}%
+}}}}
+\put(7351,-3811){\rotatebox{90.0}{\makebox(0,0)[lb]{\smash{{\SetFigFont{12}{14.4}{\rmdefault}{\mddefault}{\updefault}{\color[rgb]{0,0,0}Paroi
+          maxwellienne}%
+}}}}}
+\end{picture}%
+\caption{Ce schéma représente sur un exemple simple  l'algorithme décrit précédemment. De
+la position initiale (A) sur le figure \ref{algofr}a, nous calculons les temps
+nécessaires pour rejoindre les intersections avec les parois spéculaires $t_{AC}$  et la
+paroi maxwellienne $t_{AB}$. Dans le cas présent le temps $t_{AC}$ pour aller de (A) vers
+(C) est supprimé car il est négatif. Les deux autres temps $t_{AC}$ et $t_{AD}$ sont
+inférieurs au pas de temps, on choisit le minimum : $t_{AB}$. La particule avance jusqu'à
+la paroi en (B). Sur la paroi, avec le rebond la particule acquiert une nouvelle  vitesse
+(figure \ref{algofr}b). Avec cette nouvelle vitesse on calcule les temps $t_{BD}$ et
+$t_{BC}$ nécessaires à la particule pour rejoindre les différentes parois. Ici, $t_{BD}$
+est négatif et $t_{BC}$ est supérieur au pas de temps, ils sont supprimés. Par
+conséquent, la particule ne peut pas rencontrer de paroi durant  le reste du pas temps.
+Pour le pas de temps considéré elle termine son mouvement en (E) et l'algorithme est terminé.}
+\label{algofr}
+\end{figure}
+\begin{figure}
+\centering
+%\input{mpifr.pstex_t}
+\begin{picture}(0,0)%
+\epsfig{file = mpifr.eps}%
+\end{picture}%
+\setlength{\unitlength}{3947sp}%
+%
+\begingroup\makeatletter\ifx\SetFigFont\undefined%
+\gdef\SetFigFont#1#2#3#4#5{%
+\reset@font\fontsize{#1}{#2pt}%
+\fontfamily{#3}\fontseries{#4}\fontshape{#5}%
+\selectfont}%
+\fi\endgroup%
+\begin{picture}(3624,1647)(889,-973)
+\put(1201,539){\makebox(0,0)[lb]{\smash{{\SetFigFont{12}{14.4}{\rmdefault}{\mddefault}{\updefault}{\color[rgb]{0,0,0}Processeur
+        0}%
+}}}}
+\put(3001,539){\makebox(0,0)[lb]{\smash{{\SetFigFont{12}{14.4}{\rmdefault}{\mddefault}{\updefault}{\color[rgb]{0,0,0}Processeur
+        1}%
+}}}}
+\end{picture}%
+
+\caption{ Ce schéma montre la possibilité  qui existe pour une particule  de revenir, ou
+non, dans son domaine de calcul originel après un rebond sur une paroi maxwellienne. En
+partant de la position (0), après son rebond, la particule peut par exemple  aller en (1) ou (2).}
+\label{mpifr}
+\end{figure}
+De plus, l'utilisation de calcul parallèle  nécessite que le mouvement des particules
+soit indépendant
+du processeur et du domaine de calcul. Le processeur doit avoir la capacité de gérer le
+mouvement des particules même si la particule quitte son domaine. L' échange de particule
+entre processeurs ne s'effectue que lorsque la particule  a terminé son mouvement. Ceci
+est une nécessité car une particule peut quitter son domaine de calcul d'origine puis y
+revenir après un rebond  sur une paroi  (figure \ref{mpifr}).
+
+\subsection{Physique des rebonds : interaction particule/paroi}
+Voyons maintenant comment le rebond sur la paroi modifie la vitesse d'une particule. Dans
+notre simulation, au niveau d'une molécule, deux types de rebond sont programmés : le
+rebond spéculaire et le rebond diffusif. Dans le cas du rebond spéculaire la composante
+normale à la paroi du vecteur de vitesse post-collision ($\mathbf{V}_{post}$) est opposée
+à celle  du vecteur  vitesse pré-collision ($\mathbf{V}_{pre}$)
+\begin{eqnarray}
+\mathbf{V}_{post} = \mathbf{V}_{pre} - 2( \mathbf{V}_{pre} \cdot \widehat{\mathbf{n}} )
+\widehat{\mathbf{n}},
+\end{eqnarray}
+où l'opérateur  \guillemotleft $\cdot$\guillemotright \,  est le produit scalaire et
+$\widehat{\mathbf{n}} = \mathbf{n} / \|  \mathbf{n} \|$ et un vecteur normal à la paroi
+orienté vers l'intérieur du microdispositif.
+
+En ce qui concerne le rebond diffusif, la particule se thermalise avec la paroi en
+perdant toutes les informations sur sa vitesse initiale. La vitesse post-collisionelle
+est ici une variable aléatoire obéissant à une loi de densité de probabilité $P(V)$  de la forme
+\begin{eqnarray}
+P(\mathbf{V}) = \frac{2}{C^4 \pi}v_x e^{-\| \mathbf{V} \|^2/C^2}
+\label{bolt}
+\end{eqnarray}
+où $C^2 = 2kT/m$, $T$ est la température de la paroi, $m$ est la masse moléculaire de la
+particule et $k$ la constante de Boltzmann.
+Dans le calcul exposé en annexe \ref{annexeA}, page \pageref{annexeA}, on montre que la
+loi (\ref{bolt}) se traduit dans le cadre de notre méthode basée sur  la simulation
+directe,  par une vitesse après le rebond de la forme  vectorielle suivante :
+\begin{eqnarray}
+\mathbf{V}_{post} = C_0\widehat{\mathbf{n}} + C_1 \widehat{\mathbf{t_1}} + C_2
+\widehat{\mathbf{t_2}}
+\end{eqnarray}
+où  $\widehat{\mathbf{n}}$ est toujours un vecteur normal à la paroi et
+$\widehat{\mathbf{t_1}}$ et $\widehat{\mathbf{t_2}}$ sont des vecteurs tangents à
+$\widehat{\mathbf{n}}$ de façon à former une base orthonormée directe, et où
+$\widehat{\mathbf{n}}$  est orienté vers l'intérieur du microdispositif. Les coefficients
+$C_0$, $C_1$ et $C_2$ dépendent de la température de la paroi $T$, de la masse de la
+particule $m$ et de trois
+nombres aléatoires \texttt{Rand0}, \texttt{Rand1} et \texttt{Rand2} compris entre ]0,1[ :
+\begin{eqnarray}
+C_0  & = &  \sqrt{-\ln (\texttt{Rand0})}   \sqrt{\frac{2kT}{m}}  \nonumber \\
+C_1  & = &  \sqrt{-\ln (\texttt{Rand1})}   \sqrt{\frac{2kT}{m}} \cos (2 \pi
+\texttt{Rand2})  \nonumber  \\
+C_2  & = &  \sqrt{-\ln (\texttt{Rand1})}   \sqrt{\frac{2kT}{m}} \sin  (2 \pi \texttt{Rand2})
+\end{eqnarray}
+
+La littérature et nos expériences ont montré que les matériaux utilisés pour les
+microdispositifs ne sont pas  totalement diffus.
+C'est pourquoi au niveau statistique on utilise une loi de réflexion de Maxwell (paroi
+maxwellienne). Une telle loi fait intervenir
+le  coefficient  d'accommodation $\alpha$ qui représente la fraction de molécules
+réfléchies de façon diffuse (\cite{Maxwell:1878}). Ce coefficient est compris entre 0 et 1.
+Au niveau d'une particule individuelle,  lorsque le coefficient est égal à 0 la réflexion
+est spéculaire, quand le coefficient est égal à 1 la réflexion est totalement diffuse.
+Nos mesures ont montré   qu'au niveau macroscopique, ce coefficient $\alpha$ est proche
+de 0.9. Dans notre simulation  ces propriétés sont mises en oeuvre de la façon suivante :
+pour chaque particule on tire un nombre compris entre 0 et 1; quand ce nombre est
+inférieur à la valeur du coefficient d'accommodation $\alpha$ \emph{i.e.} à 0.9, on
+effectue  un rebond diffusif sinon on choisit  un rebond spéculaire.
+
+\subsection{Collision avec la méthode NTC \guillemotleft no time counter\guillemotright }
+\label{paraphcol}
+On considère une cellule  de volume  $V_{cell}$  occupée par $N_S$ particules de
+simulation qui chacune, représente $N_R$ molécules. La probabilité $P_{col}$ de collision
+entre deux particules simulées durant un intervalle de temps $\Delta t$ est égale à
+\cite{Bird:1994} :
+\begin{eqnarray}
+P_{col} = N_R \sigma_T c_r \Delta t / V_{cell},
+\label{col1}
+\end{eqnarray}
+A l'exception de  la section efficace $ \sigma_T$ et de la vitesse relative $c_r$ qui
+dépendent du choix de la paire de particules sélectionnées, toutes
+les autres quantités de l'équation \ref{col1} sont indépendantes du choix des particules.
+Le nombre total de paire de particules pouvant  collisioner  pour cette cellule est égal
+à $N_S(N_S-1)/2$. Si nous traitions la totalité de ces collisions avec la probabilité
+$P_{col}$, la méthode serait totalement inefficace  et le résultat serait incorrect. En effet,
+\begin{itemize}
+\item Cette probabilité est extrêmement faible or les nombres aléatoires obtenus par des
+générateurs pseudo-aléatoires ne sont pas adaptés pour sélectionner des probabilités faibles.
+\item  Nous serions alors devant un problème de complexité $N^2$   qui nécessiterait un
+gros travail de calcul.
+\end{itemize}
+Pour augmenter  la performance et la validité de ce processus du processus de  calcul,
+nous procédons en deux étapes. Tout d'abord, au niveau  de l'équation \ref{col1}, nous
+faisons une estimation du majorant  du nombre de collisions possibles  $P_{{col}_{max}}$
+pendant le  temps $\Delta t$ :
+\begin{eqnarray}
+P_{{col}_{max}} = N_R (\sigma_T c_r)_{max}  \Delta t /  V_{cell}
+\label{col2}
+\end{eqnarray}
+où $(\sigma_T c_r)_{max}$ est un majorant  plausible de la quantité $ \sigma_T c_r$. On
+majore la quantité $ \sigma_T c_r$ par $2 \sigma_T \overline{c_r}$, où $\overline{c_r}$
+est une valeur moyenne de la vitesse relative proposée par \cite{Bird:1994}. Le nombre de
+paires à sélectionner   s'obtient  en multipliant l'équation \ref{col2} par $N_S^2/2$ qui
+est une bonne approximation de $N_S(N_S-1)/2$.  Cette quantité étant fluctuante au cours
+de la simulation, \cite{Bird:1994}   propose de   la remplacer  par le produit de la
+valeur instantanée de $N_S$ et de sa valeur moyenne temporelle $\overline{N_S}$.
+La méthode \guillemotleft NTC\guillemotright  \, consiste à restreindre les collisions
+aux particules ainsi sélectionnées,
+\begin{eqnarray}
+N_{sel}= \frac{1}{2} N_S \overline{N_S}  N_R (\sigma_T c_r)_{max}  \Delta t / V_{cell},
+\end{eqnarray}
+où $N_{sel}$ est le nombre de paires de particules sélectionnées dans la cellule durant
+un pas de temps.
+
+Ensuite la procédure est la suivante. On évalue  maintenant la probabilité de collision
+entre les particules, l'une choisie au hasard parmi les $N_{sel}$ et l'autre parmi les  particules
+restantes, par le rapport :
+\begin{eqnarray}
+\frac{(\sigma_T c_r)}{(\sigma_T c_r)_{max}},
+\label{col3}
+\end{eqnarray}
+où $(\sigma_T c_r)_{max}$ est évalué pour chaque cellule tandis que $(\sigma_T c_r)$ est
+calculé pour chacune des paires sélectionnées.
+Pour chaque paire de particules considérée la méthode de réjection est appliquée sur ce rapport.
+%Dans la formule \ref{col3}, si nous multiplions par un facteur $k$ le nombre de
+% particule dans une cellule, alors $N$ et $\overline{N}$ sont multipliés chacun par $k$
+% tandis que $F_N$ est divisé par $k$ donc le nombre de particule sélectionnées est
+% multiplié par $k$. La complexité du problème est réduite à $N$.
+On peut montrer que la complexité est alors réduite à $N_S$.
+Tous ces calculs ne prennent  pas en compte les positions relatives des particules.
+L'utilisation de sous cellules (voir paragraphe \ref{souscellparph}) a précisément pour
+but de pallier cet inconvénient.
+
+% Cette insuffisance n'est pas si grave qu'il n'y paraît car chaque particule test
+% représente toujours un grand nombre de molécules réelles et en moyenne on peut dire que
+% dans le gaz que l'on modélise il existe des molécules réelles qui ont des collisions
+% comme le calcul le prévoit.  Toutefois, pour accroître la vraisemblance de la
+% simulation, ces calculs se font dans  les sous-cellules  de taille convenable pour ne
+% pas provoquer des collisions extravagantes .
+
+\section{Spécificité de notre notre simulation}
+\label{molsim}
+La création de notre outil de simulation permet d'introduire des spécificités dans
+l'approche de type DSMC que nous développons. Elles concernent  notamment le traitement
+des conditions limites à l'entrée et à la sortie  du microdispositif par la création de
+réservoir, la mise au point d'une  fonction \guillemotleft  zoom\guillemotright \, et
+l'amélioration de l'efficacité de la parallélisation.
+
+\subsection{Réservoirs d'entrée et de sortie}
+\label{reservoir}
+Notre approche spécifique de Monte-Carlo permet de simuler directement le comportement
+des particules plutôt que d'appliquer des formules analytiques qui supposent qu'à
+l'entrée du microcanal les conditions d'équilibre thermodynamique  sont réalisées en
+permanence (\cite{Nance:1997}, \cite{Wu:2001}). Nous inspirant de la méthode de
+\cite{Alexeenko:2003}, nous faisons une analogie de l'expérience.  L'avantage de cette
+méthode est qu'elle décrit  une situation au plus proche de la réalité du mouvement des particules.
+Dans notre simulation, un microdispostif est fixé entre deux réservoirs
+parallélépipè-diques (ou cylindriques) où la pression est supposée constante.
+Ces réservoirs respectent deux conditions:
+\begin{itemize}
+\item Les tailles des réservoirs sont minimisées et choisies de l'ordre de quelques
+libres parcours moyens de façon à ne pas augmenter exagérément  le temps de calcul.
+\item La pression doit rester constante quelque soit la situation.
+\end{itemize}
+Sur le premier point, la taille des réservoirs  a évolué  dans une gamme s'étendant  de
+15  à 2.5 fois le libre parcours moyen.
+Cette a été minimisée pour les nombres de Knudsen les plus élevés de manière a éviter une
+trop grande différence entre
+le $N_R$ du réservoir et celui de la première cellule du conduit.
+On a observé que dans cette gamme les variations de taille n'avaient pas d'incidences
+significatives sur les résultats.
+D'un point de vue géométrique ces distances correspondent au minimum à 2  fois  la
+longueur caractéristique  $H$ du microdispositif.
+
+Sur le deuxième point, la conservation de la pression est basée sur un algorithme  simple
+: lors de l'initialisation les réservoirs sont mis sous pression constante ce qui
+correspond à  un nombre initial de particules de simulation $N_{S}(0)$. A la fin de
+chaque pas de temps le nombre de particule $N_{S}(t)$ est compté dans les réservoirs.  Si
+la différence entre $N_{S}(0)$ et $N_{S}(t)$  est positive, nous perdons des particules,
+il faut en créer de façon à compléter ce manque. A l'opposé, si  ce nombre est négatif,
+nous avons un surplus de particules, il faut en détruire. La création et la destruction
+de particules  se font  dans la première cellule du réservoir pour le réservoir d'entrée,
+dans la dernière cellule du réservoir pour le réservoir de sortie.
+Les particules créées sont initialisées avec une position uniformément répartie dans ces
+cellules et avec une distribution de vitesse dont le module est égal à la vitesse
+thermique correspondant à la température du réservoir considéré et dont les directions
+sont isotropes.
+
+On peut noter que cette adjonction au cours du processus permet d'obtenir des réservoirs
+de taille géométrique réduite par rapport à ce qui ce passe réellement en laboratoire.
+
+\subsection{Fonction zoom}
+
+Dans la section \ref{repmul}, nous avons décrit le lien entre les particules de
+simulation et les molécules réelles. Ce lien a été établi au niveau de chaque cellule.
+Nous avons donc choisi de ne pas imposer un nombre  $N_R$  constant pour toutes les
+cellules.  Au contraire il en résulte un nombre de particule simulée $N_S$ qui lui reste
+constant d'une cellule à l'autre.  A coté des avantages énumérés plus haut ce choix
+entraîne aussi quelques difficultés. En effet
+\label{repremul}  considérons deux cellules (1 et 2) caractérisées par $N_{R1}$ et  $N_{R2}$.
+Lorsqu'une particule va de la cellule 1 à la cellule 2, ce sont $N_{R1}$ molécules qui
+vont dans la cellule 2. Mais dans la cellule 2 $N_{R1}$ molécules devraient être
+représentées par $N_{R1}/N_{R2}$
+particules. Trois possibilités sont à envisager :
+\begin{itemize}
+\item $N_{R1} = N_{R2}$, il suffit de déterminer son nouveau numéro de cellule et de sous
+cellule et de la  ranger.
+\item $N_{R1} / N_{R2} < 1$, la particule peut être détruite  selon la méthode de
+réjection. Si la particule est conservée, alors elle est classée comme précédemment.
+\item  $N_{R1} / N_{R2} > 1$, on classe la particule entrante et on crée autant de
+particules simulées que la valeur du rapport le permet. Les particules créées le sont
+dans le même cellule et sous cellule avec des positions différentes et la vitesse est
+conservée pour satisfaire la conservation de l'énergie et de l'impulsion.
+\end{itemize}
+
+L'avantage de cette méthode est que nous pouvons ordonner les cellules suivant la
+grandeur physique que nous voulons mesurer.
+Par exemple dans notre microcanal, si nous souhaitons mesurer le débit, il suffit de
+disposer des cellules adjacentes qui occupent toutes la section du microcanal.
+Inversement si nous voulons mesurer les profils de vitesses dans des sections du
+microcanal, nous aurons besoin de plusieurs cellules dans ces sections  et chacune de ces
+cellules devra avoir un nombre de particules suffisant pour diminuer le bruit
+statistique.  L'obtention de l'ensemble des profils de vitesse est donc très long en
+temps de calcul. C'est pourquoi, nous nous contenterons de calculer le profil de vitesse
+pour une unique section. Pour ce faire les cellules seront disposées dans le sens de la
+hauteur suivant une progression géométrique. Ce procédé permet de mettre au point un
+maillage local de plus en plus fin \emph{i.e.} une fonction zoom. Ainsi, nous pouvons
+décomposer les sections suivant deux schémas (figure \ref{cellule2}) :
+\begin{enumerate}
+\item  Le premier est la décomposition du domaine en cellules adjacentes  avec un nombre
+de sous cellule fixe (figure \ref{cellule2}a).
+\item La deuxième consiste à d'augmenter progressivement le nombre de cellules suivant
+une suite géométrique lorsque l'on change de section, tout en diminuant le nombre des
+sous cellules (figure \ref{cellule2}b).
+\end{enumerate}
+
+\begin{figure}[h]
+\centering
+%\include{cellule}
+%\input{shemacellule2.pstex_t}
+\begin{picture}(0,0)%
+\epsfig{file=shemacellule2.eps}%
+\end{picture}%
+\setlength{\unitlength}{3947sp}%
+%
+\begingroup\makeatletter\ifx\SetFigFont\undefined%
+\gdef\SetFigFont#1#2#3#4#5{%
+\reset@font\fontsize{#1}{#2pt}%
+\fontfamily{#3}\fontseries{#4}\fontshape{#5}%
+\selectfont}%
+\fi\endgroup%
+\begin{picture}(4974,2166)(739,-3115)
+\put(3451,-3061){\makebox(0,0)[lb]{\smash{{\SetFigFont{12}{14.4}{\rmdefault}{\mddefault}{\updefault}{\color[rgb]{0,0,0}b)}%
+}}}}
+\put(751,-3061){\makebox(0,0)[lb]{\smash{{\SetFigFont{12}{14.4}{\rmdefault}{\mddefault}{\updefault}{\color[rgb]{0,0,0}a)}%
+}}}}
+\end{picture}%
+\caption{Sur la figure a)  le nombre de sous cellule (trait pointillé) est fixe (16) pour
+chaque cellule (trait plein)  tandis que sur la figure b) le nombre de cellules croit et
+le nombre de sous-cellules décroit  suivant une suite géométrique $2^n$. Dans les deux
+cas le produit des cellules et des sous cellules est égal à 16 pour chaque tranche}
+\label{cellule2}
+\end{figure}
+L'avantage de la méthode  \guillemotleft zoom\guillemotright \,  est qu'elle permet de
+déterminer des profils en tout point,  en limitant le plus possible le bruit statistique
+tout en conservant un temps de calcul raisonnable.
+
+En effet il faut remarquer  que
+
+\subsection{Optimisation de la parallélisation}
+\begin{figure}
+\begin{picture}(0,0)%
+\includegraphics{mpitest}%
+\end{picture}%
+\begingroup
+\setlength{\unitlength}{0.0200bp}%
+\begin{picture}(18000,9720)(0,0)%
+\put(2200,1650){\makebox(0,0)[r]{\strut{} 80}}%
+\put(2200,3530){\makebox(0,0)[r]{\strut{} 90}}%
+\put(2200,5410){\makebox(0,0)[r]{\strut{} 100}}%
+\put(2200,7290){\makebox(0,0)[r]{\strut{} 110}}%
+\put(2200,9170){\makebox(0,0)[r]{\strut{} 120}}%
+\put(2475,1100){\makebox(0,0){\strut{} 0}}%
+\put(4257,1100){\makebox(0,0){\strut{} 4}}%
+\put(6039,1100){\makebox(0,0){\strut{} 8}}%
+\put(7820,1100){\makebox(0,0){\strut{} 12}}%
+\put(9602,1100){\makebox(0,0){\strut{} 16}}%
+\put(11384,1100){\makebox(0,0){\strut{} 20}}%
+\put(13166,1100){\makebox(0,0){\strut{} 24}}%
+\put(14948,1100){\makebox(0,0){\strut{} 28}}%
+\put(16730,1100){\makebox(0,0){\strut{} 32}}%
+\put(550,5410){\rotatebox{90}{\makebox(0,0){\strut{}$E [\%]$}}}%
+\put(9825,275){\makebox(0,0){\strut{}$n$}}%
+\put(4950,8595){\makebox(0,0)[r]{\strut{}$100 \%$}}%
+\end{picture}%
+\endgroup
+\caption{Calcul d'efficacité du code parallèle.}
+\label{cellule}
+\end{figure}
+
+La parallélisation de notre code bien que difficile est une nécessité pour obtenir des
+résultats d'une précision comparable à celle de nos résultats expérimentaux. La
+parallélisation n'est efficace que si nous sommes capables d'équilibrer le temps de
+calcul de chaque processeur. Cela est relativement facile à faire dans un code aux
+différences finies car il suffit de diviser  le domaine
+de calcul  avec un maillage régulier. En DSMC, nous avons deux contraintes: l'une est le
+type de découpage en cellules, imposé par les quantités que nous souhaitons mesurer,
+l'autre directement liée au temps de calcul, est le nombre de particules traitées par le
+processeur. L'utilisation de $N_R$ variable offre des possibilités supplémentaires de
+satisfaire ces impératifs. En effet on peut maintenir ainsi un nombre de particules à peu
+près constant par cellule, \emph{i.e.} dans le cadre de la décomposition de la figure
+\ref{cellule2}a  une charge à peu près équivalente pour chaque processeur.
+
+Ensuite, pour évaluer  l'efficacité de la parallélisation, nous calculons le
+\guillemotleft speed up\guillemotright  \, \,$S_n = T_s / (T_n n)$, où $T_s$ est le temps
+de calcul  pour un seul processeur, et $T_n$ et le temps du calcul  parallèle pour $n$
+processeurs. Les résulats de l'efficacité de la paralélisation sont montrés sur la
+figure. \ref{cellule}. On peut être surpris par le comportement de l'efficacité qui croit
+quand le nombre de processeur croit. En fait ce phénomène porte un nom, il s'agit du
+\guillemotleft super linear speedup\guillemotright. Il est dû à la gestion des données
+dans la mémoire cache  intégrée  (L1,L2). Lors d'un calcul parallèle, la taille totale de
+la cache augmente avec le nombre de processeurs. Avec une taille de la cache  plus
+importante, les données du programme peuvent quasiment se maintenir à l'intérieur de la
+cache; c'est pourquoi le temps de calcul décroît alors fortement (\cite{Akl:2004},
+\cite{Fischer:1991}).
+
+Enfin  dans l'optique de calculs lourds nécessitant un très grand nombre de particules (2
+à 100 millions de particules),
+la part des communications entre les processeurs deviennent prédominantes avec l'API MPI.
+Il faut alors envisager une structure d'ordinateur où plusieurs processeurs peuvent gérer
+une mémoire partagée.
+Elle permet d'étendre à l'ensemble des processeurs la manipulation des objets par leur
+adresse y compris lors du passage d'un processeur à l'autre.
+Cette structure va considérablement accélérer les échanges d'informations.
+Nous avons donc adapté notre programme à cette architecture en utilisant l'API OpenMP
+(multi thread) \cite{openmp:2002}.
+Toutefois cette structure à elle seule ne permet  d'accroître indéfiniment ni  le nombre
+de processeur ni la taille de la mémoire partagée, si bien que la combinaison des API
+OpenMP/MPI est la plus adaptée à l'architecture des calculateurs modernes. Le couplage
+des deux types d'API nous a permis d'obtenir pour l'instant $25 \%$ de gain de temps par
+rapport à une exécution n'utilisant que l'API MPI.
+
+
+\section{Grandeurs macroscopiques. Valeurs moyennes cumulées}
+\label{pressioncalcul}
+L'objectif de notre simulation est d'obtenir des grandeurs macroscopiques. L'obtention de
+ces valeurs est difficile pour deux raisons :
+\begin{itemize}
+\item Les simulations de type DSMC sont intrinsèquement fluctuantes, elles nécessitent
+des calculs de valeurs moyennes cumulées, même en régime stationnaire.
+\item La vitesse de nos écoulements  de quelques mètres par seconde est à comparer avec
+l'agitation thermique du gaz $\sqrt{3kT/m}$ qui
+est supérieur à 1300 $m/s$ pour l'Helium à température ambiante (300 $°K$). On voit alors
+qu'il est difficile d'obtenir une précision satisfaisante sur la vitesse
+moyenne.
+\end{itemize}
+La combinaison de ces deux difficultés rend impossible la détermination de valeurs
+instantanées. Les valeurs  macroscopiques
+se déterminent par une moyenne effectuée sur un grand nombre de  pas de temps
+(\cite{Piekos:1996}, \cite{Shen:2003}). La détermination d'une valeur se fait couramment
+sur plusieurs milliers de pas de temps : de 100 000 pour la pression jusqu'à la totalité
+du temps de la simulation pour le débit massique. Nous allons voir successivement comment
+sont calculés le débit massique, la pression et la vitesse.
+\subsection{Calcul du débit massique}
+Le calcul du débit massique s'effectue dans les réservoirs. Le nombre de particule de
+simulation $N_{tot}$ qui rentrent ou qui quittent les réservoirs sont comptabilisées
+pendant la simulation $t_{tot}$. Connaissant $N_R$ est la masse $m$ d'une molécule
+réelle, on détermine facilement le débit massique $Q_m$:
+\begin{eqnarray}
+Q_m = \frac{m N_{tot} N_R}{t_{tot}}
+\end{eqnarray}
+Le calcul du débit massique permet de déterminer si la simulation est arrivée à la phase
+stationnaire (état d'équilibre). Lorsque l'équilibre est atteind  les débits d'entrée et
+de sortie convergent vers la même valeur. Sur la figure \ref{DebitQ} est représentée un
+exemple de calcul du débit massique dans un microcanal. Le calcul s'effectue en deux
+temps (2 fois 2 000 000 de pas de temps)  pour minimiser la perturbation engendrée par
+les pas de temps initiaux : en effet l'état du système obtenu à la fin du premier calcul
+sert de condition initiale pour le second,
+ce qui minimise l'influence des premiers instants sur les moyennes cumulées. Finalement
+dans l'exemple rapporté sur la figure \ref{DebitQ}  les deux débits convergent vers une
+valeurs commune; $4.85 \times 10^{-12}$ $kg/s$ pour $Q_{m_{in}}$ et $4.86 \times
+10^{-12}$ $kg/s$ pour $Q_{m_{out}}$.
+\begin{figure}[h!]
+\centering
+%\input{DebitQ}
+\begin{picture}(0,0)%
+\includegraphics{DebitQ}%
+\end{picture}%
+\begingroup
+\setlength{\unitlength}{0.0200bp}%
+\begin{picture}(18000,9720)(0,0)%
+\put(2750,1650){\makebox(0,0)[r]{\strut{} 4e-12}}%
+\put(2750,3154){\makebox(0,0)[r]{\strut{} 5e-12}}%
+\put(2750,4658){\makebox(0,0)[r]{\strut{} 6e-12}}%
+\put(2750,6162){\makebox(0,0)[r]{\strut{} 7e-12}}%
+\put(2750,7666){\makebox(0,0)[r]{\strut{} 8e-12}}%
+\put(2750,9170){\makebox(0,0)[r]{\strut{} 9e-12}}%
+\put(3025,1100){\makebox(0,0){\strut{} 0}}%
+\put(5855,1100){\makebox(0,0){\strut{} 0.0002}}%
+\put(8685,1100){\makebox(0,0){\strut{} 0.0004}}%
+\put(11515,1100){\makebox(0,0){\strut{} 0.0006}}%
+\put(14345,1100){\makebox(0,0){\strut{} 0.0008}}%
+\put(17175,1100){\makebox(0,0){\strut{} 0.001}}%
+\put(550,5410){\rotatebox{90}{\makebox(0,0){\strut{}$Q_m [kg/s]$}}}%
+\put(10100,275){\makebox(0,0){\strut{}$t [s]$}}%
+\put(14950,8595){\makebox(0,0)[r]{\strut{}$Q_{m_{in}} $}}%
+\put(14950,8045){\makebox(0,0)[r]{\strut{}$Q_{m_{out}}$}}%
+\end{picture}%
+\endgroup
+\caption{Débit massique à l'entrée ($Q_{m_{in}}$) et à la sortie d'un microcanal
+($Q_{m_{out}}$). La simulation s'effectue sur 4 millions de pas de temps (2 fois 2
+millions), le pas de temps est égal à $2.2466\times10^{-10} s$ et le nombre de particule
+est d'environ 196 000. Conditions initiales: $P_{in} ={2740}$ $Pa$, $P_{out} ={908}$
+$Pa$,  Hauteur  $H = 9.38$ $\mu m$, largeur $W = 20$ $\mu m$, Longueur 1 $mm$, $Kn_m = 1.07$}
+\label{DebitQ}
+\end{figure}
+
+Pour comparer les débits  massiques obtenus par notre simulation DSMC avec nos débits
+expérimentaux,
+on commence par déterminer une règle  de proportionnalité pour ramener le débit numérique
+$Q_m$ à l'échelle du microcanal expérimental:
+\begin{eqnarray}
+Q_{mc} = Q_m \frac{S_{exp} L_{num}}{S_{num} L_{exp}},
+\end{eqnarray}
+On ajuste ainsi le calcul à la géométrie réelle du microsystème.
+Ici  $S_{exp}$, $L_{exp}$ sont  respectivement la section et la longueur expérimentales.
+$S_{num}$, $L_{num}$ sont respectivement  la section et la longueur numériques du microcanal.
+%Les tailles des réservoirs d'entrée et sortie sont fixées au minimum à 10 fois le libre
+% parcours moyen pour tous les points à l'exception des 2 derniers ($Kn_m \sim 10$) où la
+% taille est fixée à 2.5 le libre parcours moyen. Cette distinction a été introduite pour
+% éviter d'avoir une trop grande différence (rapport) entre les représentation des
+% particules simulées entre la cellule situé l'entrée du microcanal (coté réservoir) et
+% la première cellule du microcanal (\emph{idem} à la sortie du microcanal).  Cette
+% différence limite est fixée à 70 ce qui est raisonnable vis à vis du nombre particule
+% dans la cellule (8000).
+
+\subsection{Calcul de la pression}
+La pression dans une cellule de volume unitaire (\cite{Bird:1994}) est égale à :
+\begin{eqnarray}
+P =  \frac{1}{3} \rho \overline{c^{'^2}},
+\label{pressionparfait}
+\end{eqnarray}
+où $\mathbf{c}^{'} = \mathbf{V} - \mathbf{U}$; $c^{'}$ est la vitesse d'agitation
+thermique des particules simulées, $ \mathbf{U}$ est la vitesse macroscopique de
+l'écoulement enfin $\rho$ est la densité.
+
+De l'équation (\ref{pressionparfait}) on déduit :
+\begin{eqnarray}
+P_{Cell}C_{Cell}  & = & n_V k T \\
+& = & N_S N_R k T
+\end{eqnarray}
+Ici la connaissance de la température $T$ et  le calcul  de  $N_S$  permettent de
+connaître $P_{Cell}$ dans chaque cellule.
+
+%Les deux caractéristiques évoquées au début du paragraphe \ref{pressioncalcul}  peuvent
+% être précisés de la façon suivante :
+%\begin{itemize}
+%\item Les vitesses macroscopiques (de 2 à 20 $m/s$) de nos écoulements gazeux   sont de
+% l'ordre du pour cent de la vitesse thermique moyenne (1300 $m/s$).
+%\item Le caractère fluctuant des simulations DSMC, nous oblige à calculer des valeurs
+% macroscopiques cumulées. Il est illusoire d'espérer déterminer une vitesse $v$
+% significative sur un pas temps.
+%\end{itemize}
+%Nous reécrivons alors l'équation (\ref{pressionparfait}) en négligeant la vitesse $v_0$,
+%\begin{eqnarray}
+%P_{Cell} =  \frac{1}{3} \rho \overline{c^{'^2}}   = n k T \sim  \frac{1}{3} \rho \overline{v^2},
+%\end{eqnarray}
+%où $n$ est le nombre de molécules par unité de volume. L'approximation n'est pas bien
+% grave car elle est inférieur au pour cent.
+
+\subsection{Calcul de la vitesse}
+Pour chaque cellule il suffit de cumuler les vitesses moyennes  des $N_{V_{Cell}}$  particules.
+Par exemple pour la composante longitudinale $u$ on a :
+\begin{eqnarray}
+u =  \frac{\sum_i ^{N_{V_{Cell}}} v_{x_i}}{N_{V_{Cell}}}
+\end{eqnarray}
+Encore une fois étant données les faibles vitesses de nos écoulements, nous devons
+effectuer  le calcul cumulé  de la vitesse sur de très nombreux  pas de temps $(10^6)$.
+Ce calcul s'effectue pour chaque direction cependant c'est la composante $u$ de la
+vitesse macroscopique suivant $x$ que l'on étudiera notamment suivant sa coordonnée $y$. En effet
+la composante  $v$ de la vitesse macroscopique suivant $y$ est négligeable.
+
+\section{Validation}
+\subsection{Similitude}
+\label{similitudeDSMC}
+Le dispositif utilisé pour la simulation est  assez différent du dispositif expérimental
+mis en oeuvre au laboratoire. La simulation d'un dispositif de taille réelle
+serait extrê-mement coûteuse en temps de calcul. C'est pourquoi nous avons utilisé des
+règles de similitude basées sur les formules analytiques établies
+en régime de glissement (voir chapitre \ref{chapitretheorie}). Nous avons ensuite vérifié
+par quelques tests numériques que ces règles étaient encore
+approximativement vérifiées (avec un écart de 3 \% environ) en régime de transition et en
+régime moléculaire libre. Le dispositif finalement retenu
+pour la simulation est caractérisé par la vraie dimension caractéristique qui est  sa
+hauteur $H$ ($9.38$ $\mu m$), mais sa longueur $L$ est choisie égale
+à 1 $mm$ au lieu de $9.39$ $mm$ pour le dispositif expérimental. D'autre part la largeur
+du dispositif utilisée est de 20 $\mu m$ au lieu de 492 $\mu m $
+mais le traitement des parois verticales est tel que le calcul est conduit ici comme si
+le dispositif était de largeur infinie (parois latérales spéculaires).
+\subsection{Tests de validation}
+Sur ce dispositif nous avons procédé à la validation de notre code en comparant nos
+résultats à ceux qui ont été obtenus par d'autres méthodes
+dans des conditions considérées ici comme des cas tests. On a fait appel à deux séries de
+comparaison.
+\begin{itemize}
+\item La comparaison de nos profils de pression avec ceux obtenus en régime de glissement
+par la méthode NS continue.
+\item La comparaison des profils de vitesse $u$ (donnés  suivant $y$) avec les résultats
+adimensionnés  obtenus par \cite{Aoki:1989} en résolvant
+l'équation de Boltzmann linérarisée.
+\end{itemize}
+
+\begin{figure}[h!]
+\centering
+%\include{reseroir}
+%\input{canal.pstex_t}
+\begin{picture}(0,0)%
+\epsfig{file=canal.eps}%
+\end{picture}%
+\setlength{\unitlength}{3947sp}%
+%
+\begingroup\makeatletter\ifx\SetFigFont\undefined%
+\gdef\SetFigFont#1#2#3#4#5{%
+\reset@font\fontsize{#1}{#2pt}%
+\fontfamily{#3}\fontseries{#4}\fontshape{#5}%
+\selectfont}%
+\fi\endgroup%
+\begin{picture}(6529,3174)(618,-2923)
+\put(2391,-1475){\makebox(0,0)[lb]{\smash{{\SetFigFont{10}{12.0}{\rmdefault}{\mddefault}{\updefault}{\color[rgb]{0,0,0}$W$}%
+}}}}
+\put(618,-1340){\makebox(0,0)[lb]{\smash{{\SetFigFont{10}{12.0}{\rmdefault}{\mddefault}{\updefault}{\color[rgb]{0,0,0}$H_{in}$}%
+}}}}
+\put(1256,-2365){\makebox(0,0)[lb]{\smash{{\SetFigFont{10}{12.0}{\rmdefault}{\mddefault}{\updefault}{\color[rgb]{0,0,0}$L_{in}$}%
+}}}}
+\put(3366,-2642){\makebox(0,0)[lb]{\smash{{\SetFigFont{10}{12.0}{\rmdefault}{\mddefault}{\updefault}{\color[rgb]{0,0,0}$L$}%
+}}}}
+\put(5247,-2878){\makebox(0,0)[lb]{\smash{{\SetFigFont{10}{12.0}{\rmdefault}{\mddefault}{\updefault}{\color[rgb]{0,0,0}$L_{out}$}%
+}}}}
+\put(6441,-1575){\makebox(0,0)[lb]{\smash{{\SetFigFont{10}{12.0}{\rmdefault}{\mddefault}{\updefault}{\color[rgb]{0,0,0}$H_{out}$}%
+}}}}
+\put(3449,-2163){\makebox(0,0)[lb]{\smash{{\SetFigFont{10}{12.0}{\rmdefault}{\mddefault}{\updefault}{\color[rgb]{0,0,0}$H$}%
+}}}}
+\end{picture}%
+%\includegraphics[scale=0.5]{canal.eps}
+\caption{Shéma du microcanal simulé dans nos expériences numériques. A l'exception des
+parois latérales qui sont spéculaires, les autres parois sont  maxwelliennes. \label{canalxyz}}
+\label{reseroir}
+\end{figure}
+
+\subsection*{Profil de Pression}
+Sur la figure \ref{Pression} nous présentons l'étude  du profil de pression suivant $x$,
+obtenu avec notre code. Les conditions expérimentales sont une pression aval de  $2.593
+\times 10^{4}$ $Pa$, une pression amont $8.643 \times 10^{3}$ $Pa$, une température de
+$295 K$, une accommodation totale à la paroi pour $Kn = 0.1$. Le nombre de cellules est
+de 32 dans le sens de la longueur et jusqu'à 64 dans la section du microcanal.
+\begin{figure}[t!]
+\centering
+%\input{Pression}
+\begin{picture}(0,0)%
+\includegraphics{Pression3}%
+\end{picture}%
+\begingroup
+\setlength{\unitlength}{0.0200bp}%
+\begin{picture}(18000,9720)(0,0)%
+\put(2750,1650){\makebox(0,0)[r]{\strut{} 8000}}%
+\put(2750,3154){\makebox(0,0)[r]{\strut{} 12000}}%
+\put(2750,4658){\makebox(0,0)[r]{\strut{} 16000}}%
+\put(2750,6162){\makebox(0,0)[r]{\strut{} 20000}}%
+\put(2750,7666){\makebox(0,0)[r]{\strut{} 24000}}%
+\put(2750,9170){\makebox(0,0)[r]{\strut{} 28000}}%
+\put(3025,1100){\makebox(0,0){\strut{} 0}}%
+\put(5383,1100){\makebox(0,0){\strut{} 0.0002}}%
+\put(7742,1100){\makebox(0,0){\strut{} 0.0004}}%
+\put(10100,1100){\makebox(0,0){\strut{} 0.0006}}%
+\put(12458,1100){\makebox(0,0){\strut{} 0.0008}}%
+\put(14817,1100){\makebox(0,0){\strut{} 0.001}}%
+\put(17175,1100){\makebox(0,0){\strut{} 0.0012}}%
+\put(550,5410){\rotatebox{90}{\makebox(0,0){\strut{}$P$ $[Pa]$}}}%
+\put(10100,275){\makebox(0,0){\strut{}$x$ $[m]$}}%
+\put(14950,8595){\makebox(0,0)[r]{\strut{}$P_{Cell}$ simple}}%
+\put(14950,8045){\makebox(0,0)[r]{\strut{}$P_{Cell}$ multiple}}%
+\put(14950,7495){\makebox(0,0)[r]{\strut{}Th\'eorie}}%
+\put(2910,9700){\makebox(0,0)[l]{\strut{}a)}}%
+\end{picture}%
+\endgroup
+%GNUPLOT: LaTeX picture with Postscript
+
+\begin{picture}(0,0)%
+\includegraphics{Pression4}%
+\end{picture}%
+\begingroup
+\setlength{\unitlength}{0.0200bp}%
+\begin{picture}(18000,9720)(0,0)%
+\put(2475,1650){\makebox(0,0)[r]{\strut{} 800}}%
+\put(2475,3154){\makebox(0,0)[r]{\strut{} 1200}}%
+\put(2475,4658){\makebox(0,0)[r]{\strut{} 1600}}%
+\put(2475,6162){\makebox(0,0)[r]{\strut{} 2000}}%
+\put(2475,7666){\makebox(0,0)[r]{\strut{} 2400}}%
+\put(2475,9170){\makebox(0,0)[r]{\strut{} 2800}}%
+\put(2750,1100){\makebox(0,0){\strut{} 0}}%
+\put(5154,1100){\makebox(0,0){\strut{} 0.0002}}%
+\put(7558,1100){\makebox(0,0){\strut{} 0.0004}}%
+\put(9963,1100){\makebox(0,0){\strut{} 0.0006}}%
+\put(12367,1100){\makebox(0,0){\strut{} 0.0008}}%
+\put(14771,1100){\makebox(0,0){\strut{} 0.001}}%
+\put(17175,1100){\makebox(0,0){\strut{} 0.0012}}%
+\put(550,5410){\rotatebox{90}{\makebox(0,0){\strut{}$P$ $[Pa]$}}}%
+\put(9962,275){\makebox(0,0){\strut{}$x$ $[m]$}}%
+\put(14950,8595){\makebox(0,0)[r]{\strut{}$P_{Cell}$ simple}}%
+\put(14950,8045){\makebox(0,0)[r]{\strut{}fit $R^2 = 0.995 $}}%
+\put(2720,9700){\makebox(0,0)[l]{\strut{}b)}}%
+\end{picture}%
+\endgroup
+\caption{Pression moyennée à l'intérieur d'un microcanal sur 100 000 pas de temps pour
+$Kn = 0.1$ a) et $Kn = 1.0$ b). a) Les cercles pleins indiquent qu'il n'y a qu'une seule
+cellule dans la section. Les  cercles \guillemotleft vide\guillemotright \, indiquent
+qu'il y a plusieurs cellules dans la section (4,16,64). Enfin le profil de pression
+théorique provient de l'équation (\ref{p})
+reduite au premier ordre. b) Pour ce calcul, il n'y a qu'une seule cellule par section,
+les points ont été approximés par une droite du type
+$y = ax + b$, où $a= -178902\times 10^{-6}$ et $b = 2719$, le coefficient statistique
+$R^2 =  0.995$  indique la linérarité de la pression dans le microcanal
+pour ce régime d'écoulement.}
+\label{Pression}
+\end{figure}
+La comparaison théorique s'effectue avec l'équation (\ref{p}) réduite au premier ordre
+qui provient de la résolution des
+équations NS. L'accord est globalement très bon. Or il est habituel de considérer que
+pour un écoulement isotherme à $Kn = 0.1$ le modèle continu (avec conditions de glissement)
+donne des résultats corrects. Par conséquent on peut considérer que la comparaison
+présentée sur la figure \ref{Pression}a valide globalement notre méthode
+notamment sur les points méthodologiques  évoqués précédemment :  le maintien de la
+pression dans les réservoirs par rapport aux conditions  initiales,
+le $N_S$ variable tout le long du tube et la fonction zoom, en effet :
+\begin{itemize}
+\item La variation de la pression n'excède pas 0.5 \% dans les réservoirs d'entrée et de sortie.
+\item Le $N_R$ variable n'entraîne pas comportement aberrant.
+\item L'influence de la fonction zoom sur la pression n'est pas visible : en effet sur
+les points centraux (\emph{cf} fig. \ref{Pression}a, on a fait varier le nombre de
+cellules utilisées  pour un même $x$
+(jusqu'à 64) :  on constate que dans toutes les cellules d'une même section la pression
+reste la même, quelque soit le choix du maillage.
+\end{itemize}
+
+Par ailleurs sur la figure \ref{Pression}b,  pour $Kn = 1$, on retrouve un profil
+linéaire de pression souvent évoqué dans la littérature.
+
+Un point reste pourtant  à commenter. Il s'agit des petits sauts de pressions visibles à
+l'entrée  et à la sortie du microcanal. Ces sauts sont certainement dûs au  maillage  des
+réservoirs.  En effet, les réservoirs sont composés de quatre cellules subdivisées en 32
+sous cellules. Les effets physiques de l'écoulement sont bien pris en compte par les
+collisions dans les sous cellules mais les calculs des valeurs macroscopiques (pression,
+vitesse) qui s'effectuent sur la cellule induisent une moyenne de  la pression ou de la
+vitesse alors que ces grandeurs
+ne sont pas nécessairement  constantes sur la totalité de la cellule.
+
+\subsection*{Profil de vitesse}
+
+Dans ce deuxième type de comparaison nous nous intéressons au profil de la vitesse $u$
+dans la sens de la hauteur $y$. Le microcanal simulé est le même que celui sur la figure
+\ref{reseroir}. Les \guillemotleft conditions expérimentales\guillemotright \, sont les
+mêmes que dans les  figures  \ref{DebitQ} et \ref{Pression}, \emph{i.e.} $P_{in} = 2740$
+$Pa$, $P_{out} = 908$ $Pa$ pour le figure \ref{DebitQ} et $P_{in} = 2.593 \times 10^{4}$
+$Pa$, $P_{out}= 8.643 \times 10^{3}$ $Pa$ pour le figure \ref{DebitQ}. Dans les deux cas
+l'accommodation à la paroi est totalement diffuse. Ces deux études correspondent à deux
+nombres de Knudsen différents respectivement 0.1 (régime de glissement) et 1 (régime de
+transition).  La configuration des cellules relève de  la représentation multiple
+présentée dans la section \ref{repremul}. Nous comparons  les profils de vitesses  avec
+les solutions de l'équation de Boltzmann linéarisée obtenues par \cite{Aoki:1989} avec le
+modèle hard-sphère  et, pour  des parois supposées totalement diffuses.
+
+Les auteurs de cette étude ont admis que le gradient de pression adimensionné de
+l'équation (\ref{The12}) $\nu_{ca} = \frac{H}{P} \frac{d P}{ d x}$ est petit devant 1 ce
+qui est généralement
+vérifié.
+\begin{figure}[t!]
+\hspace{-0.3cm}
+\begin{picture}(0,0)%
+\includegraphics{profil4a}%
+\end{picture}%
+\begingroup
+\setlength{\unitlength}{0.0200bp}%
+\begin{picture}(10800,10800)(0,0)%
+\put(2200,1650){\makebox(0,0)[r]{\strut{} 0.2}}%
+\put(2200,3083){\makebox(0,0)[r]{\strut{} 0.4}}%
+\put(2200,4517){\makebox(0,0)[r]{\strut{} 0.6}}%
+\put(2200,5950){\makebox(0,0)[r]{\strut{} 0.8}}%
+\put(2200,7383){\makebox(0,0)[r]{\strut{} 1}}%
+\put(2200,8817){\makebox(0,0)[r]{\strut{} 1.2}}%
+\put(2200,10250){\makebox(0,0)[r]{\strut{} 1.4}}%
+\put(2475,1100){\makebox(0,0){\strut{} 0}}%
+\put(3975,1100){\makebox(0,0){\strut{} 0.1}}%
+\put(5475,1100){\makebox(0,0){\strut{} 0.2}}%
+\put(6975,1100){\makebox(0,0){\strut{} 0.3}}%
+\put(8475,1100){\makebox(0,0){\strut{} 0.4}}%
+\put(9975,1100){\makebox(0,0){\strut{} 0.5}}%
+\put(7200,9500){\makebox(0,0)[l]{\strut{}$Kn_m = 0.1$}}%
+\put(2400,10700){\makebox(0,0)[l]{\strut{}a)}}%
+\put(550,5950){\rotatebox{90}{\makebox(0,0){\strut{}$u(y) / u(0) $}}}%
+\put(6225,275){\makebox(0,0){\strut{}$y/h$}}%
+\put(6600,2775){\makebox(0,0)[r]{\strut{}Lin. Boltzmann}}%
+\put(6600,2225){\makebox(0,0)[r]{\strut{}DSMC}}%
+\end{picture}%
+\endgroup
+\begin{picture}(0,0)%
+\includegraphics{profil5a}%
+\end{picture}%
+\begingroup
+\setlength{\unitlength}{0.0200bp}%
+\begin{picture}(10800,10800)(0,0)%
+\put(2200,1650){\makebox(0,0)[r]{\strut{} 0.2}}%
+\put(2200,3083){\makebox(0,0)[r]{\strut{} 0.4}}%
+\put(2200,4517){\makebox(0,0)[r]{\strut{} 0.6}}%
+\put(2200,5950){\makebox(0,0)[r]{\strut{} 0.8}}%
+\put(2200,7383){\makebox(0,0)[r]{\strut{} 1}}%
+\put(2200,8817){\makebox(0,0)[r]{\strut{} 1.2}}%
+\put(2200,10250){\makebox(0,0)[r]{\strut{} 1.4}}%
+\put(2475,1100){\makebox(0,0){\strut{} 0}}%
+\put(3975,1100){\makebox(0,0){\strut{} 0.1}}%
+\put(5475,1100){\makebox(0,0){\strut{} 0.2}}%
+\put(6975,1100){\makebox(0,0){\strut{} 0.3}}%
+\put(8475,1100){\makebox(0,0){\strut{} 0.4}}%
+\put(9975,1100){\makebox(0,0){\strut{} 0.5}}%
+\put(7200,9500){\makebox(0,0)[l]{\strut{}$Kn_m = 1.0$}}%
+\put(2400,10700){\makebox(0,0)[l]{\strut{}b)}}%
+\put(550,5950){\rotatebox{90}{\makebox(0,0){\strut{}$u(y) / u(0)  $}}}%
+\put(6225,275){\makebox(0,0){\strut{}$y/h$}}%
+\put(6600,2775){\makebox(0,0)[r]{\strut{}Lin. Boltzmann}}%
+\put(6600,2225){\makebox(0,0)[r]{\strut{}DSMC}}%
+\end{picture}%
+\endgroup
+\caption{Comparaison de profils de vitesses  obtenu avec notre DSMC au centre du
+microcanal avec la linéarisation de l'équation de Boltzmann (\cite{Aoki:1989}), dans les
+deux cas l'accommodation à la paroi est totale, sur la figure a) $Kn_m = 0.1$ tandis que
+$Kn_m = 1.0$ sur la figure b).}
+\label{profil}
+\end{figure}
+Les profils de vitesses de  \cite{Aoki:1989} ne sont donnés que pour une forme
+adimensionnée $\frac{u}{\nu \sqrt{2 {\cal R} T}}$, où le gradient de pression
+adimensionné $\nu_{ca}$
+reste inconnu, ( par  conséquent,  cette validation permet seulement de   comparer  des
+profils adimensionnés. Les comparaisons entre ce modèle et nos simulations DSMC sont présentées
+sur les figures \ref{profil}a et  \ref{profil}b. Les résultats sont en parfait accord.
+Cet accord peut sembler \emph{a priori} surprenant car l'une des hypothèses de
+\cite{Aoki:1989}  est que le gradient de pression longitudinal est uniforme, or
+particulièrement pour le cas où $Kn = 0.1$, l'analyse du gradient de pression
+de la figure \ref{Pression}a montre que ce n'est pas le cas (cette non linéarité est en
+accord avec la théorie continue en régime de glissement \emph{cf} équation (\ref{p})).
+Mais a y regarder de plus près la contradiction n'est ici qu'apparente. En effet les
+grandeurs portées en \ref{profil} sont, comme on l'a dit plus haut,
+des quantités adimensionnées; la vitesse de référence $u(0)$ représente en fait la
+vitesse locale sur l'axe,  proportionnelle au gradient local $\frac{H}{P} \frac{d P}{ d x}$.
+Si on se rapporte à l'expression analytique de la vitesse donnée en (\ref{The0444}) on
+constate que -au moins en régime de glissement- cette quantité adimensionnée
+ne dépend plus du gradient local.
+
+Par ailleurs, pour le cas où $Kn = 1.0$, la figure \ref{Pression}b  montre que le
+pression est uniforme dans le microconduit : et l'hypothèse de \cite{Aoki:1989} n'est
+donc pas contredite ici.
+Mais la discussion précédente a clairement montre que la validation résultant des figures
+\ref{profil} porte surtout sur la dépendance en $y$ mais n'apporte pas de
+preuve décisive sur la dépendance de la vitesse en $x$ puisque le gradient de pression
+qui dépend de $x$ à disparu de la quantité adimensionnée $u(y)/u(0)$.
+
+%\subsection{Débit massique}
+%\begin{table}[htdp]
+%\begin{center}
+%\begin{tabular}{l c c c c }
+%\hline
+%\hline
+% $Q_{exp}$ $[kg/s]$ & $Q_{mc}$   $[kg/s]$& $P_{in}$ $[Pa]$& $P_{out}$ $[Pa]$& $T_{exp}$ $[T]$\\
+%\hline
+%1.290 $\times 10^{-11}$& 1.261 $\times 10^{-11}$&  2741.1 & 908.88  & 295.70 \\
+%9.84 $\times 10^{-12}$& 9.834 $\times 10^{-12}$&  2113.2 & 708.82  & 295.13 \\
+%7.52 $\times 10^{-12}$& 7.750 $\times 10^{-12}$&  1584.8 & 537.44  & 295.65 \\
+%5.36 $\times 10^{-12}$& 5.114 $\times 10^{-12}$&  1040.9 & 346.81  & 295.66 \\
+%3.32$ \times 10^{-12}$& 3.089 $\times 10^{-12}$&  595.0   & 197.51  & 295.37 \\
+%2.25$ \times 10^{-12}$& 2.162 $\times 10^{-12}$&  379.1   & 130.159 & 295.36 \\
+%\hline
+%\hline
+%\end{tabular}
+%\end{center}
+%\caption{Données expérimentales et résultats pour la simulation numérique DSMC.}
+%\label{DSMC_pt}
+%\end{table}%
+% \begin{figure}[h!]
+%\centering
+%\input{DSMC2}
+%\begin{picture}(0,0)%
+%\includegraphics{DSMC}%
+%\end{picture}%
+%\begingroup
+%\setlength{\unitlength}{0.0200bp}%
+%\begin{picture}(18000,9720)(0,0)%
+%\put(2200,1650){\makebox(0,0)[r]{\strut{} 1}}%
+%\put(2200,3530){\makebox(0,0)[r]{\strut{} 1.5}}%
+%\put(2200,5410){\makebox(0,0)[r]{\strut{} 2}}%
+%\put(2200,7290){\makebox(0,0)[r]{\strut{} 2.5}}%
+%\put(2200,9170){\makebox(0,0)[r]{\strut{} 3}}%
+%\put(2475,1100){\makebox(0,0){\strut{} 0.1}}%
+%\put(9825,1100){\makebox(0,0){\strut{} 1}}%
+%\put(17175,1100){\makebox(0,0){\strut{} 10}}%
+%\put(550,5410){\rotatebox{90}{\makebox(0,0){\strut{}$G$}}}%
+%\put(9825,275){\makebox(0,0){\strut{}$\delta_m$ }}%
+%\put(9075,8595){\makebox(0,0)[r]{\strut{}${\cal{P}} = 3$}}%
+%\put(9075,8045){\makebox(0,0)[r]{\strut{}DSMC $\alpha = 0.91$}}%
+%\put(9075,7495){\makebox(0,0)[r]{\strut{}Loyalka $\alpha = 1.00$}}%
+%\put(9075,6945){\makebox(0,0)[r]{\strut{}Loyalka $\alpha = 0.96$}}%
+%\put(9075,6395){\makebox(0,0)[r]{\strut{}Loyalka $\alpha = 0.92$}}%
+%\end{picture}%
+%\endgroup
+%\caption{Comparaison du débit massique normalisé avec notre DSMC}
+%\label{DSMC2}
+%\end{figure}
+
+\subsection{Conclusion}
+D'importants éléments qui concourent à la  validation de notre simulation Monte-Carlo
+sont apportés par la double comparaisons simulation/théorie présentées ci-dessus. La
+fonction zoom et la représentation variable qui lui est associée, sont des outils très
+puissants. Les possibilités de cette fonction sont nombreuses; cependant nous ne nous
+sommes intéressés qu'aux maillages des
+des sections  situées vers le milieu  du microcanal pour obtenir les profils de vitesses.
+
+Dans les prochains chapitres, notre simulation sera utilisée comme un prolongement de nos
+expériences de laboratoire. Là où l'expérience ne peut pas donner de résultat pour
+l'instant, la simulation de Monte Carlo sera associée à des paramètres expérimentaux.
+Ainsi, la simulation sera centrée sur l'étude des profils de vitesses pour des nombres de
+Knudsen allant de  0.1 à 0.3 avec des coefficients d'accommodations \guillemotleft
+expérimentaux\guillemotright \,à déterminés dans le  régime glissement.
+
+%\bibliographystyle{Classes/jmb}
+%\bibliography{biblio}
+
+%\end{document}

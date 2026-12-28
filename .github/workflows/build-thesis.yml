@@ -1,0 +1,38 @@
+name: Build French thesis PDF
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out thesis
+        uses: actions/checkout@v4
+
+      - name: Install TeX Live
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y \
+            ghostscript \
+            texlive-bibtex-extra \
+            texlive-fonts-recommended \
+            texlive-lang-french \
+            texlive-latex-extra
+
+      - name: Build PDF
+        run: make pdf TEXBIN=/usr/bin KPSEWHICH=/usr/bin/kpsewhich
+
+      - name: Upload PDF
+        uses: actions/upload-artifact@v4
+        with:
+          name: french-thesis-pdf
+          path: French/main.pdf
+          if-no-files-found: error

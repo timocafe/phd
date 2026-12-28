@@ -1,0 +1,35 @@
+#Pour la couleur
+#set terminal epslatex color
+set terminal epslatex
+
+set out "Temperature.eps"
+
+set size 0.6,0.6
+set xrange [0:1200]
+set yrange [295.5:296]
+set ytics 0.1
+set xtics 400
+
+
+set key left bottom
+
+set ylabel "$T [\\textrm{\\degre $K$}]$" + 1.1
+set xlabel "$t [s]$"
+
+#f(x)=a+b*x
+
+#fit f(x) 'manipHe.txt' using 1:3 via a,b;
+
+set style line 1 pt 1 lt 1 lw 1 #losange blanc
+set style line 2 pt 2 lt 0 lw 4 #rond blanc
+set style line 3 pt 3 lt 1 lw 1 #croix +
+set style line 4 pt 4 lt 1 lw 1 #croix x
+set style line 5 pt 5 lt 1 lw 1 #carré blanc
+set style line 6 pt 6 lt 1 lw 1 #losange noir
+set style line 7 pt 7 lt 1 lw 1 #rond noir
+ 
+set out "Temperature.eps";  plot "manipHe.txt" using  1:($5)+274.15 w l   title "$He$" linestyle 1
+
+
+set terminal pop
+

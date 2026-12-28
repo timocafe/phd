@@ -1,0 +1,65 @@
+set terminal epslatex
+set out "TubeHe25.eps"
+#set grid
+#set key box
+set ytics 1
+set title "H\\'elium"
+#Pour presentation
+#set size 0.75,0.75
+#pour papier
+set size 1,0.65
+set xrange [0:0.3]
+set yrange [1:7]
+set key left top
+set ylabel "$S$"
+set xlabel "$Kn_m$"
+
+fHe(x)=1+aHe*x
+gHe(x)=1+bHe*x+cHe*x**2
+
+fAr(x)=1+aAr*x
+gAr(x)=1+bAr*x+cAr*x**2
+
+fN2(x)=1+aN2*x
+gN2(x)=1+bN2*x+cN2*x**2
+
+fXe(x)=1+aXe*x
+gXe(x)=1+bXe*x+cXe*x**2
+
+fit fHe(x) 'He_5n.txt' using 1:2 via aHe
+fit gHe(x) 'He_5n.txt' using 1:2 via bHe,cHe
+
+fit fAr(x) 'Ar_5n.txt' using 1:2 via aAr
+fit gAr(x) 'Ar_5n.txt' using 1:2 via bAr,cAr
+
+fit fN2(x) 'N2_5n.txt' using 1:2 via aN2
+fit gN2(x) 'N2_5n.txt' using 1:2 via bN2,cN2
+
+fit fN2(x) 'Xe_5n.txt' using 1:2 via aXe
+fit gN2(x) 'Xe_5n.txt' using 1:2 via bXe,cXe
+
+set style line 6 lt 0 lw 2
+set style line 2 lt 1 pt 8 ps 1
+set style line 3   lt 1 pt 7 ps 1
+set style line 4 lt 2 pt 7 ps 1
+set style line 5 lt 3 pt 7 ps 1
+set style line 1 lt -1 lw 1
+
+#set out "TubeAr50.eps";plot     "Ar_5n.txt" using  1:2 title "$Ar$" linestyle 4
+#set out "TubeAr50.eps";replot fAr(x) notitle linestyle 6 w l
+#set out "TubeAr50.eps";replot gAr(x) notitle linestyle 1 w l
+
+#set out "TubeN250.eps";plot   "N2_5n.txt" using  1:2 title "$N_2$" linestyle 3
+#set out "TubeN250.eps";replot fN2(x) notitle linestyle 6 w l
+#set out "TubeN250.eps";replot gN2(x) notitle linestyle 1 w l
+
+ 
+set out "TubeHe50.eps";plot "He_5n.txt" using  1:2 title "$He$" linestyle 5
+set out "TubeHe50.eps";replot fHe(x) title "$1^{er}$" linestyle 6 w l
+set out "TubeHe50.eps";replot gHe(x) title "$2^{nd}$" linestyle 1 w l
+
+
+
+set output
+set terminal pop
+

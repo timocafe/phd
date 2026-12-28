@@ -1,0 +1,9 @@
+
+
+f(x)=1+a1*x
+g(x)=1+a2*x+b2*x**2
+
+fit f(x) 'Ar_5n.txt' using 1:2 via a1
+fit g(x) 'Ar_5n.txt' using 1:2 via a2,b2
+
+

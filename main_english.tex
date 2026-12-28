@@ -1,0 +1,78 @@
+\documentclass[twoside,11pt]{Classes/CUEDthesisPSnPDF}
+
+\usepackage{graphicx}
+\usepackage{graphics}
+\usepackage{pifont}
+\usepackage{pdfpages}
+\usepackage{amsfonts}
+\usepackage{epstopdf}
+\usepackage{epsfig}
+\usepackage{color}
+\usepackage{latexsym}
+\usepackage{amsmath}
+\usepackage[english]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage{amssymb}
+\usepackage{wasysym}
+
+\graphicspath{{remercie/}{Intro/}{ChapitreEXP/}{ChapitreDSMC/}{ChapitreRES/}{ChapitreRES2/}{annexea/}{biblio/}}
+
+\ifpdf
+\pdfinfo { /Title  (Study of Isothermal Gas Flows in Microchannels: From the Hydrodynamic
+  Regime to the Near-Free-Molecular Regime)
+  /Creator (TeX)
+  /Producer (pdfTeX)
+  /Author (Timothée Ewart)
+  /Subject (PhD thesis)
+/Keywords (PhD, Thesis, rarefied gas flows)}
+\pdfcatalog { /PageMode (/UseOutlines)
+/OpenAction (fitbh) }
+\fi
+
+\title{Study of Isothermal Gas Flows in Microchannels: From the Hydrodynamic Regime to
+the Near-Free-Molecular Regime}
+\author{Timothée Ewart}
+\collegeordept{Polytechnic University of Marseille \\ IUSTI-UMR-CNRS-6595}
+\university{University of Provence}
+\crest{\includegraphics[width=30mm]{LogoOfficiel.eps}}
+\renewcommand{\submittedtext}{Thesis submitted on 21 September 2007 for the degree of}
+\degree{Doctor of Energy Mechanics \vspace{0.4 cm}}
+\jury{Jury:\\[0.74cm]
+  Stéphane Colin (reviewer - INSA Toulouse)\\
+  Jean-Claude Lengrand (reviewer - ICARE Orléans)\\
+  Irina Graur (University of Provence)\\
+  Dimitris Valougeorgis (University of Thessaly)\\
+  David Zeitoun (University of Provence)\\
+J. Gilbert Méolans (thesis supervisor - University of Provence)}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+\cleardoublepage
+
+\begin{center}
+  \textbf{WARNING: This is an automatic translation from the original French thesis using
+  Mistral Nemo Instruct 12B (4-bit) with MLX-LM.}
+
+  Machine translation may contain errors, particularly in technical terminology, and has
+  not been fully reviewed by a human translator. The original French thesis is
+  authoritative. Take this translation as it is, or learn French!
+\end{center}
+\clearpage
+
+\tableofcontents
+\include{../English/Dedication/dedication}
+\include{../English/nomenclature/noman}
+\include{../English/Intro/Intro}
+\include{../English/ChapitreEXP/Chapitre_exp}
+\include{../English/ChapitreTHE/Chapitre_the}
+\include{../English/ChapitreDSMC/Chapitre_DSMC}
+\include{../English/ChapitreRES/Chapitre_res}
+\include{../English/ChapitreRES2/Chapitre_res2}
+\include{../English/Conclusion/Conclusion}
+\include{../English/annexea/ana}
+\addcontentsline{toc}{chapter}{References}
+\bibliographystyle{Classes/jmb}
+\bibliography{biblio/biblio}
+\include{../English/Abstract/abstract}
+\end{document}

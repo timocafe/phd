@@ -1,0 +1,51 @@
+set terminal epslatex
+#set grid
+#set key box
+
+set ytics 0.5 
+#version abstract
+set size 1,0.65
+set key top left
+#version presentation oral
+#set size 0.55,0.6 
+set xrange [0:0.3]
+set yrange [-1:1]
+#set key left top
+#set label "Argon" at 0.02,-0.5
+
+set ylabel "$e^i$"
+set xlabel "$Kn_m$"
+
+set style line 1 lt 1 lw 1
+set style line 2 lt 1 pt 8 ps 1
+set style line 3 lt 1 pt 7 ps 1 lw 2
+set style line 4 lt 1 pt 2 ps 1 lw 2
+set style line 5 lt 1 pt 6 ps 1
+set style line 6 lt 2 lw 1
+
+set label "$e^i_{1er} \\hspace{0.5cm} \\circ $" at 0.02,0.8
+set label "$e^i_{2nd} \\hspace{0.45cm}\\bullet $" at 0.02,0.45
+
+set title "Azote"
+set out "residuN250.eps";plot     "N2_res2.txt" using  1:2 notitle     linestyle 3
+set out "residuN250.eps";replot   "N2_res1.txt" using  1:2 notitle     linestyle 4
+set out "residuN250.eps";replot 0 notitle linestyle 1
+
+set title "X\\'enon"
+set out "residuXe50.eps";plot     "Xe_res2.txt" using  1:2 notitle     linestyle 3
+set out "residuXe50.eps";replot   "Xe_res1.txt" using  1:2 notitle     linestyle 4
+set out "residuXe50.eps";replot 0 notitle linestyle 1
+
+set title "Argon"
+set out "residuAr50.eps";plot     "Ar_res2.txt" using  1:2 notitle     linestyle 3
+set out "residuAr50.eps";replot   "Ar_res1.txt" using  1:2 notitle     linestyle 4
+set out "residuAr50.eps";replot 0 notitle linestyle 1
+
+set title "H\\'elium"
+set out "residuHe50.eps";plot     "He_res2.txt" using  1:2 notitle     linestyle 3
+set out "residuHe50.eps";replot   "He_res1.txt" using  1:2 notitle     linestyle 4
+set out "residuHe50.eps";replot 0 notitle linestyle 1
+
+set output
+set terminal pop
+

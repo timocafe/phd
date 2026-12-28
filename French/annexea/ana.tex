@@ -1,0 +1,231 @@
+\appendix
+\chapter{Densité de probabilité et fonction de répartition}
+\label{annexeA}
+Nous souhaitons obtenir une variable aléatoire $x$ comprise dans l'intervalle $[a-b]$ de
+densité de probabilité  $f(x)$  \footnote{Nous rappelons qu'une densité de probabilité
+  est une fonction intégrable, positive, croissante, et qu'elle vérifie la relation de
+normalisation ($\int_a^b f(x) dx =1$).} connue,  à partir d'une autre variable aléatoire
+$\xi$ uniformément repartie entre 0 et 1.
+Pour que la correspondance entre $\xi$ et x soit pertinente il faut satisfaire un certain
+nombres de conditions requises essentiellement par les axiomes du calcul des probabilités.
+Si $\xi$ est une variable aléatoire uniformément répartie entre 0 et 1, cela signifie que
+la probabilité élémentaire pour que cette variable ait une valeur comprise entre
+$\xi$ et $\xi + d \xi$ est
+\begin{eqnarray}
+  1 \cdot d \xi;
+  \label{A1}
+\end{eqnarray}
+tout comme la probabilité élémentaire pour que la variable aléatoire $x$  ait une valeur
+comprise entre $x_{\xi}$ et $x_{\xi} + dx$ sera
+\begin{eqnarray}
+  f(x_{\xi}) dx.
+  \label{A2}
+\end{eqnarray}
+La première condition pour que la valeur $x_{\xi}$ de $x$ corresponde au tirage de la
+valeur $\xi$ est que l'on puisse écrire l'égalité de ces probabilités
+élémentaires :
+\begin{eqnarray}
+  f(x_{\xi}) d \xi = 1 \cdot d \xi,
+  \label{A3}
+\end{eqnarray}
+quelque soit la valeur $\xi$ tirée et donc finalement quelque soit $x$. La relation peut
+donc se réécrire
+\begin{eqnarray}
+  d \xi = f(x) d x.
+  \label{A4}
+\end{eqnarray}
+Mais mathématiquement (\ref{A4}) est équivalente à
+\begin{eqnarray}
+  \int_0^{\xi} = \xi = \int_a^{x_{\xi}} f(x) dx
+  \label{A5}
+\end{eqnarray}
+L'intégrale du second membre est appelée  fonction de répartition ($F(x_\xi) =
+\int_a^{x_{\xi}} f(x) dx$). On note d'ailleurs
+que cette fonction   de $x_{\xi}$ ou plus généralement de $x$ peut se tracer aisément  à
+partir de la fonction
+$f(x)$ puisque elle représente en tout point $x$ l'aire algébrique comprise entre $f(x)$
+et l'axe des abscisses (figure \ref{figproba}).
+Le sens physique de la relation  (\ref{A5}) est évident : \guillemotleft la probabilité
+$\xi$ de trouver la variable aléatoire uniformément réparti entre
+0 et la valeur $\xi$, doit être égale à la probabilité de trouver la variable aléatoire
+$x$ entre $a$ et la valeur $x_{\xi}$ de $x$ qui
+lui correspond\guillemotright. Mais si (\ref{A4}) et (\ref{A5}) sont mathématiquement et
+physiquement équivalentes, c'est la relation intégrale (\ref{A5})
+qui permet d'établir une correspondance pratique entre le nombre $\xi$ aléatoire mais
+fixé et la valeur $x_{\xi}$ de $x$ qui
+lui correspond. En effet de (\ref{A5})  on tire
+\begin{eqnarray}
+  & x_{\xi} & =  F^{-1}(\xi) \quad \forall x_{\xi} \in [0-1], \\
+\end{eqnarray}
+soit encore,
+\begin{eqnarray}
+  & x &  =  F^{-1}(\xi).
+\end{eqnarray}
+Avant de donner une application concrète signalons que $x$ est souvent une variable
+vectorielle que l'on détermine
+à l'aide de ses composantes $x_1,x_2, x_3$ ou plus généralement par l'intermédiaire de la
+donnée de plusieurs paramètres \emph{e.g.}
+en coordonnées cylindriques ($x_1, \rho , \phi $). Dans ce cas la donnée (ou le tirage)
+de $\xi$ est évidemment un  tirage multiple,
+on tire un triplet de nombres aléatoires $\xi_1, \xi_2, \xi_3$ uniformément  répartis
+entre 0 et 1.  La probabilité $\xi$ de tirer ces trois nombres aléatoires
+s'écrit :
+\begin{eqnarray}
+  \xi = \xi_1 \xi_2 \xi_3.
+\end{eqnarray}
+
+%\emph{i.e.} que la  probabilité pour que $x$ soit  entre une valeur comprise entre  $x$
+% et $x+dx$ est donné par
+%\begin{eqnarray}
+%f(x)dx.
+%\end{eqnarray}
+%Si $x$ appartient à l'intervalle $[a,b]$, la relation de normalisation implique que
+%\begin{eqnarray}
+%\int \limits_{a}^{b}f(x)dx = 1.
+%\label{proba1}
+%\end{eqnarray}
+%On définit maintenant la fonction de répartition $F(X)$ comme
+%\begin{eqnarray}
+%F(X) = \int \limits_{a}^{X}f(x)dx.
+%\end{eqnarray}
+%On génère une variable aléatoire $R_f$ que l'on peut identifier à $F(X)$. La valeur de
+% $x$ est donnée (Figure. \ref{figproba}) par la résolution de l'équation
+%\begin{eqnarray}
+%F(x) = R_f \label{equa2} \\
+%x = F(x)^{-1} (R_f)
+%\label{proba0}
+%\end{eqnarray}
+\begin{figure}[ht]
+  \begin{center}
+    %\input{proba.pstex_t}
+    \begin{picture}(0,0)%
+      \epsfig{file=proba.eps}%
+    \end{picture}%
+    \setlength{\unitlength}{3947sp}%
+    %
+    \begingroup\makeatletter\ifx\SetFigFont\undefined%
+    \gdef\SetFigFont#1#2#3#4#5{%
+      \reset@font\fontsize{#1}{#2pt}%
+      \fontfamily{#3}\fontseries{#4}\fontshape{#5}%
+    \selectfont}%
+    \fi\endgroup%
+    \begin{picture}(3842,2685)(1051,-2386)
+      \put(3601,-1771){\makebox(0,0)[lb]{\smash{{\SetFigFont{12}{14.4}{\rmdefault}{\mddefault}{\updefault}{\color[rgb]{0,0,0}$dx$}%
+      }}}}
+      \put(1051,164){\makebox(0,0)[lb]{\smash{{\SetFigFont{12}{14.4}{\rmdefault}{\mddefault}{\updefault}{\color[rgb]{0,0,0}1}%
+      }}}}
+      \put(4801,-2386){\makebox(0,0)[lb]{\smash{{\SetFigFont{12}{14.4}{\rmdefault}{\mddefault}{\updefault}{\color[rgb]{0,0,0}b}%
+      }}}}
+      \put(1201,-2386){\makebox(0,0)[lb]{\smash{{\SetFigFont{12}{14.4}{\rmdefault}{\mddefault}{\updefault}{\color[rgb]{0,0,0}a}%
+      }}}}
+      \put(1051,-2161){\makebox(0,0)[lb]{\smash{{\SetFigFont{12}{14.4}{\rmdefault}{\mddefault}{\updefault}{\color[rgb]{0,0,0}0}%
+      }}}}
+      \put(4126,-136){\makebox(0,0)[lb]{\smash{{\SetFigFont{12}{14.4}{\rmdefault}{\mddefault}{\updefault}{\color[rgb]{0,0,0}$F(x_{\xi})$}%
+      }}}}
+      \put(3976,-1261){\makebox(0,0)[lb]{\smash{{\SetFigFont{12}{14.4}{\rmdefault}{\mddefault}{\updefault}{\color[rgb]{0,0,0}$f(x)$}%
+      }}}}
+      \put(1666,-316){\makebox(0,0)[lb]{\smash{{\SetFigFont{12}{14.4}{\rmdefault}{\mddefault}{\updefault}{\color[rgb]{0,0,0}$f(x)dx$}%
+      }}}}
+    \end{picture}%
+    \caption{Densité de probabilité $f$ et fonction de répartition $F$}
+    \label{figproba}
+  \end{center}
+\end{figure}
+\subsection*{Exemple : réflexion diffuse à la paroi.}
+
+Dans les problèmes de rebonds  à la paroi décrits par une loi de Maxwell,  les particules
+tests qui rebondissent de façon diffuses  par opposition à celles qui rebondissent
+de façon spéculaires, doivent avoir comme  vitesse,   une variable aléatoire de  densité
+de probabilité $f(v)$. En représentation cartésienne $f(v)$ s'exprime par :
+\begin{eqnarray}
+  f(v) = \frac{2}{C^4 \pi } v_x e^{-v^2_x/C^2} e^{-v^2_y/C^2} e^{-v^2_z/C^2},
+\end{eqnarray}
+avec $v_x$ positif. La fonction de répartition $F(v_{\xi})$  peut se décomposer en un
+produit d'intégrales.
+\begin{eqnarray}
+  \xi  & =  & F(v_{\xi})     =    \frac{2}{C^4 \pi } \int \limits_{0}^{V_X} \int
+  \limits_{- \infty}^{V_Y} \int \limits_{-\infty}^{V_Z} v_x e^{-v^2_x/C^2} e^{-v^2_y/C^2}
+  e^{-v^2_z/C^2} dv_x dv_y dv_z \\
+  & = & \frac{2}{C^4 \pi } \int \limits_{0}^{V_X}  v_x e^{-v^2_x/C^2} dv_x \int
+  \limits_{- \infty}^{V_Y} \int \limits_{-\infty}^{V_Z}e^{-v^2_y/C^2} e^{-v^2_z/C^2} dv_y dv_z.
+  \label{equa1}
+\end{eqnarray}
+Dans cette représentation on constate que
+l'intégrale en $v_x$ s'intègre facilement mais l'intégrale double en $v_y$ et  $v_z$
+n'est pas calculable à l'aide d'une représentation analytique simple.
+Si l'on représente la densité de probabilité à l'aide des coordonnées cylindriques,
+l'expression de $f$ devient :
+\begin{eqnarray}
+  f(v_x,v_r,\theta) = \frac{2}{C^4 \pi }  v_x e^{-v^2_x/C^2} e^{-v^2_r/C^2}.
+\end{eqnarray}
+La probabilité élémentaire  de trouver la molécule réfléchie dans un volume de vitesse
+$d\tau_v$ s'écrit :
+\begin{eqnarray}
+  f(v_x,v_r,\theta)  d\tau_v.
+\end{eqnarray}
+En coordonnées cylindriques l'expression de $d\tau_v$ peut s'obtenir à l'aide du jacobien
+relatif à la transformation,
+\begin{eqnarray}
+  v_x & = & v_x \label{A6} \\ \nonumber
+  v_y & = & v_r \sin \theta \\ \nonumber
+  v_z & = & v_r \cos \theta \\ \nonumber
+\end{eqnarray}
+suivant la relation $d\tau_v =  \displaystyle{ \frac{\partial (v_x,v_y,v_z)}{\partial
+(v_x,v_r,\theta) }}  dv_x dv_r d\theta$, avec
+\begin{eqnarray}
+  \frac{\partial (v_x,v_y,v_z)}{\partial (v_x,v_r,\theta) } =
+  \begin{array}{|ccc|}
+    \displaystyle{\frac{\partial v_x}{\partial v_x}} & \displaystyle{\frac{\partial
+    v_x}{\partial v_r}} & \displaystyle{\frac{\partial v_x}{\partial \theta}} \\
+    \displaystyle{\frac{\partial v_y}{\partial v_x}} & \displaystyle{\frac{\partial
+    v_y}{\partial v_r}} & \displaystyle{\frac{\partial v_y}{\partial \theta}} \\
+    \displaystyle{\frac{\partial v_z}{\partial v_x}} & \displaystyle{\frac{\partial
+    v_z}{\partial v_r}}  &\displaystyle{\frac{\partial v_z}{\partial \theta}} \\
+  \end{array}
+  =
+  \begin{array}{|ccc|}
+    1 & 0 & 0 \\
+    0 & \sin \theta & -v_r \cos \theta  \\
+    0 & \cos \theta  & v_r \sin \theta  \\
+  \end{array}
+  = v_r,
+\end{eqnarray}
+Dans la nouvelle représentation  la probabilité élémentaire s'explicite par :
+\begin{eqnarray}
+  f(v_x,v_r,\theta) d\tau_v= \frac{2}{C^4 \pi }  v_x e^{-v^2_x/C^2} v_r e^{-v^2_r/C^2}
+  dv_x  dv_r d\theta.
+\end{eqnarray}
+Il s'agit ici de déterminer les valeurs  $V_X,V_R, \Phi/2 \pi$ (de $v_x,v_r,\theta/2 \pi
+$) qui rendent la probabilité de tirer un nombre aléatoire entre $[0-\xi]$  égale à la
+probabilité  d'avoir le vecteur vitesse $v$ compris entre  0 et $v_{\xi}$, soit .
+\begin{eqnarray}
+  \xi &  = &  \int_0^{V_X} \frac{2}{C^2} v_x e^{-v^2_x/C^2}  dv_x \int_0^{V_R}
+  \frac{2}{C^2}  v_r e^{-v_r^2/C^2} dv_r \int_0^{\Phi/2 \pi} \frac{1}{2 \pi} d \theta \\
+  & = & \xi_1 \xi_2 \xi_3
+\end{eqnarray}
+On voit que la relation précédente est satisfaite par :
+\begin{eqnarray}
+  \xi_1 & = &  \int_0^{V_X} \frac{2}{C^2} v_x e^{-v^2_x/C^2}  dv_x  =  1 - e^{-V^2_X/C^2}
+  \\ \nonumber
+  \xi_2 & = & \int_0^{V_R}   \frac{2}{C^2}  v_r e^{-v_r^2/C^2} dv_r  = 1 - e^{-V^2_R/C^2}
+  \\ \nonumber
+  \xi_3 & = & \int_0^{\Phi/2 \pi} \frac{1}{2 \pi} d \theta = \theta / 2 \pi \nonumber
+\end{eqnarray}
+D'où l'on tire  aisément :
+\begin{eqnarray}
+  V_X &  = &  C \sqrt{- \ln ( 1- \xi_1)}  \\ \nonumber
+  V_R  & = &  C \sqrt{- \ln ( 1- \xi_2)} \\ \nonumber
+  \Phi & = & 2 \pi \xi_3  \nonumber
+\end{eqnarray}
+En posant suivant l'usage :
+\begin{eqnarray}
+  \texttt{Rand0}  & =  & 1- \xi_1  \\ \nonumber
+  \texttt{Rand1} & =  & 1- \xi_2 \\ \nonumber
+  \texttt{Rand2}  & =  & \xi_3  \nonumber
+\end{eqnarray}
+En tenant compte de cette dernière écriture et de la relation (\ref{A6}), on obtient enfin :
+\begin{eqnarray}
+  V_X     &  = & C \sqrt{- \ln ( \texttt{Rand0})} \\ \nonumber
+  V_Y     &  = &  C \sqrt{- \ln ( \texttt{Rand1})}  \sin (2 \pi \texttt{Rand2}) \\ \nonumber
+  V_Z           &  = &  C \sqrt{- \ln ( \texttt{Rand1})}  \cos (2 \pi \texttt{Rand2}) \nonumber
+\end{eqnarray}

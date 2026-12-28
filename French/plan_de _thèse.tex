@@ -1,0 +1,170 @@
+\documentclass[11pt]{article}
+\usepackage[applemac]{inputenc}
+\begin{document}
+
+%\title{Plan de thèse}
+%\author{titim}
+%\date{}
+%\maketitle
+
+\tableofcontents
+
+\newpage
+%%%% Chapitre 1
+$\%\%\%\%$
+CHAPITRE 1
+$\%\%\%\%$
+\section{Introduction}
+\subsection{Définition et historique de la microfluidique gazeuse}
+\subsubsection{Les écoulements raréfiés}
+\subsubsection{Introduction au libre parcours moyen}
+\subsubsection{Introduction du nombre de Knudsen $Kn$}
+\subsubsection{Les Régimes d'écoulements en fonction de $Kn$}
+\subsubsection{Historique de la microfluidique gazeuse}
+\subsubsection{Modélisations}
+\subsubsection{Expériences}
+
+\subsection{Objectif de ce travail de thèse}
+\subsubsection{Développer un banc de mesure performant}
+\subsubsection{Améliorer la connaissance des écoulements microfluidiques}
+\subsubsection{Développer une simulation numérique pour les conditions expérimentales difficiles}
+
+$\%\%\%\%$
+CHAPITRE 2
+$\%\%\%\%$
+%%%% Chapitre 2
+\section{Les différentes modélisations}
+\subsection{Quelles modélisations pour quels régimes d'écoulements?}
+\subsubsection{Navier-Stockes et ses dérivées : le modèle QGD }
+\subsubsection{Navier-Stockes et les conditions limites pour le régime de glissement}
+\subsubsection{Conditions limites du premier ordre}
+\subsubsection{Conditions limites du second ordre}
+
+\subsection{Au delà des équations de Navier-Stockes: quelques éléments sur la théorie cinétique }
+\subsubsection{S modèle}
+\subsubsection{BGK}
+
+
+$\%\%\%\%$
+CHAPITRE 3
+$\%\%\%\%$
+%%%% Chapitre 3
+\section{Dispositifs expérimentaux}
+
+
+\subsection{Historique des méthodes de mesure}
+\subsubsection{Méthode de mesure à pression constante}
+\subsubsection{Méthode de mesure à volume constant}
+\subsubsection{Méthode de mesure développer pour ce travail de thèse}
+
+\subsection{Méthode de mesure dite de goutte}
+\subsubsection{Principe}
+\subsubsection{Réalisation de la mesure}
+\subsubsection{Inconvénient de la méthode}
+\subsection{Méthode de mesure dite de pression}
+\subsubsection{D'après la loi des gaz parfaits}
+\subsubsection{Une question de température}
+\begin{itemize}
+\item{Acquisition de la temperature}
+\item{Calcul de la stabilité de la température}
+
+\end{itemize}
+\subsubsection{Mesure  de la pression}
+\begin{itemize}
+\item{Acquisition de la pression}
+\item{Approximation stationnaire}
+\item{Variation de pression linéaire}
+\end{itemize}
+\subsubsection{Avantage et limite de la méthode}
+
+$\%\%\%\%$
+CHAPITRE 4
+$\%\%\%\%$
+%%%% Chapitre 4
+\section{Campagne expérimental}
+\subsection{Campagne expérimental dans des microtubes}
+\subsubsection{Descriptions des microtubes}
+\subsubsection{Determination des longueurs caractéristiques }
+\subsubsection{Matériel à vide et fixation des microdispositifs}
+
+\subsection{Campagne dans un tube de 25 $\mu m$}
+\subsubsection{Conditions limites}
+\begin{itemize}
+\item{Premier ordre}
+\item{Second ordrer}
+\end{itemize}
+\subsubsection{Détermination du TMAC}
+\begin{itemize}
+\item{D'après Maxwell}
+\item{D'après Loyalka}
+\end{itemize}
+\subsection{Campagne dans un tube de 50 $\mu m$}
+\subsubsection{conditions limites}
+\subsubsection{TMAC}
+\subsubsection{Comparaison BGK}
+
+\subsection{Campagne dans un tube de 75 $\mu m$}
+\subsubsection{Conditions limites}
+\subsubsection{TMAC}
+\subsubsection{Effet du second ordre}
+
+\subsection{Campagne expérimental dans un microcannal}
+\subsubsection{Description du microcanal}
+\subsubsection{Extension de la méthode de mesure pour tous les régimes}
+\subsubsection{Validité de NS et des conditions limites}
+\subsubsection{TMAC dans le régime de glissement}
+\subsubsection{Comparaison avec la théorie cinétique}
+\subsubsection{TMAC dans le régime transitionel}
+\subsubsection{Microtube et microcanal sur tous les régimes}
+
+$\%\%\%\%$
+CHAPITRE 5
+$\%\%\%\%$
+%%%% Chapitre 5
+\section{Direct Simulation Monte Carlo}
+
+\subsection{Les écoulements raréfiés et la décomposition en élément discret}
+\subsubsection{Equivalence entre les éléments réels et la programmation objet }
+\subsubsection{Le choix d'un langage de programmation objet (C++), avantage, inconvénient}
+
+
+\subsection{DSMC basé sur le principe NTC}
+\subsubsection{Description du principe NTC}
+\subsubsection{Mouvement}
+\subsubsection{collision}
+
+\subsection{Introduction de la représentions multiple}
+\subsubsection{Possibilité d'une fonction zoom}
+\subsubsection{Répartition homogène des particules de simulation}
+\subsubsection{Avantage pour la parallélisation}
+
+\subsection{Parallélisation}
+\subsubsection{Problème de la parallélisation}
+\subsubsection{Librarie MPI inadaptée}
+\subsubsection{Optimisation de la gestion des pointeurs}
+
+\subsection{Conditions limites I/O}
+\subsubsection{Absence de condition limites}
+\subsubsection{Mimétisme de l'expérience}
+\subsubsection{Conservation de la pression}
+
+\subsection{Calcul des valeurs moyennes}
+\subsubsection{Moyennes cumulées}
+\subsubsection{Calcul de la pression}
+\subsubsection{Calcul de la vitesse}
+
+\subsection{Validation}
+\subsubsection{Boltzmann linéarisé}
+\subsubsection{Comparaison des profils de vitesse}
+
+\subsection{Comparaison avec l'expérience dans le régime de glissement}
+\subsubsection{Comparaison du Débit expérience/DSMC}
+\subsubsection{Influence du TMAC}
+$\%\%\%\%$
+CHAPITRE 6
+$\%\%\%\%$
+%%%% Chapitre 6
+\section{Conclusions}
+
+
+\end{document}

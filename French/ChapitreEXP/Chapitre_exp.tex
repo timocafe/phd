@@ -1,0 +1,669 @@
+%\documentclass[oneside,11pt]{Classes/CUEDthesisPSnPDF}
+%\usepackage{graphicx}
+%\usepackage{graphics}
+%\usepackage{amsfonts}
+%\usepackage{epstopdf}
+%\usepackage{pifont}
+%\usepackage{color}
+%\usepackage{latexsym}
+%\usepackage{amsmath}
+%\usepackage[frenchb]{babel}
+%\usepackage[applemac]{inputenc}
+%\begin{document}
+\chapter{Dispositifs expérimentaux}
+\label{chapitreexp}
+\section{Historique des mesures du débit massique}
+Les données microscopiques et macroscopiques  des flux microfluidiques gazeux sont rares
+car ils sont difficiles à mesurer. Les expériences microfluidiques  gazeuses consistent à
+déplacer un gaz par un gradient de pression (majoritaire dans la littérature) ou par un
+gradient thermique entre deux réservoirs à travers un microdispositif\footnote{Nous
+  appellerons microdispositif, un dispositif dont la dimension caractéristique (hauteur,
+diamètre) est de taille micrométrique.}. Compte tenu des caractéristiques physiques de
+ces dispositifs et du manque de technologies adaptées, beaucoup de données intrinsèques
+de l'écoulement ne sont pas pratiquement accessibles (profil de vitesse par exemple), ou
+très difficile d'accès (profil de pression) \cite{Pong:1994}. La caractéristique de
+l'écoulement la plus facile à atteindre  est le débit massique.  Pour le mesurer, la
+première idée est d'utiliser des débitmètres perfectionnés comme l'ont fait
+\cite{Jang:2004} et \cite{Yao:2004}. Mais cette méthode atteint rapidement ses limites
+car les débits minimum mesurables y sont de l'ordre de $10^{-8}$ $kg/s$.  Au cours des 20
+dernières années deux méthodes de mesure de débits se sont imposées. La \guillemotleft
+méthode à pression constante\guillemotright, la plus utilisée, et la \guillemotleft
+méthode à volume constant \guillemotright,  moins utilisée, mais qui peut s'avérer
+extrêmement performante. Nous examinerons ces deux méthodes successivement en expliquant
+leur principe, leur fonctionnement et leurs performances. Ce dernier point est très
+important, car nous mesurerons des débits variant sur quatre décades \emph{i.e.} de
+$10^{-9}$ à $10^{-13}$ $kg/s$.
+
+\subsection{Méthode de mesure à pression constante}
+La méthode de mesure du débit massique dite à \guillemotleft pression constante
+\guillemotright\, consiste à déterminer le débit massique par  la mesure de la variation
+d'un volume causée  par un écoulement gazeux. Depuis l'avènement des microtechnologies et
+la maîtrise des techniques du silicium dans les années 80, l'intérêt pour la
+microfluidique gazeuse est croissant. L'un des pères des expériences en microfluidique
+\cite{Harley:1995}  a mesuré le débit massique par la méthode à pression constante. Ils
+déterminent le mouvement d'une goutte de liquide dans une seringue grâce à un microscope.
+Le déplacement de la goutte modifie la taille du réservoir mais pas sa pression.
+Plusieurs auteurs \cite{Pong:1994}, \cite{Maurer:2003}  s'en sont inspirés  et ont basé
+leur méthode de mesure sur ce même principe. D'autres, dans le cadre de la même méthode
+de base ont utilisé des techniques de détection légèrement différentes. \cite{Zohar:2002}
+ont déterminé visuellement le déplacement du ménisque de la goutte dans une seringue
+graduée et \cite{Colin:2004}, \cite{Lalonde:2001} ont suivi le mouvement de la goutte par
+un système  opto-électronique.
+
+\subsection{Méthode de mesure à volume constant}
+L'autre méthode de mesure utilisée en microfluidique est la méthode de mesure à volume
+constant. Elle consiste à mesurer une faible variation  de la pression dans les
+réservoirs du dispositif expérimental. Cette méthode a été beaucoup moins utilisée: dans
+la littérature nous trouvons quelques références comme, \cite{Porodonov:1974} qui ont
+basé leur méthode sur une mesure de l'évolution vers l'équilibre de la pression dans les
+réservoirs. \cite{Arkilik:1997}, et \cite{Arkilik:2001} ont effectué une mesure
+différentielle entre le réservoir où à lieu la montée de pression et un réservoir de référence.
+
+\subsection{Méthode de mesure développée dans ce travail de thèse}
+Dans ce travail de thèse nous avons développé un dispositif expérimental pour mesurer des
+débits massiques gazeux (hélium, argon, xénon et azote) à travers des microdispositifs
+(microcanal et microtube). Dans un premier temps nous avons mis en place une méthode de
+mesure à pression constante, basée sur la détermination de la vitesse  de déplacement de
+l'interface d'une goutte d'huile à l'aide d'une caméra numérique. Devant les
+inconvénients et les limites de cette méthode, nous avons mis en oeuvre une méthode
+\guillemotleftà volume constant\guillemotright \, construite directement sur l'évolution
+de la pression dans les réservoirs. Ce choix, s'est révélé payant car cette dernière
+méthode a permis de faire des expériences dans tous les régimes d'écoulements raréfiés :
+le régime hydrodynamique, le régime de glissement,  le régime transitionnel et le régime
+moléculaire libre.
+
+\section{Description du dispositif expérimental et méthodologie de la mesure}
+Nous mesurons le débit massique à travers un microtube et un microcanal en utilisant les
+deux méthodes précédemment évoquées. Bien que ces méthodes soient différentes, les
+conditions expérimentales et les microdispositifs sont similaires. L'expé-rience consiste
+à mesurer des débits massiques obtenus par un gradient de pression entre deux réservoirs
+dans des conditions isothermes. Les deux méthodes requièrent des réservoirs de  large
+volume  pour assurer une relative stabilité des paramètres macroscopiques des écoulements
+microfluidiques durant le temps de l'expérience. Cependant, les réservoirs ne doivent pas
+être trop grands pour permettre la détection d'une petite variation des  paramètres
+macroscopiques (pression) dans un temps raisonnable. La durée de l'expérience est fixée
+de façon à ce que  la variation de la masse du gaz dans les réservoirs n'altère pas la
+validité de l'hypothèse de stationnarité ni celle du caractère isotherme de la mesure.
+Les différents dispositifs expérimentaux sont visibles sur la figure
+\ref{ShemaTubeCanal}. Bien que fondamentalement différentes, ces deux méthodes de mesures
+ont aussi un protocole expérimental similaire.
+\begin{figure}[t]
+  \begin{center}
+    \includegraphics[scale = 0.55]{shematubecanal.eps}
+    \label{ShemaTubeCanal}
+    \caption{La figure (a) représente le schéma du dispositif expérimental utilisé dans
+      le première compagne de mesure. La figure (b) montre le schéma expérimental utilisé
+    dans toutes les autres campagnes de mesure.}
+  \end{center}
+\end{figure}
+L'écoulement a lieu dans un microdispositif (microcanal en silicium ou microtube en
+silice fondue) fixé entre deux réservoirs maintenus à des pressions quasi constantes
+$P_{in}$ et $P_{out}$. A l'aide d'un manomètre et d'une vanne micrométrique A et B nous
+fixons la pressions  dans le réservoir amont dit  \guillemotleft  In\guillemotright. De
+la même façon, nous fixons la pression dans le réservoir aval dit \guillemotleft
+Out\guillemotright \,avec les vannes C et D. Dans ce réservoir,   pour la méthode à
+volume constant, \footnote{Dans le réservoir In  la variation  relative de la pression
+  par rapport à la pression moyenne sera plus petite car le volume de réservoir est plus
+grand et par ailleurs la pression y est plus élevée.} la variation de la pression moyenne
+due à l'écoulement microfluidique est limitée $\pm 1 \%$ (pour la mesure de la variation
+de pression) durant la durée de l'expérience. Cette contrainte impose une limitation de
+la durée $\tau$ de l'expérience  qui varie entre quelques secondes et près d'une heure trente.
+
+Les pressions se mesurent simultanément par deux détecteurs choisis en fonction des
+plages de fonctionnement  (voir la table \ref{technical}). La première mesure de pression
+s'effectue dans le réservoir situé en amont du microdispositif tandis que la deuxième
+mesure se fait dans le réservoir en aval. L'erreur sur la mesure de la pression elle
+même, dans chaque réservoir, dépend du détecteur (Tableau \ref{technical}), elle est
+estimée inférieure à $\pm 0.5 \%$. De plus, pour obtenir une variation de pression
+suffisamment précise et un traitement statistique satisfaisant, nous fixons aussi la
+variation de la pression au minimum à  60 fois la résolution du capteur.
+
+\begin{table}[h]
+  \begin{center}
+    %\small
+    \begin{tabular}{l c c c c }
+      \hline
+      \hline
+      Détecteurs                             &  A & B & C  &D \\
+      Inficon RDG (\cite{Inficon:025})  & 25-1000 T & 25-100 T & 25-10 T&45-1T \\
+      \hline
+      Full Scale (FS)  $(Pa)$        & $133322.$ &   $13332.2 $& $1333.22 $ & 133.322  \\
+      Pression max ($Pa$)   & 133322.         & 13332.2             &  1333.22 & 133.322\\
+      Pression min ($Pa$)   & 13332.            & 1333.2             &  133.32  & 13.332\\
+      Precision                                & \multicolumn{4}{c}{0.20   \% of reading}  \\
+      Temperature effect on zero  & \multicolumn{3}{c}{0.0050 \% FS / $^{\circ}$K} &
+      0.015 \% FS / $^{\circ}$K\\
+      Temperature effect on span  &\multicolumn{4}{c}{0.01    \% of reading / $^{\circ}$K}\\
+      Resolution                           & \multicolumn{3}{c}{0.0015 \% FS}    & 0.0025
+      \% FS     \\
+      \hline
+      \hline
+    \end{tabular}
+    %\normalsize
+    \caption{Données techniques des capteurs de pression. Les quatre détecteurs ont des
+      caractéristiques similaires mais des
+    plages de pressions différentes.}
+    \label{technical}
+  \end{center}
+\end{table}
+
+\subsection{Microdispositifs}
+
+\begin{figure}[h]
+  \begin{center}
+    \begin{minipage}{6cm}
+      \includegraphics[height= 5cm,width = 6.3cm]{microtube.jpg}
+    \end{minipage}
+    \qquad
+    \begin{minipage}{6cm}
+      \includegraphics[height= 5cm,width = 6.3cm]{microcanal.jpg}
+    \end{minipage}
+    \caption{Photos du microtube et du microcanal obtenues par le microscope électronique.}
+    \label{technical3}
+  \end{center}
+\end{figure}
+
+\begin{figure}[h]
+  \begin{center}
+    \begin{minipage}{6cm}
+      \includegraphics[scale = 0.22]{imagea.jpg}
+      \includegraphics[scale = 0.22]{imageb.jpg}
+    \end{minipage}
+    \qquad
+    \begin{minipage}{6cm}
+      \includegraphics[scale = 0.22]{imagec.jpg}
+      \includegraphics[scale = 0.22]{imaged.jpg}
+    \end{minipage}
+    \caption{Photos des systèmes de fixation pour les microtubes et le microcanal.}
+    \label{technical4}
+  \end{center}
+\end{figure}
+
+Les microdispositifs que nous utilisons sont de deux sortes: des microtubes de différents
+diamètres (25, 50 et 75 $\mu m$) et un microcanal (hauteur $\times$ largeur$,10 \times
+500 \mu m$) (voir figure \ref{technical3}). Les microtubes sont en silice fondue
+désactivée\footnote{Deux types de silice sont disponibles en chromatographie. La
+  différence entre ces deux matériaux réside dans la réactivité de l'une (silice activée)
+  et la non-réactivité de l'autre (silice désactivée) à l'égard de certaines molécules
+organiques}. Ils sont utilisés couramment dans le cadre des technologies de
+chromatographie phase gazeuse (société SGE) tandis que le microcanal a  été fabriqué
+spécialement au pôle Minatec de Grenoble.
+
+La première tâche consiste à déterminer les caractéristiques de nos microdispositifs
+\emph{i.e.} leur diamètre, leur longueur et leur rugosité. Les sections avant et arrière
+des microdispositifs sont scannées à l'aide d'un microscope à balayage électronique
+fonctionnant en \guillemotleft environmental scanning mode\guillemotright \,(ESEM). Les
+longueurs sont quand à elles mesurées avec un pied à coulisse numérique.  Les différentes
+caractéristiques (microtubes et microcanal) sont regroupées dans le tableau \ref{technical2}.
+
+%\begin{table}[h]
+%\begin{center}
+%\begin{tabular}{l c c c }
+%\hline
+%                             &   \multicolumn{3}{c}{microtubes}  \\
+%Numéro      & I & II &III \\
+%\hline
+%Diamètre ($D$)          & $25.2 \pm 0.35 \mu m$ &   $49.6 \pm 0.35 \mu m$& $ 75.3 \pm
+% 0.35 \mu m$  \\
+%Longueur ($L$)        & $5.3 \pm 0.01 cm $ & $1.82 \pm  0.01 cm$ & $2.33 \pm  0.01 cm$ \\
+%\hline
+%&   \multicolumn{3}{c}{microcanal}  \\
+%\hline
+%Hauteur    ($H$)    &   \multicolumn{3}{c}{$9.38 \pm 0.2 \mu m$} \\
+%Largeur    ($W$)    &   \multicolumn{3}{c}{$492  \pm 1 \mu m$}    \\
+%Longueur ($L$)    &   \multicolumn{3}{c}{$9.39  \pm 0.01  mm$}    \\
+%\hline
+%\end{tabular}
+%\caption{Caractéristiques des microtubes et du microcanal. L'estimation des tailles
+% caractéristiques du microcanal sont meilleurs car l'observation de ce dernier n'est pas
+% sujet aux déformations optiques. En effet, l'image du microtube est souvent  elliptique
+% à cause de l'angle d'observation.}
+%\label{technical2}
+%\end{center}
+%\end{table}
+
+\begin{table}[h]
+  \begin{center}
+    \begin{tabular}{l c c c c }
+      \hline
+      \hline
+      & Longueur ($L$)  &Diamètre ($D$)        & Hauteur    ($H$)      &Largeur    ($w$) \\
+      \hline
+      microcanal          & $9.39  \pm 0.01 \, mm$ & -            &$9.38 \pm 0.2  \, \mu
+      m$ & $492  \pm 1  \,  \mu m$    \\
+      microtube $25 \,  \mu m $  &$5.30 \pm 0.01 \,  cm $& $25.2 \pm 0.35 \,  \mu m$
+      & -         &-            \\
+      microtube $50  \, \mu m $  &$1.82 \pm  0.01 \,  cm$& $49.6 \pm 0.35 \,  \mu m$
+      & -         &-            \\
+      microtube $75  \, \mu m $ &$2.33 \pm  0.01  \, cm$ & $ 75.3 \pm 0.35 \,  \mu m$
+      & -         &-            \\
+      \hline
+      \hline
+    \end{tabular}
+    \caption{Caractéristiques des microtubes et du microcanal. L'estimation des
+      dimensions caractéristiques du microcanal est meilleure que celle du microtube :  ici
+      l'observation n'est pas sujette aux déformations optiques, alors que l'image du
+      microtube parait  souvent  elliptique à l''observation. La rugosité de nos
+    microdispositifs est estimée comme inférieure à $20 \, nm$}
+    \label{technical2}
+  \end{center}
+\end{table}
+
+Le système de connexion employé  dans notre expérience est standard. Il s'agit du système
+Swagelock\Pisymbol{psy}{212} (double bagues - écrou) avec des tubes de diamètre 1/4
+pouce. Des joints toriques avec collier de serrage sont utilisés pour les connections des
+réservoirs, de la pompe à vide et des  capteurs de pression. La partie la plus sensible
+concerne  la fixation des microdispositifs qui  nécessitent des solutions particulières.
+
+Pour les microtubes, nous utilisons deux systèmes de fixation :
+\begin{itemize}
+  \item Le premier, présenté sur la figure \ref{technical4}a, fait appel à des raccords
+    Swagelock\Pisymbol{psy}{212} 1/4 x 1/16 de pouce (référence catalogue SS-400-6-1ZV)
+    avec des ferrules SGE (15 \% graphite/ 85 \% Vespel\Pisymbol{psy}{210}) adaptées pour
+    assurer l'étanchéité.  Ce système est très performant, néanmoins il nécessite un tube
+    expérimental d'au moins 5 $cm$ pour permettre une fixation optimale.
+  \item Le second, représenté sur la figure \ref{technical4}b, utilise les même raccords.
+    Mais ici, ces raccords ont été sciés pour permettre de glisser un tube 1/16 de pouce
+    en acier qui sert de guide protecteur  pour le microtube. L'étanchéité s'obtient avec
+    une colle qui se polymérise sous l'action des l'ultraviolets.
+\end{itemize}
+
+Le microcanal a nécessité la réalisation d'un système de fixation \emph{ad hoc}. Le
+système se compose d'un morceau de tube 1/4 de pouce avec une olive conique partiellement
+colmatée (figure  \ref{technical4}c) pour ne laisser passer que le microcanal (figure
+\ref{technical4}d).  L'étanchéité est assurée encore une fois par l'emploi de la colle UV.
+
+\subsection{\'Etanchéité du système}
+\label{etanche}
+
+Le contrôle de l'étanchéité du système et l'évaluation des fuites du milieu extérieure
+vers les réservoirs ont été réalisés  de deux façons. La première consiste à fixer une
+pression identique  dans les deux réservoirs et à contrôler l'évolution de la pression
+dans le réservoir où s'effectue la mesure (durant la durée type d'une expérience). Nous
+fixons une pression moyenne de $361.8 Pa$ dans les réservoirs et avec le détecteur C du
+tableau \ref{technical}, nous enregistrons la pression dans le réservoir Out pendant 1
+heure trente (figure \ref{technical5}).  La fluctuation enregistrée est de l'ordre de la
+résolution du détecteur $0.19 Pa$ ce qui implique une fuite inférieure à $2.08 \times
+10^{-14} kg/s$. A première vue, ce résultat est satisfaisant pour la plupart  des débits
+que nous avons  mesurés ($2 \times 10^{-12} - 2 \times 10^{-9} kg/s$); néanmoins un
+certain nombre d'expériences sont menées près du régime moléculaire libre, les débits
+atteignent alors des valeurs de l'ordre de $5 \times 10^{-13} kg/s$ et la pression est de
+l'ordre de $13 Pa$. Effectuer un test de fuite significatif à cette pression avec notre
+meilleur détecteur ($D$ dans le tableau \ref{technical}) n'est pas envisageable. En
+effet, laisser le gaz au repos durant une longue durée dans le réservoir à pour
+conséquence de chauffer le gaz au contact du détecteur (par l'électronique) et de
+provoquer un effet de transpiration thermique qui fausse la mesure (voir paragraphe
+\ref{inconv}). Pour obtenir un contrôle de fuites  plus poussé à ce niveau de pression,
+il faut utiliser une autre méthode. Notre choix s'inspire  des méthodes couramment mise
+en oeuvre dans les industries sensibles (nucléaire, spatiale). On utilise pour cela un
+détecteur de fuite à Helium (spectromètre de masse). Le système est mis sous vide avec
+une pompe primaire (généralement à palette ) et une pompe secondaire (turbomoléculaire)
+pour atteindre une pression de l'ordre de 0.01 $Pa$, permettant l'utilisation du
+spectromètre de masse. Nous répandons ensuite de l'hélium  autour du système : si
+l'hélium pénètre à l'intérieur, il est automatiquement détecté par le spectromètre, qui
+donne une estimation de la fuite. Notre contrôle permet de conclure que la fuite du
+système est inférieure à $10^{-17} kg/s$. Ce résultat nous autorise à négliger
+l'influence des fuites sur nos  mesures  expérimentales ainsi que dans l'évaluation de
+l'erreur de mesure.
+
+\begin{figure}
+  \centering
+  %\input{fuitegraph}
+  \begin{picture}(0,0)%
+    \includegraphics{fuitegraph}%
+  \end{picture}%
+  \begingroup
+  \setlength{\unitlength}{0.0200bp}%
+  \begin{picture}(14400,8640)(0,0)%
+    \put(2750,1650){\makebox(0,0)[r]{\strut{} 361.4}}%
+    \put(2750,2938){\makebox(0,0)[r]{\strut{} 361.6}}%
+    \put(2750,4226){\makebox(0,0)[r]{\strut{} 361.8}}%
+    \put(2750,5514){\makebox(0,0)[r]{\strut{} 362}}%
+    \put(2750,6802){\makebox(0,0)[r]{\strut{} 362.2}}%
+    \put(2750,8090){\makebox(0,0)[r]{\strut{} 362.4}}%
+    \put(3025,1100){\makebox(0,0){\strut{} 0}}%
+    \put(4532,1100){\makebox(0,0){\strut{} 1000}}%
+    \put(6039,1100){\makebox(0,0){\strut{} 2000}}%
+    \put(7546,1100){\makebox(0,0){\strut{} 3000}}%
+    \put(9054,1100){\makebox(0,0){\strut{} 4000}}%
+    \put(10561,1100){\makebox(0,0){\strut{} 5000}}%
+    \put(12068,1100){\makebox(0,0){\strut{} 6000}}%
+    \put(13575,1100){\makebox(0,0){\strut{} 7000}}%
+    \put(550,4870){\rotatebox{90}{\makebox(0,0){\strut{}$P_{out} [P]$}}}%
+    \put(8300,275){\makebox(0,0){\strut{}$t [s]$}}%
+  \end{picture}%
+  \endgroup
+  \caption{Mesure de la pression dans le réservoir out pendant une expérience de test de fuite}
+  \label{technical5}
+\end{figure}
+
+Les expériences sont réalisées à température ambiante autour de 296.5 \degre$K$. Toutes
+les sources de chaleur intempestives sont neutralisées pour maintenir une température
+stable et justifier l'hypothèse de stationnarité isotherme. La température se mesure par
+une sonde de platine 4 fils. Durant les expériences  la fluctuation maximale de la
+température par rapport à la température initiale est de 0.5\degre$K$. Dans le paragraphe
+\ref{pressiontempe}, nous verrons que la variation de la température réellement due aux
+effets non-isothermes  (\emph{i.e.} aux échanges de chaleur dans le gaz) est bien plus faible.
+
+Enfin, les données sont enregistrées à l'aide d'une carte d'acquisition National
+Instrument\Pisymbol{psy}{212} 20 bits double rampes pour éviter les problèmes de
+discrétisation  des données. Le logiciel d'acquisition est LabView. Il permet de
+contrôler la carte, d'acquérir les données et de faciliter leurs traitements.
+
+\subsection{Méthode de mesure dite de la variation de la  pression (volume constant)}
+\subsubsection{Principe}
+\label{GPexp00}
+Cette méthode permet de déterminer le débit massique en mesurant dans le réservoir de
+sortie, la variation de la pression provoquée par l'écoulement à travers le
+microdispositif.  Pour mieux comprendre cette méthode de mesure, écrivons dans le
+réservoir \guillemotleft Out\guillemotright \,la loi des gaz parfaits sous la forme :
+\begin{eqnarray}
+  P_{out} V = m {\cal R } T,
+  \label{GPexp0}
+\end{eqnarray}
+où $V$ est le volume du réservoir \guillemotleft  Out\guillemotright, ${\cal R}$  la
+constante spécifique du gaz. $P_{out}$, $T$ et $m$ sont respectivement la pression, la
+température et la masse du gaz dans le réservoir aval. Considérons maintenant une
+variation $dq$ de n'importe quel paramètres thermodynamiques $q$ dans le réservoir
+\guillemotleft  Out\guillemotright \,mesurée pendant une durée $\tau$ au voisinage du
+temps $t$. Cette variation $dq$ est faible devant 1 et  selon l'équation (\ref{GPexp0})
+elle vérifie:
+\begin{eqnarray}
+  \frac{d P_{out}}{P_{out}} = \frac{d m}{m} + \frac{d T}{T}.
+  \label{GPexp1}
+\end{eqnarray}
+En divisant les deux termes de l'équation (\ref{GPexp1}) par la durée de l'expérience
+$\tau$ et en utilisant l'équation (\ref{GPexp0}) nous obtenons:
+\begin{eqnarray}
+  \frac{dm}{\tau} = \frac{V}{ {\cal R } T} \frac{d P_{out}}{\tau} (1 - \varepsilon),
+  \hspace{1cm} \varepsilon = \frac{dT/T}{dP_{out} / P_{out}}.
+\end{eqnarray}
+Si $\varepsilon$ est négligeable devant 1, \emph{i.e.} de l'ordre des incertitudes
+expérimentales, $dm/ \tau$ s'identifie au débit massique $Q_m$ à travers le
+microdispositif. La mesure de la variation de la pression $d P_{out}$ donnera alors
+directement $Q_m$. On voit que la variation  de la température dans le réservoir peut
+perturber significativement la mesure. Comme nous l'avons vu dans le paragraphe
+\ref{etanche}, la fluctuation maximale de la température autour de sa valeur initiale est
+inférieure au demi degré Kelvin. Cependant, la variation de la température réelle du
+réservoir est très inférieure à cette estimation. Nous préférons donc calculer cette
+variation à partir d'un meilleur indicateur: l'écart type $s$ de la temperature moyenne $
+\overline T$. Cet écart est défini par
+\begin{eqnarray}
+  s = \sqrt{\frac{1}{n-1} \sum_{i=1}^n (T_i -\overline T)^2}
+  \label{GPexp2}
+\end{eqnarray}
+où $n$ est le nombre de point acquis pendant l'expérience, $T_i$ est la mesure de la
+température pour chaque point de mesure. Dans le cas, le plus défavorable la variation
+relative de la température moyenne $\delta T/ \overline{T} = s /  \overline{T} $ est
+égale à $2 \times 10^{-4}$ tandis que la variation de la pression $\delta
+P_{out}/P_{out}$ vaut $1 \times 10^{-2}$. La variation de $\varepsilon$ est alors
+inférieure à $2 \times 10^{-2}$. Ainsi, le débit massique dans des conditions isothermes
+s'exprime par:
+\begin{eqnarray}
+  Q_m = \frac{V}{{\cal R} T} \frac{\delta P_{out}}{\tau}.
+  \label{GPexp3}
+\end{eqnarray}
+Cette mesure est affectée d'une erreur relative spécifique de  $2 \times 10^{-2}$ due à
+la variation de la température. Il est nécessaire de faire une remarque additionnelle.
+Bien que notre système expérimental soit protégé  des phénomènes radiatifs et convectifs
+d'origine extérieures au laboratoire, la sonde de température est affectée par des
+phénomènes convectifs intérieurs au laboratoire. Ces phénomènes  sont  caractérisés par
+des temps caractéristiques supérieurs à la minute (\emph{i.e.} par des fréquences
+inférieures à 0.0166 $Hz$). Ainsi, si l'on supprime les fréquences supérieures à 0.03
+$Hz$ dans la décomposition du signal provenant de la sonde de température, on ne touche
+pas au signal de  l'échange thermique réel. Et l'incertitude due à la variation de
+température $\delta T / \overline T$  donnée par  l'équation (\ref{GPexp2}) est alors
+réduite dans un rapport 3.  Cette analyse visant à mieux cerner la variation réelle de
+température n'a été appliquée que  pour quelques expériences, effectuées sur des durées
+exceptionnellement longues (90 minutes).
+
+\subsubsection{Mesure de la variation de pression}
+\label{pressiontempe}
+Nous avons montré que les effets de  variation  de température sont négligeables sur
+notre mesure. Si nous considérons un écoulement stationnaire isotherme entre les deux
+réservoirs maintenus à des pressions constantes $P_{in}$ et $P_{out}$, alors,
+l'expression du débit massique est donnée par l'équation (\ref{GPexp3}). Pour déterminer
+ce débit, nous utilisons l'enregistrement de la pression $P_i$ à différents instants
+$t_i$ (figure \ref{Tem_Pre}). L'hypothèse d'un écoulement stationnaire justifie
+physiquement une expression polynomiale du premier degré en $t$,
+
+\begin{eqnarray}
+  P_f(t) = at+b, \hspace{1cm} a =\frac{\delta P_{out}}{\tau}
+  \label{GPexp4}
+\end{eqnarray}
+
+Pour déterminer $a$ et $b$ nous avons utilisé  la méthode des moindres carrés pour un
+nombre de points variant entre 50 et 3000 suivant l'expérience.
+%Un petit nombre d'expérience (une quinzaine) dont le nombre Knudsen est inférieur à 0.05
+% ont été  effectué sur des durées plus courtes pour respecter la condition de $\pm 1
+% \%$ pour la variation de la pression moyenne. Néanmoins, dans ces cas nous avons pu
+% vérifier le débit sur mesures des réservoirs amont et aval qui sont identiques à
+% quelques $\pm 2 \%$.
+La pertinence du  calcul du coefficient $a$ est  confortée par la qualité de
+l'approximation linéaire caractérisée par un coefficient $r^2$ toujours supérieur à
+0.9993. Suivant ces considérations et compte tenu d'une erreur négligeable sur la base de
+temps $t_i$ de l'acquisition, l'écart type sur le coefficient $a$ est donné par:
+
+\begin{eqnarray}
+  \Delta a = \left[ \left( n\sum_{i=1}^n (P_i - P_f(t_i))^2 \right)/\left((n-2) \left(
+  n\sum_{i=1}^n t_i^2 - \left( \sum_{i=1}^n t_i \right)^2 \right) \right) \right]^{1/2}.
+  \label{GPexp5}
+\end{eqnarray}
+D'après les précédentes remarques, la formule (\ref{GPexp5}) représente une bonne
+approximation de l'erreur sur le coefficient $a$ (\emph{i.e.} $\delta P_{out}/ \tau$) qui
+s'avère nettement inférieur à $\pm 0.5 \%$. A partir des relations (\ref{GPexp3}),
+(\ref{GPexp4}) et (\ref{GPexp5}), nous obtenons l'erreur sur la mesure du débit
+\begin{eqnarray}
+  \frac{\Delta Q_m}{Q_m} =  \frac{\Delta V}{V}  + \frac{\Delta T}{T}  + \frac{\Delta a}{a} .
+\end{eqnarray}
+Où comme on l'a vu $\Delta T /T$ du aux  effets non-isothermes est estimé à  $\pm 2 \%$.
+$\Delta V /V$ est l'incertitude sur le volume du réservoir ($\pm 2 \%$) et $\Delta a / a
+$ l'incertitude sur le coefficient $a$ ($\pm 0.5 \%$). De plus, comme nous avons vu dans
+la section \ref{etanche}, les fuites sont très largement négligeables.  L'erreur sur le
+débit massique obtenu par cette méthode est donc inférieure à  $\pm 4.5 \%$.
+\begin{figure}[h]
+  \begin{minipage}[t]{6.4cm}
+    %\input{Temperature}
+    \begin{picture}(0,0)%
+      \includegraphics{Temperature}%
+    \end{picture}%
+    \begingroup
+    \setlength{\unitlength}{0.0200bp}%
+    \begin{picture}(10800,6480)(0,0)%
+      \put(2200,1650){\makebox(0,0)[r]{\strut{} 295.5}}%
+      \put(2200,2506){\makebox(0,0)[r]{\strut{} 295.6}}%
+      \put(2200,3362){\makebox(0,0)[r]{\strut{} 295.7}}%
+      \put(2200,4218){\makebox(0,0)[r]{\strut{} 295.8}}%
+      \put(2200,5074){\makebox(0,0)[r]{\strut{} 295.9}}%
+      \put(2200,5930){\makebox(0,0)[r]{\strut{} 296}}%
+      \put(2475,1100){\makebox(0,0){\strut{} 0}}%
+      \put(4975,1100){\makebox(0,0){\strut{} 400}}%
+      \put(7475,1100){\makebox(0,0){\strut{} 800}}%
+      \put(9975,1100){\makebox(0,0){\strut{} 1200}}%
+      \put(605,3790){\rotatebox{90}{\makebox(0,0){\strut{}$T [\textrm{\degre $K$}]$}}}%
+      \put(6225,275){\makebox(0,0){\strut{}$t [s]$}}%
+      \put(3850,2225){\makebox(0,0)[r]{\strut{}$He$}}%
+    \end{picture}%
+    \endgroup
+  \end{minipage}
+  \qquad
+  \begin{minipage}[t]{6.4cm}
+    %\input{Pression}
+    \begin{picture}(0,0)%
+      \includegraphics{Pression}%
+    \end{picture}%
+    \begingroup
+    \setlength{\unitlength}{0.0200bp}%
+    \begin{picture}(10800,6480)(0,0)%
+      \put(2200,1650){\makebox(0,0)[r]{\strut{} 40.5}}%
+      \put(2200,2720){\makebox(0,0)[r]{\strut{} 40.75}}%
+      \put(2200,3790){\makebox(0,0)[r]{\strut{} 41}}%
+      \put(2200,4860){\makebox(0,0)[r]{\strut{} 41.25}}%
+      \put(2200,5930){\makebox(0,0)[r]{\strut{} 41.5}}%
+      \put(2475,1100){\makebox(0,0){\strut{} 0}}%
+      \put(4975,1100){\makebox(0,0){\strut{} 400}}%
+      \put(7475,1100){\makebox(0,0){\strut{} 800}}%
+      \put(9975,1100){\makebox(0,0){\strut{} 1200}}%
+      \put(605,3790){\rotatebox{90}{\makebox(0,0){\strut{}$P_{out} [Pa]$}}}%
+      \put(6225,275){\makebox(0,0){\strut{}$t [s]$}}%
+      \put(3850,5355){\makebox(0,0)[r]{\strut{}fit }}%
+      \put(3850,4805){\makebox(0,0)[r]{\strut{}$He$}}%
+    \end{picture}%
+    \endgroup
+  \end{minipage}
+  \caption{Enregistrement de la température (figure de gauche) et de la pression (figure
+    de droite) pour une expérience d'écoulement d'Helium dans un microtube de 25 $\mu m$
+    avec ${\cal P} = P_{in}/P_{out} =5$. La pression est représentée par une expression
+    polynômiale du premier degré en $t$. Le coefficient $r^2 = 0.993$. Pour souci de
+  clarté, seul un nombre restreint de points de pression est porté sur la figure de droite.}
+  \label{Tem_Pre}
+\end{figure}
+
+\subsection{Méthode de mesure dite de la goutte (pression constante)}
+\subsubsection{Principe}
+\label{sectiongoutte}
+Dans la méthode dite de la goutte, le débit massique se mesure par la détermination de la
+vitesse de l'interface d'une goutte de liquide se déplaçant dans un tube calibré
+(seringue graduée). Dans nos expériences, nous utilisons une goutte d'huile de faible
+pression de vapeur saturante ($1.33 \times 10^{-3} Pa $) pour éviter l'évaporation à la
+surface de la goutte. La goutte est injectée par l'intermédiaire  de la vanne E (figure
+\ref{ShemaTubeCanal}) et son mouvement est enregistré par une caméra CCD $1290 \times
+980$ pixels . Ainsi, sa position est suivie en fonction du temps. La figure \ref{G0}a
+montre la position de la goutte dans la seringue et la figure \ref{G0}b représente la
+superposition d'une même \guillemotleft  ligne de pixels\guillemotright, tirée de la
+figure \ref{G0}a pour toutes les images (instants) du film. Les deux lignes obliques sur
+le figure \ref{G0}b  représentent la position des deux extrémités de la goutte en
+fonction du temps. La pente de ces lignes correspond à la vitesse numérique de la goutte
+exprimée en  $pixel/s$.
+\begin{figure}[h]
+  \begin{center}
+    \includegraphics[scale = 0.75]{spatio.jpg}
+    \caption{La figure (a) représente une image particulière de l'enregistrement
+      numérique de la goutte à un instant donné. Nous avons sélectionné une ligne de pixels
+      horizontale figurée en pointillés. La figure (b) s'obtient en accolant toutes les
+      lignes extraites de (a) pour les images successives du film. On observe les fronts
+      avant et arrière de la goutte. L'utilisation d'un des deux fronts permet d'obtenir la
+    vitesse numérique de la goutte $v = \delta N_X / \tau$ (ligne oblique en pointillés) }
+    \label{G0}
+  \end{center}
+\end{figure}
+
+Notons, $X(t)$ la coordonnée spatiale de la  surface de la goutte à un temps $t$, $\delta
+X$ la distance parcourue par la surface durant le temps de l'expérience $\tau$, $\delta
+V$ la variation du volume correspondant, $V_S$ le volume de la seringue et $L$ la
+longueur de la seringue. Considérant l'hypothèse de stationnarité,  le débit volumique s'écrit :
+\begin{eqnarray}
+  Q_v = \frac{\delta V}{\tau} = \frac{V_S}{\tau} \frac{\delta X}{L}.
+  \label{G1}
+\end{eqnarray}
+Si nous notons $ \delta N_X$ et $N_L$ les dimensions en pixels correspondant
+respectivement  à $\delta X$ et à $L$ sur l'image \ref{G0}(b) :
+\begin{eqnarray}
+  \frac{\delta X}{L} = \frac{\delta N_X}{N_L}.
+\end{eqnarray}
+De l'équation (\ref{G1}), nous tirons
+\begin{eqnarray}
+  Q_v = \frac{V_S}{N_L} \frac{\delta N_X}{\tau}, \hspace{1cm} Q_m = \frac{Q_v P_{out}}{{\cal R} T}.
+  \label{G2}
+\end{eqnarray}
+Où le débit massique $Q_m$ se déduit aisément du débit volumique $Q_v$, car l'écoulement
+en aval de la goutte, dans la seringue, est pratiquement incompressible. En effet le
+calcul de la variation de pression entre l'entrée et la sortie de la seringue selon Poiseuille est,
+\begin{eqnarray}
+  \Delta P = \frac{8 \mu Q_v L}{ \pi R_S^4}
+\end{eqnarray}
+où $\mu$ est la viscosité, $L = 76.23 mm$ la longueur de la seringue et $R_S = 1.73 mm$
+son rayon. Les expériences basées sur l'utilisation de la goutte ne concernent que
+l'azote. Pour un débit volumique moyen de $1.44 \times 10^{-10} kg/s$, on obtient une
+variation de pression $\Delta P = 2.14^{-15} Pa$ entre l'entrée et la sortie de la
+seringue. La variation de pression est négligeable ce qui confirme l'incompressibilité
+du fluide dans cette partie du dispositif.
+
+\subsubsection{Mesure de la vitesse numérique}
+La pente ($\delta N_X / \tau$) est calculée en utilisant  la méthode des moindres carrés
+sur les $n$ valeurs  de $N_X$ enregistrées pendant l'expérience. Une fois de plus,
+l'hypothèse de l'écoulement stationnaire justifie la représentation  de $N_X$ par une
+fonction linéaire $N_{X_f}(t)$:
+\begin{eqnarray}
+  N_{X_f}(t) = \alpha t + \beta, \hspace{1cm} \alpha = \frac{\delta N_X}{\tau}.
+  \label{G3}
+\end{eqnarray}
+Pour le tracé correspondant à cette interpolation, nous avons utilisé un nombre $n$ de
+point  proche de 100. Le facteur de qualité représenté par le coefficient $r^2$ est
+supérieur à 0.997 pour le calcul de $\alpha$. L'écart type $\Delta \alpha$ se calcule de
+la même façon que dans l'équation (\ref{GPexp5}), et l'erreur sur $\alpha$  (\emph{i.e.}
+$\delta N_X / \tau$) est inférieure à $10^{-3}$. L'erreur relative totale sur le débit
+massique calculée à partir des équations (\ref{G2}) et (\ref{G3}) suivant les méthodes
+classiques du calcul d'erreur s'exprime par :
+\begin{eqnarray}
+  \frac{\Delta Q_m}{Q_m} = \frac{\Delta V_s}{V_s} + \frac{\Delta \alpha}{\alpha} +
+  \frac{\Delta N_L}{N_L} + \frac{\Delta P_{out}}{P_{out}} + \frac{\Delta T}{T}
+\end{eqnarray}
+où $\frac{\Delta T}{T}$ est de l'ordre de $\pm 2.5 \%$ comme on l'a vu dans le paragraphe
+\ref{GPexp00}. Le volume de la seringue est $V_S = 500 \pm 5 \mu l $ et $N_L = 1123 \pm
+15 \,\,pixels$. L'erreur sur $P_{out}$, $\Delta P_{out} / P_{out}$ est plus importante
+que dans le paragraphe \ref{GPexp00} à cause des variations de pressions causées par la
+goutte; elle est estimée ici à $1.5 \%$. L'erreur totale sur le débit massique par la
+méthode de la goutte est donc ainsi évaluée à $\pm 4.2 \%$.
+
+\subsection{Avantages et inconvénients des deux méthodes de mesure}
+\label{inconv}
+Le choix de la méthode de mesure retenue pour les expériences ultérieures dépend de sa
+facilité d'utilisation,  de ses performances et des améliorations possibles. La méthode
+de la goutte a l'avantage de permettre un contrôle visuel de l'écoulement stationnaire
+mais cette méthode présente certaines difficultés.
+\begin{itemize}
+  \item Il est difficile d'introduire la goutte d'huile dans la seringue sans causer un
+    saut de pression dans le réservoir Out.
+  \item Plusieurs gouttes peuvent se former dans la seringue ce qui perturbe la vitesse
+    des gouttes et la mesure de la pression (figure \ref{G4}).
+  \item La goutte peut exploser et provoquer une perturbation de la pression. Cette
+    variation de pression est évalué à 9.59 $Pa$. Elle correspond à la différence de
+    pression entre les deux faces opposées de la goutte (figure \ref{G4}).
+  \item Il n'est pas toujours facile  d'évaluer la position d'un point de l'interface
+  gaz-paroi dans la seringue sur l'image (figure \ref{G0})) et de suivre l'évolution
+  spatio-temporelle de ce même point lors du traitement numérique.
+\end{itemize}
+
+\begin{figure}[h]
+\begin{center}
+  \includegraphics[scale = 0.5]{Image0.jpg}
+  \includegraphics[scale = 0.5]{Image1.jpg}
+  \caption{(a) présente une image particulière d'un l'enregistrement numérique où deux
+    gouttes se sont formées. L'image (b) est décalé  de 1 seconde par rapport à de l'image
+  (a). La goutte de droite a explosé et faisant refluer celle de gauche vers la droite.}
+  \label{G4}
+\end{center}
+\end{figure}
+
+La méthode de variation de pression est exempte de ces problèmes car l'acquisition des
+données et leurs traitements ne nécessitent aucune intervention humaine\footnote{Lors de
+l'utilisation de la méthode de la goutte le traitement des images nécessitent
+l'utilisation de filtre graphique (seuil) qui demande un calibrage manuel. Ce type de
+fonctionnement introduit une erreur difficilement  quantifiable. Avec la méthode de
+pression nous supprimons cette intervention et nous gagnons en reproductibilité.}. Les
+données sont enregistrées et traitées automatiquement.  De plus, la méthode de pression
+peut facilement être améliorée, en réduisant la taille des réservoirs, sans remettre  en
+question  l'hypothèse de stationnarité de l'écoulement; car la durée de l'expérience se
+trouve alors réduite. Nous avons pu ainsi mesurer  des débits correspondant à des nombres
+de Knudsen de l'ordre de 50 dans des durées d'expérience raisonables.  Par contre, le
+Knudsen le plus élevé que nous ayons obtenu avec la méthode de la goutte  est de 0.0737,
+pour lequel le temps d'expérience dépassait déjà une heure trente.  L'unique inconvénient
+de la méthode de variation de  pression réside dans  un effet de transpiration thermique
+(thermal creep) induit par la l'élévation de la température dans le détecteur
+\cite{Poulter:1983} et \cite{Jitschin:1987}. Cet effet se produit lorsque les pressions
+sont comprises entre 13 et 133 $Pa$; pour limiter l'importance de ce phénomène et ne pas
+perturber la mesure, nous avons effectué alors des expériences courtes de l'ordre de
+quelques minutes (2 ou 3). Enfin nous pouvons noter un dernier avantage au crédit de
+cette méthode :  la validité de la mesure effectuée dans le réservoir aval peut être
+vérifiée par une mesure analogue dans le réservoir amont.
+
+Pour l'ensemble de ces raisons, nous avons choisi la méthode de variation de pression
+pour effectuer nos mesures dans des écoulements de plus en plus raréfiés.
+%C'est avec ce procédé que nous fait des expériences dans le régime molécules libre avec
+% des nombres Knudsen de l'ordre de 50.
+
+%\bibliographystyle{Classes/jmb}
+%\bibliography{biblio}
+
+%\end{document}

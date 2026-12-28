@@ -1,0 +1,29 @@
+ set term postscript eps enhanced "Times-Roman,25"
+#set out "TubeHe25.eps"
+#set grid
+#set key box
+set ytics 1
+
+#Pour presentation
+#set size 0.75,0.75
+#pour papier
+set size 1,1
+set xrange [0:0.3]
+set yrange [1:6]
+set key left top
+set ylabel "S" font "Times-Italic,25"
+set xlabel "Kn_m" font "Times-Italic,25"
+
+set style line 3 lt 1 pt 7 ps 1.75
+set style line 2 lt 1 pt 12 ps 1.75
+set style line 4 lt 1 pt 6 ps 1.75
+set style line 5 lt 1 pt 13 ps 1.75
+
+set out "Tube50micron_eps.eps";plot "Ar_5n.txt" using    1:2 notitle linestyle 2
+set out "Tube50micron_eps.eps";replot "N2_5n.txt" using  1:2 notitle linestyle 4
+set out "Tube50micron_eps.eps";replot "He_5n.txt" using  1:2 notitle linestyle 3
+set out "Tube50micron_eps.eps";replot "Xe_5n.txt" using  1:2 notitle linestyle 5
+
+set output
+set terminal pop
+

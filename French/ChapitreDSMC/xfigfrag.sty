@@ -1,0 +1,319 @@
+% The xfigfrag package, version 1.1
+% Copyright (c) by Eric Colin de Verdiere, 2006.06.05
+% Eric.Colin.de.Verdiere --a/t-- ens.fr
+
+% Any party obtaining a copy of these files is granted, free of charge, a
+% full and unrestricted irrevocable, world-wide, paid up, royalty-free,
+% nonexclusive right and license to deal in this software and documentation
+% files (the ``Software''), including without limitation the rights to use,
+% copy, modify, merge, publish and/or distribute copies of the Software,
+% and to permit persons who receive copies from any such party to do so,
+% with the only requirement being that this copyright notice remain intact.
+
+\NeedsTeXFormat{LaTeX2e}[1995/12/01]
+\ProvidesPackage{xfigfrag}[2006/06/05 v1.1 (ECV)]
+\RequirePackage{graphicx,color}
+\newif\ifxfigfrag@psfrag
+\DeclareOption{psfrag}{\xfigfrag@psfragtrue}
+\ProcessOptions
+
+% Option [psfrag] is mandatory now, to remind that the command \psfrag will
+% be used but conflicts with the psfrag package.
+\ifxfigfrag@psfrag\relax\else{%
+  \PackageError{xfigfrag}%
+  {Option [psfrag] required.}{}%
+}\fi
+
+% saving the original \GScale@start routine
+\let\xfigfrag@start@orig=\Gscale@start
+
+\newif\if@xfigfrag
+
+\newdimen\xfigfrag@Gscale@tmpa
+\newdimen\xfigfrag@Gscale@tmpb
+\newdimen\xfigfrag@Gscale@tmpc
+\newdimen\xfigfrag@Gscale@tmpd
+
+% These token lists will store the operations to be performed to undo the
+% scaling and rotation done by the graphicx package
+\newtoks\xfigfrag@toks@start
+\newtoks\xfigfrag@toks@end
+
+% Erasing these token lists
+\def\xfigfrag@erasetokens{%
+  \global\xfigfrag@toks@start{\relax}%
+  \global\xfigfrag@toks@end{\relax}%
+}
+
+% Modification of the graphicx package.  In any case, \Ginclude@graphics
+% will be called twice: 
+% first with \@xfigfragfalse, to display the image,
+% then with \@xfigfragtrue, to display the text.
+\def\Gin@ii[#1]#2{%
+    \def\@tempa{[%]
+    }%
+    \def\@tempb{#2}%
+    \ifx\@tempa\@tempb%
+      \def\@tempa{\Gin@iii[#1][%]
+      }%
+      \expandafter\@tempa%
+    \else%
+    \global\def\xfigfrag@filename{#2}%
+     \begingroup%
+     \@xfigfragfalse\xfigfrag@erasetokens%
+       \@tempswafalse%
+       \toks@{\Ginclude@graphics{#2}}%
+       \setkeys{Gin}{#1}%
+       \Gin@esetsize%
+       \begin{picture}(0,0)%
+         \put(0,0){\the\toks@}%
+       \end{picture}%
+       \@xfigfragtrue%
+       \the\toks@%
+     \endgroup%
+     \fi}
+
+\def\Gin@iii[#1,#2][#3,#4]#5{%
+  \global\def\xfigfrag@filename{#5}%
+  \begingroup%
+  \Gin@bboxtrue%
+  \Gin@defaultbp\Gin@llx{#1}%
+  \Gin@defaultbp\Gin@lly{#2}%
+  \Gin@defaultbp\Gin@urx{#3}%
+  \Gin@defaultbp\Gin@ury{#4}%
+  \@xfigfragfalse\xfigfrag@erasetokens%
+  \begin{picture}(0,0)%
+    \put(0,0){\Ginclude@graphics{#5}}%
+  \end{picture}%
+  \Gin@bboxtrue%
+  \@xfigfragtrue%
+  \Ginclude@graphics{#5}%
+  \endgroup%
+}
+
+% Defines \xfigfrag@toks@start and \xfigfrag@toks@end.  This is done by
+% calling the original \Gscale@start, obtaining the scaling ratio by
+% \Gscale@x and \Gscale@y, and defining their inverses in
+% \xfigfrag@toks@end.
+\def\xfigfrag@start@newinvert{%
+  \xfigfrag@start@orig%
+  \xfigfrag@Gscale@tmpa=1 bp
+  \xfigfrag@Gscale@tmpb=\Gscale@x bp
+  \Gscale@div\xfigfrag@Gscale@tmpc\xfigfrag@Gscale@tmpa\xfigfrag@Gscale@tmpb% 
+  \xfigfrag@Gscale@tmpb=\Gscale@y bp
+  \Gscale@div\xfigfrag@Gscale@tmpd\xfigfrag@Gscale@tmpa\xfigfrag@Gscale@tmpb%
+  \edef\@tempz{%
+    \global\xfigfrag@toks@start{%
+      \def\noexpand\Gscale@x{\xfigfrag@Gscale@tmpc}%
+      \def\noexpand\Gscale@y{\xfigfrag@Gscale@tmpd}%
+      \noexpand\xfigfrag@start@orig%
+      \the\xfigfrag@toks@start%
+    }%
+    \global\xfigfrag@toks@end{%
+      \the\xfigfrag@toks@end%
+      \noexpand\Gscale@end%
+    }%
+  }%
+  \@tempz%
+}
+
+% The \psfrag command
+\def\psfrag{%
+  % catcodes tricks stolen from psfrag.sty to allow these symbols in the tags.
+  % Is this good/sufficient/not sufficient/bad?
+  \begingroup%
+  \@makeother\"\@makeother\*\@makeother\!\@makeother\~%
+  \@makeother\:\@makeother\\\@makeother\#\@makeother$%$
+  \@makeother&\@makeother\&%
+  \@makeother^\@makeother_\@makeother,\@makeother.\@makeother?\@makeother;%
+  \xfigfrag@psfrag}
+
+\def\xfigfrag@psfrag#1{\xdef\xfigfrag@tmppsfrag{#1}\endgroup%
+  \xfigfrag@psfragg%
+}
+
+\def\xfigfrag@psfragg#1{%
+  \@namedef{xfigfrag@tag@\xfigfrag@tmppsfrag}{#1}%
+  \ignorespaces%
+}
+
+% The command that puts the text.
+%
+% If the text hasn't been \psfrag'ed, then it is put at the correct
+% location, without undoing scaling and rotation of the graphicx package.
+% This is done like in the genlatex_text routine of fig2dev.
+%
+% If the text has been \psfrag'ed, then we apply \the\xfigfrag@toks@start
+% and \the\xfigfrag@toks@end between the routine displaying the text, to
+% undo the scaling and rotation operated by graphicx.
+%
+% The format is
+% \@xfigfrag@put
+%  1:x  2:y  3:pos  4:rot  5:rigid?  6:special?  7:psfont?  8:hidden?
+%  9:depth  10:height  11:length  12:not nfss?  13:fontsizeonly?
+%  14:texsize  15:baselineskip  16:texfamily  17:texseries  18:texshape
+%  19:texfont  20:color  21:text
+\def\@xfigfrag@put#1#2#3#4#5#6#7#8#9{%
+  \def\xfigfrag@@x{#1}%
+  \def\xfigfrag@@y{#2}%
+  \def\xfigfrag@@pos{#3}%
+  \def\xfigfrag@@rot{#4}%
+  \def\xfigfrag@@rigid{#5}%
+  \def\xfigfrag@@special{#6}%
+  \def\xfigfrag@@psfont{#7}%
+  \def\xfigfrag@@hidden{#8}%
+  \def\xfigfrag@@depth{#9}%
+  \@xfigfrag@putt%
+}
+\def\@xfigfrag@putt#1#2#3#4#5#6#7#8#9{%
+  \def\xfigfrag@@height{#1}%
+  \def\xfigfrag@@length{#2}%
+  \def\xfigfrag@@notnfss{#3}%
+  \def\xfigfrag@@fontsizeonly{#4}%
+  \def\xfigfrag@@texsize{#5}%
+  \def\xfigfrag@@baselineskip{#6}%
+  \def\xfigfrag@@texfamily{#7}%
+  \def\xfigfrag@@texseries{#8}%
+  \def\xfigfrag@@texshape{#9}%
+  \@xfigfrag@puttt%
+}
+\def\@xfigfrag@puttt#1#2{%
+  \def\xfigfrag@@texfont{#1}%
+  \def\xfigfrag@@color{#2}%
+  \begingroup%
+  \@makeother\"\@makeother\*\@makeother\!\@makeother\~%
+  \@makeother\:\@makeother\\\@makeother\#\@makeother$%$
+  \@makeother&\@makeother\&%
+  \@makeother^\@makeother_\@makeother,\@makeother.\@makeother?\@makeother;%
+  \@xfigfrag@putttt}
+
+\def\@xfigfrag@putttt#1{\xdef\xfigfrag@tmppsfrag{#1}\endgroup%
+  % Here begins the thing
+  \put(\xfigfrag@@x,\xfigfrag@@y){%
+    \@ifundefined{xfigfrag@tag@\xfigfrag@tmppsfrag}%
+    {%
+      % mimicking genlatex_text
+      \begingroup%
+          \def\xfigfrag@tmp{%
+          \smash{\ifnum 1>\xfigfrag@@notnfss\relax% if NFSS
+              \ifnum\xfigfrag@@fontsizeonly>0\relax% if fontsizeonly
+                \fontsize{\xfigfrag@@texsize pt}{\xfigfrag@@baselineskip}%
+                \selectfont%
+              \else%
+                \reset@font%
+                \fontsize{\xfigfrag@@texsize pt}{\xfigfrag@@baselineskip}%
+                \fontfamily{\xfigfrag@@texfamily}%
+                \fontseries{\xfigfrag@@texseries}%
+                \fontshape{\xfigfrag@@texshape}\selectfont%
+              \fi%
+            \else%  Assuming LaTeX, not SliTeX!
+              \newcount\xfigfrag@tmp@count%
+              \xfigfrag@tmp@count\xfigfrag@@texsize\relax%
+              \ifnum 25<\xfigfrag@tmp@count\xfigfrag@tmp@count=25\fi%
+              \@setsize{\xfigfrag@@baselineskip}%
+              {\csname \romannumeral\the\count@ pt\endcsname}%
+              {\csname @\romannumeral\the\count@ pt\endcsname}%
+              {\xfigfrag@@texfont}%
+            \fi%
+            \edef\@tempz{\noexpand\color[rgb]{\xfigfrag@@color}}\@tempz%
+            \xfigfrag@tmppsfrag%
+        }}%
+      \rotatebox{\xfigfrag@@rot}{%
+        \ifnum\xfigfrag@@pos=0\relax%
+        \makebox(0,0)[lb]{\xfigfrag@tmp}%
+        \else\ifnum\xfigfrag@@pos=1\relax%
+        \makebox(0,0)[b]{\xfigfrag@tmp}%
+        \else\ifnum\xfigfrag@@pos=2\relax%
+        \makebox(0,0)[rb]{\xfigfrag@tmp}%
+        \fi\fi\fi%
+      }%
+      \endgroup%
+    }%
+    {%
+      \the\xfigfrag@toks@start%
+      \makebox(0,0)[lb]{\smash{\@nameuse{xfigfrag@tag@\xfigfrag@tmppsfrag}}}%
+      \the\xfigfrag@toks@end%
+    }%
+  }%
+}
+
+% This allows to check the version of genfrg in fig2dev
+\def\@xfigfrag@version#1{%
+  \ifnum #1>1\relax
+  \PackageError{xfigfrag}{Version #1 of driver frg in fig2dev not
+    compatible^^J
+    with the xfigfrag packages version 1.1 (should be 1).^^J}{}%
+  \fi%
+}
+
+% This routine defines the unit length at the beginning of the picture
+\def\@xfigfrag@init#1#2#3#4#5{%
+  \setlength\unitlength{#1}%
+  \begin{picture}(0,0)(#4,#5)%
+}
+
+% End of the picture
+\def\@xfigfrag@end{\end{picture}}
+
+% The new \Ginclude@<ext> routine will be called twice per \includegraphics
+% command, first with xfigfrag false, then with xfigfrag true.
+%
+% If xfigfrag is false, then we just use the original Ginclude@<ext>
+% routine.
+%
+% Otherwise, since, at this point, the correct scaling values are known, we
+% call \xfigfrag@start@newinvert to define the correct tokens and we input
+% the frg file to display the text.
+\def\xfigfrag@Ginclude#1#2{%
+  \if@xfigfrag%
+    \def\@tempa{!}%
+    \ifx\Gin@scaley\@tempa%
+      \let\Gin@scaley\Gin@scalex%
+    \else%
+      \ifx\Gin@scalex\@tempa\let\Gin@scalex\Gin@scaley\fi%
+    \fi%
+    \let\Gscale@x\Gin@scalex%
+    \let\Gscale@y\Gin@scaley%
+    \begingroup%
+    \let\input@path\Ginput@path%
+    \filename@parse{\xfigfrag@filename}%
+    \ifx\filename@ext\relax%
+       \edef\xfigfrag@filename{\xfigfrag@filename.frg}%
+    \fi%
+    \IfFileExists{\xfigfrag@filename}{%
+      \begin{picture}(0,0)%
+        \unitlength=1pt
+        \xfigfrag@start@newinvert%
+        \makeatletter%
+        \input{\Gin@base\Gin@sepdefault frg}%
+        \makeatother%
+        \Gscale@end%
+      \end{picture}}%
+    {%
+      \relax%
+    }%
+    \endgroup%
+  \else%
+  \csname xfigfrag@include@#1@orig\endcsname{#2}%
+  \xfigfrag@erasetokens%
+  \fi%
+}
+
+% This routine declares which extensions can work with xfigfrag.  (Of
+% course, the corresponding driver <ext>frg should have been created in
+% fig2dev.)
+\def\DeclareXfigfragExt#1{%
+  \expandafter\let\csname xfigfrag@include@#1@orig\expandafter\endcsname%
+  \csname Ginclude@#1\endcsname%
+  \expandafter\def\csname Ginclude@#1\endcsname##1{%
+    \xfigfrag@Ginclude{#1}{##1}}%
+}
+
+% Currently only eps and pdf are supported.
+\DeclareXfigfragExt{eps}
+\DeclareXfigfragExt{pdf}
+
+%%% Local Variables: 
+%%% mode: latex
+%%% TeX-master: t
+%%% End: 

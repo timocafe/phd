@@ -1,0 +1,31 @@
+set terminal epslatex
+#set grid
+#set key box
+set size 1,0.9
+#set logscale x
+#set xrange [0.01:100]
+#set yrange [0:6]
+set ytics 400
+set xrange [0:0.0012]
+#set xtics 0.0002
+set key right top
+set ylabel "$P$ $[Pa]$"
+set xlabel "$x$ $[m]$"
+
+set style line 1 lt 1 lw 1
+set style line 2 lt 1 pt 8 ps 1
+set style line 3 lt 1 pt 7 ps 1
+set style line 4 lt 1 pt 2 ps 1
+set style line 5 lt 1 pt 6 ps 1
+set style line 6 lt 2 lw 1
+
+f(x) = a*x+b
+
+fit f(x) 'Pressionlineaire2' using 2:7 via a,b
+
+set out "Pression4.eps";plot     "Pressionlineaire.txt"   using  2:7   title "$P_{Cell}$ simple"  linestyle 3
+set out "Pression4.eps";replot     "Pressionlineaire3"   using  1:2  title "fit $R^2 = 0.995 $"with line linestyle 1 
+
+set output
+set terminal pop
+

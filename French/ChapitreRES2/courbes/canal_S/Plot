@@ -1,0 +1,55 @@
+set terminal epslatex
+#set out "He345.eps"
+#set grid
+#set key box
+set size 1,0.65
+set xrange [0:0.7]
+set yrange [1:8]
+set ytics 2
+set key left top
+set ylabel "$S$"
+set xlabel "$Kn_m$"
+
+g3(x)=1+a3*x+b3*x**2
+g31(x)=1+a31*x
+
+g4(x)=1+a4*x+b4*x**2
+g41(x)=1+a41*x
+
+g5(x)=1+a5*x+b5*x**2
+g51(x)=1+a51*x
+
+fit g3(x) 'He_P3.dat' using 2:1 via a3,b3
+fit g31(x) 'He_P3.dat' using 2:1 via a31
+
+fit g4(x) 'He_P4.dat' using 2:1 via a4,b4
+fit g41(x) 'He_P4.dat' using 2:1 via a41
+
+fit g5(x) 'He_P5.dat' using 2:1 via a5,b5
+fit g51(x) 'He_P5.dat' using 2:1 via a51
+
+set style line 1 lt 2 lw 1
+set style line 2 lt 1 pt 8 ps 1
+set style line 3 lt 1 pt 7 ps 1
+set style line 4 lt 1 pt 2 ps 1
+set style line 5 lt 1 pt 6 ps 1
+set style line 6 lt 1 lw 1
+set style line 7 lt 3 lw 1
+set style line 8 lt 4 lw 1
+
+set out "He5.eps" ;plot "He_P5.dat" using 2:1:($1*4.5/100) with errorbars title "$\\cal P$$=5$" linestyle 3
+set out "He5.eps" ;replot g51(x) title "$1^{er}$" linestyle 1;
+set out "He5.eps" ;replot g5(x) title "$2^{nd}$" linestyle 6;
+
+set out "He4.eps" ;plot "He_P4.dat" using 2:1:($1*4.5/100) with errorbars title "$\\cal P$$=4$" linestyle 4
+set out "He4.eps" ;replot g41(x) title "$1^{er}$"  linestyle 1;
+set out "He4.eps" ;replot g4(x) title "$2^{nd}$" linestyle 6; 
+
+set out "He3.eps" ;plot "He_P3.dat" using 2:1:($1*4.5/100) with errorbars title "$\\cal P$$=3$" linestyle 2
+set out "He3.eps" ;replot g31(x) title "$1^{er}$"  linestyle 1;
+set out "He3.eps" ;replot g3(x) title "$2^{nd}$" linestyle 6; 
+
+
+
+set output
+set terminal pop

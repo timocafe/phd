@@ -1,0 +1,1158 @@
+%%!PS-Adobe-3.0 EPSF-3.0
+%%Title: (He4.eps)
+%%Creator: gnuplot 4.0 patchlevel 0
+%%CreationDate: Wed May 16 11:33:24 2007
+%%BoundingBox: 72 72 432 212
+%%EndComments
+/Gpdict 100 dict def
+Gpdict begin
+/Color false def
+/Dashed true def
+/Gplinewidth 20.000 def
+/hpt_ 100.000 def
+/vpt_ 100.000 def
+ /hpt hpt_ def  
+ /vpt vpt_ def  
+ /Gppointsize_ 1 def 
+ /Gplinewidth_ 1 def 
+  
+ /ArrowDict 25 dict def  
+  
+ /M /moveto load def  
+ /L /lineto load def  
+ /R /rmoveto load def  
+ /V /rlineto load def  
+ /N {newpath moveto} bind def  
+ /f {rlineto fill} bind def  
+ /ED { exch def} bind def  
+  
+ /Atan {/atan load stopped {pop pop 0} if } def  
+ /Div {dup 0 eq { pop } { div } ifelse } def  
+ /Pyth {dup mul exch dup mul add sqrt} def  
+  
+ %Sizes  
+ /Gpsetlinewidth  
+ { 
+   dup 
+ %  /Gplinewidth_ ED %save 
+   Gplinewidth mul setlinewidth 
+ } def  
+  
+ /Gpsetpointsize   
+ {  
+   dup  
+   /Gppointsize_ ED %save 
+   dup  
+   vpt_ mul /vpt ED 
+   hpt_ mul /hpt ED  
+ } def  
+      
+ %Color  
+ /SetHsbColor { Color {sethsbcolor} {pop pop pop} ifelse } def  
+ /SetCmykColor { Color {setcmykcolor} {pop pop pop pop} ifelse } def  
+ /SimpleSetColor {6 div 1 1 SetHsbColor} def  
+ /Black {0 0 0 0 SetCmykColor} def  
+ /Red {0 SimpleSetColor} def  
+ /Blue {1 1 0 0 SetCmykColor} def  
+ /Cyan {1 0 0 0 SetCmykColor} def  
+ /Magenta {0 1 0 0 SetCmykColor} def 
+  
+ %Stroking  
+ /PathLength@ % z = z + sqrt{(x-xlast)^2 + (y-ylast)^2}  
+  {  
+    /z   
+    z  
+    y ylast sub  
+    x xlast sub  
+    Pyth  
+    add  
+    def   
+    /ylast y def  
+    /xlast x def  
+  } def  
+      
+  /PathLength  
+  {  
+    flattenpath  
+    /z 0 def  
+    { %move  
+      /ystart ED  
+      /xstart ED  
+      /xlast xstart def  
+      /ylast ystart def  
+    }  
+    { %line  
+      /y ED  
+      /x ED  
+      PathLength@  
+    }  
+    { %curve  
+    }  
+    { %close  
+      /x xstart def  
+      /y ystart def  
+      PathLength@   
+    }  
+    /pathforall load  
+    stopped {pop pop pop pop} if  
+    z  
+  } def  
+    
+ %dotsep DotLine  
+ /DotLine   
+ {  
+   PathLength /b ED   
+   /z ED   
+   /y currentlinewidth def   
+   /z y z add def   
+   [ 0 b b z Div round Div dup 0 le { pop 1 } if] 0 setdash   
+   1 setlinecap  
+ } def  
+  
+ /DashLine   
+  {  
+    PathLength /b ED   
+    /x ED   
+    /y ED   
+    /z y x add def   
+    b y sub z Div round z mul y add b exch Div 
+    dup  
+    y mul /y ED   
+    x mul /x ED   
+    x 0 gt y 0 gt and   
+    { [ y x ] 0 }  
+    { [ 1 0 ] 0 }  
+    ifelse  
+    setdash  
+  } def  
+  
+ /DashLineTwo 
+  {  
+    PathLength /b ED   
+    /u ED 
+    /v ED 
+    /x ED   
+    /y ED 
+    /z y x add u add v add def   
+    b y sub z Div round z mul y add b exch Div 
+    dup  
+    y mul /y ED   
+    x mul /x ED   
+    x 0 gt y 0 gt and   
+    { [ y x v u] 0 }  
+    { [ 1 0 ] 0 }  
+    ifelse  
+    setdash  
+  } def  
+      
+  
+ /DotLineStroke   
+ {  
+   gsave  
+     Dashed {currentlinewidth 2 mul DotLine} if  
+     stroke  
+   grestore  
+ } def  
+    
+ /SolidLineStroke  
+ {  
+   gsave  
+     [] 0 setdash  
+     stroke  
+   grestore  
+ } def  
+    
+ /DashLineStroke  
+ {  
+   gsave   
+     Dashed {Gplinewidth 8 mul Gplinewidth 5 mul DashLine} if  
+     stroke  
+   grestore  
+ } def  
+   
+ /DashDotLineStroke  
+ {  
+   gsave   
+     Dashed {Gplinewidth 8 mul Gplinewidth 5 mul 0 Gplinewidth 5 mul DashLineTwo} if  
+     stroke  
+   grestore  
+ } def  
+    
+ /DashShortLineStroke  
+ {  
+   gsave   
+     Dashed {Gplinewidth 4 mul dup DashLine} if  
+     stroke  
+   grestore  
+ } def  
+    
+ /ArrowHead  
+ {   
+   currentlinewidth mul add dup 2 div /w ED  
+   mul dup /h ED  
+   mul /a ED   
+   w neg h moveto   
+   0 0 L   
+   w h L   
+   w neg a neg rlineto   
+   gsave fill grestore   
+ } def  
+    
+  %/DrawArrowHead {1 dup scale 0.2 1.4 50 3 ArrowHead} def  
+  %%%%%  
+  %inset length dim num  
+  %arrowwidth = dim + num*linewidth  
+  %arrowlength = length*arrowwidth  
+  %arrowinset = width * inset  
+    
+  /DrawArrowHead {0.2 1.4 Gplinewidth 3 mul 4 ArrowHead} def  
+    
+  /Arrow  
+  {  
+    currentpoint  
+    4 2 roll  
+    ArrowDict  
+    begin  
+      /@mtrx matrix currentmatrix def  
+      gsave  
+        2 copy translate  
+        2 index sub neg exch  
+        3 index sub exch Atan  
+        rotate  
+        newpath  
+        DrawArrowHead  
+        @mtrx setmatrix  
+        currentpoint  
+      grestore  
+    end %ArrowDicht  
+    lineto  
+    Gpstroke  
+  } def  
+    
+  %axis  
+  /LTa   
+  {  
+    Gpstroke      
+    newpath  
+    0 setgray  
+    /Gpstroke {DotLineStroke newpath} def  
+  } def  
+    
+  %border  
+  /LTb  
+  {  
+    Gpstroke      
+    newpath  
+    0 setgray  
+    /Gpstroke {SolidLineStroke newpath} def  
+  } def  
+    
+  /LT0  
+  {  
+    Gpstroke      
+    newpath  
+    Red  
+    /Gpstroke {SolidLineStroke newpath} def  
+  } def  
+    
+  /LT1  
+  {  
+    Gpstroke      
+    newpath  
+    Blue  
+    /Gpstroke {DashLineStroke newpath} def  
+  } def  
+    
+  /LT2   
+  {  
+    Gpstroke  
+    newpath  
+    Cyan  
+    /Gpstroke {DashShortLineStroke newpath} def  
+  } def  
+  
+  /LT3   
+  {  
+    Gpstroke  
+    newpath  
+    Magenta  
+    /Gpstroke {DashDotLineStroke newpath} def  
+  } def  
+    
+  /Pnt  
+  {  
+    gsave   
+      [] 0 setdash  
+      1 setlinecap   
+      Gplinewidth Gppointsize_ mul setlinewidth 
+      M  
+      0 0 V  
+      stroke  
+    grestore  
+  } def  
+    
+  /DiaPath  
+  {  
+      [] 0 setdash  
+      Gplinewidth setlinewidth  
+      2 copy   
+      newpath  
+      vpt add moveto  
+      hpt neg vpt neg rlineto   
+      hpt vpt neg rlineto  
+      hpt vpt rlineto   
+      hpt neg vpt rlineto  
+      closepath  
+  } def  
+    
+  /Dia   
+  {   
+    gsave  
+      DiaPath  
+      stroke  
+    grestore  
+  } def  
+    
+  /DaF  
+  {  
+    gsave  
+      DiaPath  
+      fill  
+    grestore  
+  } def  
+    
+  /Crc  
+  {  
+    gsave  
+      [] 0 setdash  
+      Gplinewidth setlinewidth  
+      newpath  
+      vpt 0.85 mul 0 360 arc  
+      closepath  
+      stroke  
+    grestore  
+  } def  
+        
+    
+  /Crs  
+  {  
+    gsave  
+      [] 0 setdash  
+      Gplinewidth setlinewidth  
+      0 setlinecap  
+      newpath  
+      vpt sub  
+      moveto  
+      0 vpt 2 mul rlineto  
+      hpt vpt neg rmoveto  
+      hpt 2 mul neg 0 rlineto  
+      stroke  
+    grestore  
+  } def  
+    
+  /CrX  
+  {  
+  gsave  
+   translate  
+   45 rotate  
+   0 0 Crs  
+  grestore  
+  } def  
+    
+  /CcF  
+  {  
+    gsave  
+      [] 0 setdash  
+      Gplinewidth setlinewidth  
+      newpath  
+      vpt 0.85 mul 0 360 arc  
+      closepath  
+      fill  
+    grestore  
+  } def  
+    
+  /Box  
+  {  
+     gsave  
+       translate  
+       45 rotate  
+       0 0 DiaPath  
+       stroke  
+     grestore  
+  } def  
+    
+  /BxF  
+  {  
+     gsave  
+       translate  
+       45 rotate  
+       0 0 DiaPath  
+       fill  
+     grestore  
+  } def  
+    
+  /Gpstroke {stroke} def  
+  1 setlinecap  
+  1 setlinejoin 
+ %
+ % PostScript level 2 pattern fill definitions
+ % Ethan A Merritt April 2003
+ %
+ % Level-1 compatible emulation for rectfill
+  /RF { gsave newpath 4 -2 roll moveto dup 0 exch rlineto
+    exch 0 rlineto neg 0 exch rlineto closepath fill grestore
+  } bind def
+  /BoxFill { gsave RF fill grestore } def 
+  /Blank { 0 0 M 0 8 L 8 8 L 8 0 L 0 0 L
+           1.0 setgray fill 0.0 setgray 0.5 setlinewidth } bind def
+  /Tile8x8 { /PaintType 1 def /PatternType 1 def /TilingType 1 def
+             /BBox [0 0 8 8] def /XStep 8 def /YStep 8 def
+  } bind def
+  /P1D 12 dict def P1D begin
+      Tile8x8 /PaintProc { Blank 0 0 M 8 8 L 0 8 M 8 0 L stroke } def
+  end P1D matrix makepattern
+  /Pattern1 exch def
+  /P2D 12 dict def P2D begin
+      Tile8x8 /PaintProc { Blank 0 0 M 8 8 L 0 8 M 8 0 L stroke
+                           0 4 M 4 8 L 8 4 L 4 0 L 0 4 L stroke } def
+  end P2D matrix makepattern
+  /Pattern2 exch def
+  /P3D 12 dict def P3D begin
+      Tile8x8 /PaintProc { Blank 0 0 M 0 8 L
+                          8 8 L 8 0 L 0 0 L fill } def
+  end P3D matrix makepattern
+  /Pattern3 exch def
+  /P4D 12 dict def P4D begin
+      Tile8x8 /PaintProc { Blank -4 8 M 8 -4 L
+                          0 12 M 12 0 L stroke } def
+  end P4D matrix makepattern
+  /Pattern4 exch def
+  /P5D 12 dict def P5D begin
+      Tile8x8 /PaintProc { Blank -4 0 M 8 12 L
+                          0 -4 M 12 8 L stroke } def
+  end P5D matrix makepattern
+  /Pattern5 exch def
+  /P6D 12 dict def P6D begin
+      Tile8x8 /PaintProc { Blank -2 8 M 4 -4 L
+                          0 12 M 8 -4 L 4 12 M 10 0 L stroke } def
+  end P6D matrix makepattern
+  /Pattern6 exch def
+  /P7D 12 dict def P7D begin
+      Tile8x8 /PaintProc { Blank -2 0 M 4 12 L
+                          0 -4 M 8 12 L 4 -4 M 10 8 L stroke } def
+  end P7D matrix makepattern
+  /Pattern7 exch def
+  /P8D 12 dict def P8D begin
+      Tile8x8 /PaintProc { Blank 8 -2 M -4 4 L
+                          12 0 M -4 8 L 12 4 M 0 10 L stroke } def
+  end P8D matrix makepattern
+  /Pattern8 exch def
+  /P9D 12 dict def P9D begin
+      Tile8x8 /PaintProc { Blank 0 -2 M 12 4 L
+                          -4 0 M 12 8 L -4 4 M 8 10 L stroke } def
+  end P9D matrix makepattern
+  /Pattern9 exch def
+ 
+end
+%%%%EndProlog
+Gpdict begin
+gsave
+72 72 translate
+0.0200 0.0200 scale
+0 setgray
+newpath
+1.000 Gpsetpointsize
+1.000 Gpsetlinewidth
+1.000 Gpsetlinewidth
+LTb
+1925 2339 M
+300 0 V
+Gpstroke
+17175 2339 M
+-300 0 V
+Gpstroke
+1.000 Gpsetlinewidth
+LTb
+1925 3716 M
+300 0 V
+Gpstroke
+17175 3716 M
+-300 0 V
+Gpstroke
+1.000 Gpsetlinewidth
+LTb
+1925 5093 M
+300 0 V
+Gpstroke
+17175 5093 M
+-300 0 V
+Gpstroke
+1.000 Gpsetlinewidth
+LTb
+1925 6470 M
+300 0 V
+Gpstroke
+17175 6470 M
+-300 0 V
+Gpstroke
+1.000 Gpsetlinewidth
+LTb
+1925 1650 M
+0 300 V
+Gpstroke
+1925 6470 M
+0 -300 V
+Gpstroke
+1.000 Gpsetlinewidth
+LTb
+4104 1650 M
+0 300 V
+Gpstroke
+4104 6470 M
+0 -300 V
+Gpstroke
+1.000 Gpsetlinewidth
+LTb
+6282 1650 M
+0 300 V
+Gpstroke
+6282 6470 M
+0 -300 V
+Gpstroke
+1.000 Gpsetlinewidth
+LTb
+8461 1650 M
+0 300 V
+Gpstroke
+8461 6470 M
+0 -300 V
+Gpstroke
+1.000 Gpsetlinewidth
+LTb
+10639 1650 M
+0 300 V
+Gpstroke
+10639 6470 M
+0 -300 V
+Gpstroke
+1.000 Gpsetlinewidth
+LTb
+12818 1650 M
+0 300 V
+Gpstroke
+12818 6470 M
+0 -300 V
+Gpstroke
+1.000 Gpsetlinewidth
+LTb
+14996 1650 M
+0 300 V
+Gpstroke
+14996 6470 M
+0 -300 V
+Gpstroke
+1.000 Gpsetlinewidth
+LTb
+17175 1650 M
+0 300 V
+Gpstroke
+17175 6470 M
+0 -300 V
+Gpstroke
+1.000 Gpsetlinewidth
+LTb
+1.000 Gpsetlinewidth
+LTb
+1925 1650 M
+15250 0 V
+0 4820 V
+-15250 0 V
+0 -4820 V
+Gpstroke
+LTb
+LTb
+1.000 Gpsetpointsize
+1.000 Gpsetpointsize
+1.000 Gpsetlinewidth
+LT0
+LTb
+LT0
+5775 5895 M
+1400 0 V
+Gpstroke
+5775 6045 M
+0 -300 V
+Gpstroke
+7175 6045 M
+0 -300 V
+Gpstroke
+2546 1751 M
+0 74 V
+Gpstroke
+2396 1751 M
+300 0 V
+Gpstroke
+2396 1825 M
+300 0 V
+Gpstroke
+2671 1781 M
+0 77 V
+Gpstroke
+2521 1781 M
+300 0 V
+Gpstroke
+2521 1858 M
+300 0 V
+Gpstroke
+2758 1804 M
+0 80 V
+Gpstroke
+2608 1804 M
+300 0 V
+Gpstroke
+2608 1884 M
+300 0 V
+Gpstroke
+2816 1819 M
+0 81 V
+Gpstroke
+2666 1819 M
+300 0 V
+Gpstroke
+2666 1900 M
+300 0 V
+Gpstroke
+2940 1851 M
+0 84 V
+Gpstroke
+2790 1851 M
+300 0 V
+Gpstroke
+2790 1935 M
+300 0 V
+Gpstroke
+3112 1896 M
+0 88 V
+Gpstroke
+2962 1896 M
+300 0 V
+Gpstroke
+2962 1984 M
+300 0 V
+Gpstroke
+3234 1926 M
+0 91 V
+Gpstroke
+3084 1926 M
+300 0 V
+Gpstroke
+3084 2017 M
+300 0 V
+Gpstroke
+3431 1968 M
+0 95 V
+Gpstroke
+3281 1968 M
+300 0 V
+Gpstroke
+3281 2063 M
+300 0 V
+Gpstroke
+3496 1997 M
+0 98 V
+Gpstroke
+3346 1997 M
+300 0 V
+Gpstroke
+3346 2095 M
+300 0 V
+Gpstroke
+3723 2049 M
+0 102 V
+Gpstroke
+3573 2049 M
+300 0 V
+Gpstroke
+3573 2151 M
+300 0 V
+Gpstroke
+3840 2077 M
+0 105 V
+Gpstroke
+3690 2077 M
+300 0 V
+Gpstroke
+3690 2182 M
+300 0 V
+Gpstroke
+3934 2097 M
+0 107 V
+Gpstroke
+3784 2097 M
+300 0 V
+Gpstroke
+3784 2204 M
+300 0 V
+Gpstroke
+4138 2157 M
+0 113 V
+Gpstroke
+3988 2157 M
+300 0 V
+Gpstroke
+3988 2270 M
+300 0 V
+Gpstroke
+4458 2256 M
+0 122 V
+Gpstroke
+4308 2256 M
+300 0 V
+Gpstroke
+4308 2378 M
+300 0 V
+Gpstroke
+4628 2311 M
+0 127 V
+Gpstroke
+4478 2311 M
+300 0 V
+Gpstroke
+4478 2438 M
+300 0 V
+Gpstroke
+4910 2392 M
+0 134 V
+Gpstroke
+4760 2392 M
+300 0 V
+Gpstroke
+4760 2526 M
+300 0 V
+Gpstroke
+5280 2426 M
+0 138 V
+Gpstroke
+5130 2426 M
+300 0 V
+Gpstroke
+5130 2564 M
+300 0 V
+Gpstroke
+5873 2561 M
+0 150 V
+Gpstroke
+5723 2561 M
+300 0 V
+Gpstroke
+5723 2711 M
+300 0 V
+Gpstroke
+6275 2748 M
+0 168 V
+Gpstroke
+6125 2748 M
+300 0 V
+Gpstroke
+6125 2916 M
+300 0 V
+Gpstroke
+6649 2848 M
+0 178 V
+Gpstroke
+6499 2848 M
+300 0 V
+Gpstroke
+6499 3026 M
+300 0 V
+Gpstroke
+7405 2943 M
+0 187 V
+Gpstroke
+7255 2943 M
+300 0 V
+Gpstroke
+7255 3130 M
+300 0 V
+Gpstroke
+7598 3037 M
+0 196 V
+Gpstroke
+7448 3037 M
+300 0 V
+Gpstroke
+7448 3233 M
+300 0 V
+Gpstroke
+8326 3261 M
+0 217 V
+Gpstroke
+8176 3261 M
+300 0 V
+Gpstroke
+8176 3478 M
+300 0 V
+Gpstroke
+8923 3299 M
+0 220 V
+Gpstroke
+8773 3299 M
+300 0 V
+Gpstroke
+8773 3519 M
+300 0 V
+Gpstroke
+9541 3534 M
+0 243 V
+Gpstroke
+9391 3534 M
+300 0 V
+Gpstroke
+9391 3777 M
+300 0 V
+Gpstroke
+9890 3669 M
+0 255 V
+Gpstroke
+9740 3669 M
+300 0 V
+Gpstroke
+9740 3924 M
+300 0 V
+Gpstroke
+10522 3781 M
+0 266 V
+Gpstroke
+10372 3781 M
+300 0 V
+Gpstroke
+10372 4047 M
+300 0 V
+Gpstroke
+11117 4035 M
+0 290 V
+Gpstroke
+10967 4035 M
+300 0 V
+Gpstroke
+10967 4325 M
+300 0 V
+Gpstroke
+11611 3997 M
+0 286 V
+Gpstroke
+11461 3997 M
+300 0 V
+Gpstroke
+11461 4283 M
+300 0 V
+Gpstroke
+13069 4332 M
+0 317 V
+Gpstroke
+12919 4332 M
+300 0 V
+Gpstroke
+12919 4649 M
+300 0 V
+Gpstroke
+13506 4719 M
+0 354 V
+Gpstroke
+13356 4719 M
+300 0 V
+Gpstroke
+13356 5073 M
+300 0 V
+Gpstroke
+15066 5004 M
+0 381 V
+Gpstroke
+14916 5004 M
+300 0 V
+Gpstroke
+14916 5385 M
+300 0 V
+Gpstroke
+15897 5362 M
+0 415 V
+Gpstroke
+15747 5362 M
+300 0 V
+Gpstroke
+15747 5777 M
+300 0 V
+Gpstroke
+15976 5256 M
+0 405 V
+Gpstroke
+15826 5256 M
+300 0 V
+Gpstroke
+15826 5661 M
+300 0 V
+Gpstroke
+2546 1788 Crc
+2671 1819 Crc
+2758 1844 Crc
+2816 1860 Crc
+2940 1893 Crc
+3112 1940 Crc
+3234 1971 Crc
+3431 2016 Crc
+3496 2046 Crc
+3723 2100 Crc
+3840 2129 Crc
+3934 2151 Crc
+4138 2213 Crc
+4458 2317 Crc
+4628 2374 Crc
+4910 2459 Crc
+5280 2495 Crc
+5873 2636 Crc
+6275 2832 Crc
+6649 2937 Crc
+7405 3036 Crc
+7598 3135 Crc
+8326 3370 Crc
+8923 3409 Crc
+9541 3655 Crc
+9890 3796 Crc
+10522 3914 Crc
+11117 4180 Crc
+11611 4140 Crc
+13069 4490 Crc
+13506 4896 Crc
+15066 5195 Crc
+15897 5569 Crc
+15976 5459 Crc
+6475 5895 Crc
+1.000 Gpsetlinewidth
+LT1
+LTb
+LT1
+5775 5345 M
+1400 0 V
+Gpstroke
+1925 1650 M
+154 41 V
+154 42 V
+154 41 V
+154 41 V
+154 41 V
+154 42 V
+154 41 V
+154 41 V
+154 42 V
+154 41 V
+154 41 V
+154 42 V
+155 41 V
+154 41 V
+154 41 V
+154 42 V
+154 41 V
+154 41 V
+154 42 V
+154 41 V
+154 41 V
+154 42 V
+154 41 V
+154 41 V
+154 41 V
+154 42 V
+154 41 V
+154 41 V
+154 42 V
+154 41 V
+154 41 V
+154 42 V
+154 41 V
+154 41 V
+154 41 V
+154 42 V
+154 41 V
+155 41 V
+154 42 V
+154 41 V
+154 41 V
+154 42 V
+154 41 V
+154 41 V
+154 41 V
+154 42 V
+154 41 V
+154 41 V
+154 42 V
+154 41 V
+154 41 V
+154 41 V
+154 42 V
+154 41 V
+154 41 V
+154 42 V
+154 41 V
+154 41 V
+154 42 V
+154 41 V
+154 41 V
+155 41 V
+154 42 V
+154 41 V
+154 41 V
+154 42 V
+154 41 V
+154 41 V
+154 42 V
+154 41 V
+154 41 V
+154 41 V
+154 42 V
+154 41 V
+154 41 V
+154 42 V
+154 41 V
+154 41 V
+154 42 V
+154 41 V
+154 41 V
+154 41 V
+154 42 V
+154 41 V
+154 41 V
+154 42 V
+155 41 V
+154 41 V
+154 41 V
+154 42 V
+154 41 V
+154 41 V
+154 42 V
+154 41 V
+154 41 V
+154 42 V
+154 41 V
+154 41 V
+154 41 V
+Gpstroke
+1.000 Gpsetlinewidth
+LT0
+LTb
+LT0
+5775 4795 M
+1400 0 V
+Gpstroke
+1925 1650 M
+154 39 V
+154 39 V
+154 39 V
+154 39 V
+154 39 V
+154 39 V
+154 39 V
+154 39 V
+154 40 V
+154 39 V
+154 40 V
+154 39 V
+155 40 V
+154 40 V
+154 39 V
+154 40 V
+154 40 V
+154 40 V
+154 40 V
+154 41 V
+154 40 V
+154 40 V
+154 41 V
+154 40 V
+154 41 V
+154 41 V
+154 40 V
+154 41 V
+154 41 V
+154 41 V
+154 41 V
+154 41 V
+154 41 V
+154 42 V
+154 41 V
+154 41 V
+154 42 V
+155 41 V
+154 42 V
+154 42 V
+154 42 V
+154 41 V
+154 42 V
+154 42 V
+154 42 V
+154 43 V
+154 42 V
+154 42 V
+154 43 V
+154 42 V
+154 43 V
+154 42 V
+154 43 V
+154 43 V
+154 43 V
+154 43 V
+154 43 V
+154 43 V
+154 43 V
+154 43 V
+154 43 V
+155 44 V
+154 43 V
+154 44 V
+154 43 V
+154 44 V
+154 44 V
+154 44 V
+154 44 V
+154 44 V
+154 44 V
+154 44 V
+154 44 V
+154 44 V
+154 45 V
+154 44 V
+154 45 V
+154 44 V
+154 45 V
+154 45 V
+154 45 V
+154 45 V
+154 45 V
+154 45 V
+154 45 V
+154 45 V
+155 45 V
+154 46 V
+154 45 V
+154 46 V
+154 45 V
+154 46 V
+154 46 V
+154 45 V
+154 46 V
+154 46 V
+154 46 V
+154 46 V
+154 47 V
+Gpstroke
+1.000 Gpsetlinewidth
+LTb
+1925 1650 M
+15250 0 V
+0 4820 V
+-15250 0 V
+0 -4820 V
+1.000 Gpsetpointsize
+Gpstroke
+grestore
+end
+showpage
+%%%%EOF

@@ -1,0 +1,106 @@
+\documentclass[twoside,11pt]{Classes/CUEDthesisPSnPDF}
+
+\usepackage{graphicx}
+\usepackage{graphics}
+\usepackage{pifont}
+%\usepackage{proto/protosem}
+\usepackage{pdfpages}
+%\usepackage{pslatex}
+\usepackage{amsfonts}
+\usepackage{epstopdf}
+\usepackage{epsfig}
+\usepackage{color}
+\usepackage{latexsym}
+\usepackage{amsmath}
+\usepackage[frenchb]{babel}
+\usepackage[utf8]{inputenc}
+%\usepackage[french,intoc] {nomepackage/nomencl}
+%\includeonly{ChapitreDSMC/Chapitre_DSMC}
+\usepackage{amssymb}
+\usepackage{wasysym}
+\DeclareGraphicsExtensions{.eps,.png,.jpg,.pdf}
+
+\graphicspath{{remercie/}{Intro/}{ChapitreEXP/}{ChapitreDSMC/}{ChapitreRES/}{ChapitreRES2/}{annexea/}{annexeb/}
+{biblio/}}
+
+\ifpdf
+\pdfinfo { /Title  (Etude des écoulements gazeux isothermes en microconduit : du régime
+  hydrodynamique au proche régime moléculaire libre)
+  /Creator (TeX)
+  /Producer (pdfTeX)
+  /Author (Timothée Ewart timothee.ewart@gmail.fr)
+  /CreationDate (D:20070708000000)  %format D:YYYYMMDDhhmmss
+  /ModDate (D:20030815213532)
+  /Subject (Writing a PhD thesis in LaTeX)
+/Keywords (PhD, Thesis)}
+\pdfcatalog { /PageMode (/UseOutlines)
+/OpenAction (fitbh)  }
+\fi
+
+\title{Etude des écoulements gazeux isothermes en microconduits : du régime
+hydrodynamique au proche régime moléculaire libre}
+
+\ifpdf
+\author{\href{mailto:timothee.ewart@polytech.univ-mrs.fr}{Timothée Ewart}}
+\collegeordept{\href{http://iusti.polytech.univ-mrs.fr/IUSTI/index.html}{\'Ecole
+polytechnique Universitaire de Marseille \\ IUSTI-UMR-CNRS-6595}}
+\university{\href{http://www.up.univ-mrs.fr/}{Université de Provence}}
+% insert below the file name that contains the crest in-place of 'UnivShield'
+\crest{\includegraphics[width=30mm]{LogoOfficiel.eps}}
+\else
+\author{Timothée Ewart}
+\collegeordept{\'Ecole polytechnique Universitaire de Marseille - Département de
+mécanique énergétique}
+\university{Université de Provence}
+% insert below the file name that contains the crest in-place of 'UnivShield'
+\crest{\includegraphics[bb = 0 0 292 336, width=30mm]{UnivShield}}
+\fi
+%
+% insert below the file name that contains the crest in-place of 'UnivShield'
+% \crest{\IncludeGraphicsW{UnivShield}{40mm}{14 14 73 81}}
+%
+\renewcommand{\submittedtext}{Thèse présentée le 21 septembre 2007 en vue de l'obtention
+du grade de  }
+\degree{Docteur en mécanique énergétique \vspace{0.4 cm}}
+%\degreedate{21 septembre 2007}
+\jury{Le jury est composé de :  \\  \vspace{0.74cm}  Stéphane Colin (rapporteur - INSA
+  Toulouse)\\  Jean-Claude Lengrand (rapporteur - ICARE Orléans)  \\ Irina Graur
+  (Université de Provence) \\  Dimitris Valougeorgis (University of Thessaly)\\  David
+  Zeitoun (Université de Provence)  \\  J. Gilbert Méolans (directeur de thèse - Université
+de Provence)}
+
+% turn of those nasty overfull and underfull hboxes
+%\hbadness=10000
+%\hfuzz=50pt
+
+\begin{document}
+\maketitle
+\newpage
+\phantom{***}
+\thispagestyle{empty}
+\newpage
+\cleardoublepage
+\tableofcontents
+%\listoffigures
+%makeindex main.nlo -s nomencl.ist -o main.nls (compilation nomenclature)
+
+\include{Dedication/dedication}
+\include{nomenclature/noman}
+%\addcontentsline{toc}{chapter}{Introduction}
+%\fancyhead[RO,LE]{Introduction}
+\include{Intro/Intro}
+\include{ChapitreEXP/Chapitre_exp}
+\include{ChapitreTHE/Chapitre_the}
+\include{ChapitreDSMC/Chapitre_DSMC}
+\include{ChapitreRES/Chapitre_res}
+\include{ChapitreRES2/Chapitre_res2}
+\include{Conclusion/Conclusion}
+\include{annexea/ana}
+%\chapter{Bibliographie}
+\addcontentsline{toc}{chapter}{Bibliographie}
+\bibliographystyle{Classes/jmb}
+\bibliography{biblio/biblio}
+
+%\include{biblio/anc}
+\include{Abstract/abstract}
+\end{document}

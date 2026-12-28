@@ -1,0 +1,52 @@
+#set terminal epslatex
+#set grid
+#set key box
+#set ytics 1
+#set title "H\\'elium"
+#Pour presentation
+#set size 0.75,0.75
+#pour papier
+set size 1,0.9
+set xrange [0:0.05]
+set yrange [0:30]
+#set logscale y
+set key right top
+set ylabel "$B^{exp}$"
+set xlabel "$D$"
+
+#f(x)=a1/x**0.7
+#g(x)=a2/x**0.7 
+
+
+f(x) = a1*x+b1
+g(x) = a2*x+b2
+
+
+fit f(x) 'BexpAr.txt' using ($1**-1):2 via a1,b1
+fit g(x) 'BexpN2.txt' using ($1**-1):2 via a2,b2
+
+
+set style line 6 lt 0 lw 2
+set style line 2 lt 1 pt 2 ps 1
+set style line 3   lt 1 pt 7 ps 1
+set style line 4 lt 2 pt 7 ps 1
+set style line 5 lt 3 pt 7 ps 1
+set style line 1 lt -1 lw 1
+
+ 
+#set out "courbure.eps";plot "BexpAr.txt" using  1:2:3 with errorbars title "$Ar$" linestyle 2
+#set out "courbure.eps";replot f(x) title "$fit_{Ar}$" linestyle 6 w l
+
+#set out "courbure.eps";replot "BexpN2.txt" using  1:2:3 with errorbars title "$N_2$" linestyle 5
+#set out "courbure.eps";replot g(x) title "$fit_{N_2}$" linestyle 2 w l
+
+plot "BexpAr.txt" using  ($1**-1):2:3 with errorbars title "$Ar$" linestyle 2
+replot f(x) title "$fit_{Ar}$" linestyle 6 w l
+
+replot "BexpN2.txt" using  ($1**-1):2:3 with errorbars title "$N_2$" linestyle 5
+replot g(x) title "$fit_{N_2}$" linestyle 2 w l
+
+
+set output
+set terminal pop
+

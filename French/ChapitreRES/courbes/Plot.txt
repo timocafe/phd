@@ -1,0 +1,73 @@
+set terminal epslatex
+#set grid
+#set key box
+set size 1,0.9
+set logscale x
+set xrange [0.01:10]
+set yrange [1:3]
+set key left top
+#set key 0.05,8
+
+set ylabel "$G$"
+set xlabel "$\\delta_m$"
+
+set style line 1 lt 1 lw 1
+set style line 2 lt 1 pt 8 ps 1
+set style line 3 lt 1 pt 7 ps 1
+set style line 4 lt 1 pt 2 ps 1
+set style line 5 lt 1 pt 5 ps 1
+set style line 6 lt 2 lw 1
+set style line 7 lt 3 lw 1
+set style line 8 lt 4 lw 1
+
+#set out "canalHe1bis.eps";plot   "He_5n_channel.txt"   using  1:2 title "$\\cal{P}$$=5$" linestyle 3
+#set out "canalHe1bis.eps";replot   "He_4n_channel.txt" using  1:2 title "$\\cal{P}$$=4$" linestyle 4
+#set out "canalHe1bis.eps";replot   "He_3n_channel.txt" using  1:2 title "$\\cal{P}$$=3$" linestyle 2
+#set out "canalHe1bis.eps";replot   "felixn.txt" using  1:2 title "Sharipov (1999) "  linestyle 1 with line
+#set out "canalHe1bis.eps";replot   "loyalka11n.txt" using  1:2 title "Loyalka (1975)" linestyle 6 with line
+# les points microchannel microtube
+#set out "tube_canal_he_5_2.eps";plot   "He_5n_channel.txt"   using  1:2 title "He $\\cal{P} = 5$"  linestyle 3
+#set out "tube_canal_he_5_2.eps";plot   "Hetube50n.txt"   using  ($1)/2:($2)*1.5 title "He "  linestyle 4
+#y a un facteur 1/2 sur le nombre de knudsen car pour la theorie il est defini avec le rayon et non pas le diametre
+set out "tube_libre_he.eps";plot   "Hen_libre.txt"   using  ($1)/2:2:($2*4.5/100) with yerrorbars title "$He$"  linestyle 3
+#set out "tube_libre_he.eps";replot "N2n_libre.txt" using
+#($1)/2:2:($2*4.54/100) with yerrorbars title "$N_2$" linestyle 3 set
+#out "tube_libre_he.eps";replot "Arn_libre.txt" using
+#($1)/2:2:($2*4.54/100) with yerrorbars title "$Ar$" linestyle 5 set
+#out "tube_libre_he.eps";replot "Xen_libre.txt" using
+#($1)/2:2:($2*4.54/100) with yerrorbars title "$Xe$" linestyle 2 les
+#courbes BGK
+set out "tube_libre_he.eps";replot   "loyalka11n.txt" using  1:2 title "$\\alpha = 1$"    linestyle 1 with line  
+set out "tube_libre_he.eps";replot   "loyalka12n.txt" using  1:2 title "$\\alpha = 0.94$" linestyle 6 with line
+set out "tube_libre_he.eps";replot   "loyalka13n.txt" using  1:2 title "$\\alpha = 0.90$" linestyle 7 with line
+#set out "tube_libre_he.eps";replot   "loyalka14n.txt" using  1:2 title "$\\alpha = 0.84$" linestyle 8 with line
+
+#set out "tube_libre_he.eps";plot   "Hen_libre.txt"   using  ($1)/2:2:($2*4.5/100) with yerrorbars title "$He$"  linestyle 3
+set out "tube_libre_N2.eps";plot   "N2n_libre.txt"   using  ($1)/2:2:($2*4.54/100) with yerrorbars title "$N_2$"  linestyle 3
+#set out "tube_libre_he.eps";replot   "Arn_libre.txt"   using  ($1)/2:2:($2*4.54/100) with yerrorbars title "$Ar$"  linestyle 5
+#set out "tube_libre_he.eps";replot   "Xen_libre.txt"   using  ($1)/2:2:($2*4.54/100) with yerrorbars title "$Xe$"  linestyle 2
+# les courbes BGK  
+set out "tube_libre_N2.eps";replot   "loyalka11n.txt" using  1:2 title "$\\alpha = 1$"    linestyle 1 with line  
+set out "tube_libre_N2.eps";replot   "loyalka12n.txt" using  1:2 title "$\\alpha = 0.94$" linestyle 6 with line
+set out "tube_libre_N2.eps";replot   "loyalka13n.txt" using  1:2 title "$\\alpha = 0.90$" linestyle 7 with line
+
+#set out "tube_libre_he.eps";plot   "Hen_libre.txt"   using  ($1)/2:2:($2*4.5/100) with yerrorbars title "$He$"  linestyle 3
+#set out "tube_libre_he.eps";replot   "N2n_libre.txt"   using  ($1)/2:2:($2*4.54/100) with yerrorbars title "$N_2$"  linestyle 3
+set out "tube_libre_Ar.eps";plot   "Arn_libre.txt"   using  ($1)/2:2:($2*4.54/100) with yerrorbars title "$Ar$"  linestyle 3
+#set out "tube_libre_he.eps";replot   "Xen_libre.txt"   using  ($1)/2:2:($2*4.54/100) with yerrorbars title "$Xe$"  linestyle 2
+# les courbes BGK  
+set out "tube_libre_Ar.eps";replot   "loyalka11n.txt" using  1:2 title "$\\alpha = 1$"    linestyle 1 with line  
+set out "tube_libre_Ar.eps";replot   "loyalka12n.txt" using  1:2 title "$\\alpha = 0.94$" linestyle 6 with line
+set out "tube_libre_Ar.eps";replot   "loyalka13n.txt" using  1:2 title "$\\alpha = 0.90$" linestyle 7 with line
+
+#set out "tube_libre_Xe.eps";plot   "Hen_libre.txt"   using  ($1)/2:2:($2*4.5/100) with yerrorbars title "$He$"  linestyle 3
+#set out "tube_libre_he.eps";replot   "N2n_libre.txt"   using  ($1)/2:2:($2*4.54/100) with yerrorbars title "$N_2$"  linestyle 3
+#set out "tube_libre_he.eps";replot   "Arn_libre.txt"   using  ($1)/2:2:($2*4.54/100) with yerrorbars title "$Ar$"  linestyle 5
+set out "tube_libre_he.eps";plot   "Xen_libre.txt"   using  ($1)/2:2:($2*4.54/100) with yerrorbars title "$Xe$"  linestyle 3
+# les courbes BGK  
+set out "tube_libre_Xe.eps";replot   "loyalka11n.txt" using  1:2 title "$\\alpha = 1$"    linestyle 1 with line  
+set out "tube_libre_Xe.eps";replot   "loyalka12n.txt" using  1:2 title "$\\alpha = 0.94$" linestyle 6 with line
+set out "tube_libre_Xe.eps";replot   "loyalka13n.txt" using  1:2 title "$\\alpha = 0.90$" linestyle 7 with line
+
+set terminal pop
+

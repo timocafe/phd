@@ -1,0 +1,6363 @@
+%%!PS-Adobe-3.0 EPSF-3.0
+%%Title: (canalHe5.eps)
+%%Creator: gnuplot 4.0 patchlevel 0
+%%CreationDate: Sun Apr 29 14:03:58 2007
+%%BoundingBox: 72 72 432 266
+%%EndComments
+/Gpdict 100 dict def
+Gpdict begin
+/Color false def
+/Dashed true def
+/Gplinewidth 20.000 def
+/hpt_ 100.000 def
+/vpt_ 100.000 def
+ /hpt hpt_ def  
+ /vpt vpt_ def  
+ /Gppointsize_ 1 def 
+ /Gplinewidth_ 1 def 
+  
+ /ArrowDict 25 dict def  
+  
+ /M /moveto load def  
+ /L /lineto load def  
+ /R /rmoveto load def  
+ /V /rlineto load def  
+ /N {newpath moveto} bind def  
+ /f {rlineto fill} bind def  
+ /ED { exch def} bind def  
+  
+ /Atan {/atan load stopped {pop pop 0} if } def  
+ /Div {dup 0 eq { pop } { div } ifelse } def  
+ /Pyth {dup mul exch dup mul add sqrt} def  
+  
+ %Sizes  
+ /Gpsetlinewidth  
+ { 
+   dup 
+ %  /Gplinewidth_ ED %save 
+   Gplinewidth mul setlinewidth 
+ } def  
+  
+ /Gpsetpointsize   
+ {  
+   dup  
+   /Gppointsize_ ED %save 
+   dup  
+   vpt_ mul /vpt ED 
+   hpt_ mul /hpt ED  
+ } def  
+      
+ %Color  
+ /SetHsbColor { Color {sethsbcolor} {pop pop pop} ifelse } def  
+ /SetCmykColor { Color {setcmykcolor} {pop pop pop pop} ifelse } def  
+ /SimpleSetColor {6 div 1 1 SetHsbColor} def  
+ /Black {0 0 0 0 SetCmykColor} def  
+ /Red {0 SimpleSetColor} def  
+ /Blue {1 1 0 0 SetCmykColor} def  
+ /Cyan {1 0 0 0 SetCmykColor} def  
+ /Magenta {0 1 0 0 SetCmykColor} def 
+  
+ %Stroking  
+ /PathLength@ % z = z + sqrt{(x-xlast)^2 + (y-ylast)^2}  
+  {  
+    /z   
+    z  
+    y ylast sub  
+    x xlast sub  
+    Pyth  
+    add  
+    def   
+    /ylast y def  
+    /xlast x def  
+  } def  
+      
+  /PathLength  
+  {  
+    flattenpath  
+    /z 0 def  
+    { %move  
+      /ystart ED  
+      /xstart ED  
+      /xlast xstart def  
+      /ylast ystart def  
+    }  
+    { %line  
+      /y ED  
+      /x ED  
+      PathLength@  
+    }  
+    { %curve  
+    }  
+    { %close  
+      /x xstart def  
+      /y ystart def  
+      PathLength@   
+    }  
+    /pathforall load  
+    stopped {pop pop pop pop} if  
+    z  
+  } def  
+    
+ %dotsep DotLine  
+ /DotLine   
+ {  
+   PathLength /b ED   
+   /z ED   
+   /y currentlinewidth def   
+   /z y z add def   
+   [ 0 b b z Div round Div dup 0 le { pop 1 } if] 0 setdash   
+   1 setlinecap  
+ } def  
+  
+ /DashLine   
+  {  
+    PathLength /b ED   
+    /x ED   
+    /y ED   
+    /z y x add def   
+    b y sub z Div round z mul y add b exch Div 
+    dup  
+    y mul /y ED   
+    x mul /x ED   
+    x 0 gt y 0 gt and   
+    { [ y x ] 0 }  
+    { [ 1 0 ] 0 }  
+    ifelse  
+    setdash  
+  } def  
+  
+ /DashLineTwo 
+  {  
+    PathLength /b ED   
+    /u ED 
+    /v ED 
+    /x ED   
+    /y ED 
+    /z y x add u add v add def   
+    b y sub z Div round z mul y add b exch Div 
+    dup  
+    y mul /y ED   
+    x mul /x ED   
+    x 0 gt y 0 gt and   
+    { [ y x v u] 0 }  
+    { [ 1 0 ] 0 }  
+    ifelse  
+    setdash  
+  } def  
+      
+  
+ /DotLineStroke   
+ {  
+   gsave  
+     Dashed {currentlinewidth 2 mul DotLine} if  
+     stroke  
+   grestore  
+ } def  
+    
+ /SolidLineStroke  
+ {  
+   gsave  
+     [] 0 setdash  
+     stroke  
+   grestore  
+ } def  
+    
+ /DashLineStroke  
+ {  
+   gsave   
+     Dashed {Gplinewidth 8 mul Gplinewidth 5 mul DashLine} if  
+     stroke  
+   grestore  
+ } def  
+   
+ /DashDotLineStroke  
+ {  
+   gsave   
+     Dashed {Gplinewidth 8 mul Gplinewidth 5 mul 0 Gplinewidth 5 mul DashLineTwo} if  
+     stroke  
+   grestore  
+ } def  
+    
+ /DashShortLineStroke  
+ {  
+   gsave   
+     Dashed {Gplinewidth 4 mul dup DashLine} if  
+     stroke  
+   grestore  
+ } def  
+    
+ /ArrowHead  
+ {   
+   currentlinewidth mul add dup 2 div /w ED  
+   mul dup /h ED  
+   mul /a ED   
+   w neg h moveto   
+   0 0 L   
+   w h L   
+   w neg a neg rlineto   
+   gsave fill grestore   
+ } def  
+    
+  %/DrawArrowHead {1 dup scale 0.2 1.4 50 3 ArrowHead} def  
+  %%%%%  
+  %inset length dim num  
+  %arrowwidth = dim + num*linewidth  
+  %arrowlength = length*arrowwidth  
+  %arrowinset = width * inset  
+    
+  /DrawArrowHead {0.2 1.4 Gplinewidth 3 mul 4 ArrowHead} def  
+    
+  /Arrow  
+  {  
+    currentpoint  
+    4 2 roll  
+    ArrowDict  
+    begin  
+      /@mtrx matrix currentmatrix def  
+      gsave  
+        2 copy translate  
+        2 index sub neg exch  
+        3 index sub exch Atan  
+        rotate  
+        newpath  
+        DrawArrowHead  
+        @mtrx setmatrix  
+        currentpoint  
+      grestore  
+    end %ArrowDicht  
+    lineto  
+    Gpstroke  
+  } def  
+    
+  %axis  
+  /LTa   
+  {  
+    Gpstroke      
+    newpath  
+    0 setgray  
+    /Gpstroke {DotLineStroke newpath} def  
+  } def  
+    
+  %border  
+  /LTb  
+  {  
+    Gpstroke      
+    newpath  
+    0 setgray  
+    /Gpstroke {SolidLineStroke newpath} def  
+  } def  
+    
+  /LT0  
+  {  
+    Gpstroke      
+    newpath  
+    Red  
+    /Gpstroke {SolidLineStroke newpath} def  
+  } def  
+    
+  /LT1  
+  {  
+    Gpstroke      
+    newpath  
+    Blue  
+    /Gpstroke {DashLineStroke newpath} def  
+  } def  
+    
+  /LT2   
+  {  
+    Gpstroke  
+    newpath  
+    Cyan  
+    /Gpstroke {DashShortLineStroke newpath} def  
+  } def  
+  
+  /LT3   
+  {  
+    Gpstroke  
+    newpath  
+    Magenta  
+    /Gpstroke {DashDotLineStroke newpath} def  
+  } def  
+    
+  /Pnt  
+  {  
+    gsave   
+      [] 0 setdash  
+      1 setlinecap   
+      Gplinewidth Gppointsize_ mul setlinewidth 
+      M  
+      0 0 V  
+      stroke  
+    grestore  
+  } def  
+    
+  /DiaPath  
+  {  
+      [] 0 setdash  
+      Gplinewidth setlinewidth  
+      2 copy   
+      newpath  
+      vpt add moveto  
+      hpt neg vpt neg rlineto   
+      hpt vpt neg rlineto  
+      hpt vpt rlineto   
+      hpt neg vpt rlineto  
+      closepath  
+  } def  
+    
+  /Dia   
+  {   
+    gsave  
+      DiaPath  
+      stroke  
+    grestore  
+  } def  
+    
+  /DaF  
+  {  
+    gsave  
+      DiaPath  
+      fill  
+    grestore  
+  } def  
+    
+  /Crc  
+  {  
+    gsave  
+      [] 0 setdash  
+      Gplinewidth setlinewidth  
+      newpath  
+      vpt 0.85 mul 0 360 arc  
+      closepath  
+      stroke  
+    grestore  
+  } def  
+        
+    
+  /Crs  
+  {  
+    gsave  
+      [] 0 setdash  
+      Gplinewidth setlinewidth  
+      0 setlinecap  
+      newpath  
+      vpt sub  
+      moveto  
+      0 vpt 2 mul rlineto  
+      hpt vpt neg rmoveto  
+      hpt 2 mul neg 0 rlineto  
+      stroke  
+    grestore  
+  } def  
+    
+  /CrX  
+  {  
+  gsave  
+   translate  
+   45 rotate  
+   0 0 Crs  
+  grestore  
+  } def  
+    
+  /CcF  
+  {  
+    gsave  
+      [] 0 setdash  
+      Gplinewidth setlinewidth  
+      newpath  
+      vpt 0.85 mul 0 360 arc  
+      closepath  
+      fill  
+    grestore  
+  } def  
+    
+  /Box  
+  {  
+     gsave  
+       translate  
+       45 rotate  
+       0 0 DiaPath  
+       stroke  
+     grestore  
+  } def  
+    
+  /BxF  
+  {  
+     gsave  
+       translate  
+       45 rotate  
+       0 0 DiaPath  
+       fill  
+     grestore  
+  } def  
+    
+  /Gpstroke {stroke} def  
+  1 setlinecap  
+  1 setlinejoin 
+ %
+ % PostScript level 2 pattern fill definitions
+ % Ethan A Merritt April 2003
+ %
+ % Level-1 compatible emulation for rectfill
+  /RF { gsave newpath 4 -2 roll moveto dup 0 exch rlineto
+    exch 0 rlineto neg 0 exch rlineto closepath fill grestore
+  } bind def
+  /BoxFill { gsave RF fill grestore } def 
+  /Blank { 0 0 M 0 8 L 8 8 L 8 0 L 0 0 L
+           1.0 setgray fill 0.0 setgray 0.5 setlinewidth } bind def
+  /Tile8x8 { /PaintType 1 def /PatternType 1 def /TilingType 1 def
+             /BBox [0 0 8 8] def /XStep 8 def /YStep 8 def
+  } bind def
+  /P1D 12 dict def P1D begin
+      Tile8x8 /PaintProc { Blank 0 0 M 8 8 L 0 8 M 8 0 L stroke } def
+  end P1D matrix makepattern
+  /Pattern1 exch def
+  /P2D 12 dict def P2D begin
+      Tile8x8 /PaintProc { Blank 0 0 M 8 8 L 0 8 M 8 0 L stroke
+                           0 4 M 4 8 L 8 4 L 4 0 L 0 4 L stroke } def
+  end P2D matrix makepattern
+  /Pattern2 exch def
+  /P3D 12 dict def P3D begin
+      Tile8x8 /PaintProc { Blank 0 0 M 0 8 L
+                          8 8 L 8 0 L 0 0 L fill } def
+  end P3D matrix makepattern
+  /Pattern3 exch def
+  /P4D 12 dict def P4D begin
+      Tile8x8 /PaintProc { Blank -4 8 M 8 -4 L
+                          0 12 M 12 0 L stroke } def
+  end P4D matrix makepattern
+  /Pattern4 exch def
+  /P5D 12 dict def P5D begin
+      Tile8x8 /PaintProc { Blank -4 0 M 8 12 L
+                          0 -4 M 12 8 L stroke } def
+  end P5D matrix makepattern
+  /Pattern5 exch def
+  /P6D 12 dict def P6D begin
+      Tile8x8 /PaintProc { Blank -2 8 M 4 -4 L
+                          0 12 M 8 -4 L 4 12 M 10 0 L stroke } def
+  end P6D matrix makepattern
+  /Pattern6 exch def
+  /P7D 12 dict def P7D begin
+      Tile8x8 /PaintProc { Blank -2 0 M 4 12 L
+                          0 -4 M 8 12 L 4 -4 M 10 8 L stroke } def
+  end P7D matrix makepattern
+  /Pattern7 exch def
+  /P8D 12 dict def P8D begin
+      Tile8x8 /PaintProc { Blank 8 -2 M -4 4 L
+                          12 0 M -4 8 L 12 4 M 0 10 L stroke } def
+  end P8D matrix makepattern
+  /Pattern8 exch def
+  /P9D 12 dict def P9D begin
+      Tile8x8 /PaintProc { Blank 0 -2 M 12 4 L
+                          -4 0 M 12 8 L -4 4 M 8 10 L stroke } def
+  end P9D matrix makepattern
+  /Pattern9 exch def
+ 
+end
+%%%%EndProlog
+Gpdict begin
+gsave
+72 72 translate
+0.0200 0.0200 scale
+0 setgray
+newpath
+1.000 Gpsetpointsize
+1.000 Gpsetlinewidth
+1.000 Gpsetlinewidth
+LTb
+1.000 Gpsetlinewidth
+LTa
+2475 1650 M
+14700 0 V
+Gpstroke
+1.000 Gpsetlinewidth
+LTb
+2475 1650 M
+300 0 V
+Gpstroke
+17175 1650 M
+-300 0 V
+Gpstroke
+1.000 Gpsetlinewidth
+LTb
+1.000 Gpsetlinewidth
+LTa
+2475 3530 M
+275 0 V
+Gpstroke
+9375 3530 M
+7800 0 V
+Gpstroke
+1.000 Gpsetlinewidth
+LTb
+2475 3530 M
+300 0 V
+Gpstroke
+17175 3530 M
+-300 0 V
+Gpstroke
+1.000 Gpsetlinewidth
+LTb
+1.000 Gpsetlinewidth
+LTa
+2475 5410 M
+14700 0 V
+Gpstroke
+1.000 Gpsetlinewidth
+LTb
+2475 5410 M
+300 0 V
+Gpstroke
+17175 5410 M
+-300 0 V
+Gpstroke
+1.000 Gpsetlinewidth
+LTb
+1.000 Gpsetlinewidth
+LTa
+2475 7290 M
+14700 0 V
+Gpstroke
+1.000 Gpsetlinewidth
+LTb
+2475 7290 M
+300 0 V
+Gpstroke
+17175 7290 M
+-300 0 V
+Gpstroke
+1.000 Gpsetlinewidth
+LTb
+1.000 Gpsetlinewidth
+LTa
+2475 9170 M
+14700 0 V
+Gpstroke
+1.000 Gpsetlinewidth
+LTb
+2475 9170 M
+300 0 V
+Gpstroke
+17175 9170 M
+-300 0 V
+Gpstroke
+1.000 Gpsetlinewidth
+LTb
+1.000 Gpsetlinewidth
+LTa
+2475 1650 M
+0 7520 V
+Gpstroke
+1.000 Gpsetlinewidth
+LTb
+2475 1650 M
+0 300 V
+Gpstroke
+2475 9170 M
+0 -300 V
+Gpstroke
+1.000 Gpsetlinewidth
+LTb
+3950 1650 M
+0 150 V
+Gpstroke
+3950 9170 M
+0 -150 V
+Gpstroke
+4813 1650 M
+0 150 V
+Gpstroke
+4813 9170 M
+0 -150 V
+Gpstroke
+5425 1650 M
+0 150 V
+Gpstroke
+5425 9170 M
+0 -150 V
+Gpstroke
+5900 1650 M
+0 150 V
+Gpstroke
+5900 9170 M
+0 -150 V
+Gpstroke
+6288 1650 M
+0 150 V
+Gpstroke
+6288 9170 M
+0 -150 V
+Gpstroke
+6616 1650 M
+0 150 V
+Gpstroke
+6616 9170 M
+0 -150 V
+Gpstroke
+6900 1650 M
+0 150 V
+Gpstroke
+6900 9170 M
+0 -150 V
+Gpstroke
+7151 1650 M
+0 150 V
+Gpstroke
+7151 9170 M
+0 -150 V
+Gpstroke
+1.000 Gpsetlinewidth
+LTa
+7375 1650 M
+0 300 V
+Gpstroke
+7375 3600 M
+0 5570 V
+Gpstroke
+1.000 Gpsetlinewidth
+LTb
+7375 1650 M
+0 300 V
+Gpstroke
+7375 9170 M
+0 -300 V
+Gpstroke
+1.000 Gpsetlinewidth
+LTb
+8850 1650 M
+0 150 V
+Gpstroke
+8850 9170 M
+0 -150 V
+Gpstroke
+9713 1650 M
+0 150 V
+Gpstroke
+9713 9170 M
+0 -150 V
+Gpstroke
+10325 1650 M
+0 150 V
+Gpstroke
+10325 9170 M
+0 -150 V
+Gpstroke
+10800 1650 M
+0 150 V
+Gpstroke
+10800 9170 M
+0 -150 V
+Gpstroke
+11188 1650 M
+0 150 V
+Gpstroke
+11188 9170 M
+0 -150 V
+Gpstroke
+11516 1650 M
+0 150 V
+Gpstroke
+11516 9170 M
+0 -150 V
+Gpstroke
+11800 1650 M
+0 150 V
+Gpstroke
+11800 9170 M
+0 -150 V
+Gpstroke
+12051 1650 M
+0 150 V
+Gpstroke
+12051 9170 M
+0 -150 V
+Gpstroke
+1.000 Gpsetlinewidth
+LTa
+12275 1650 M
+0 7520 V
+Gpstroke
+1.000 Gpsetlinewidth
+LTb
+12275 1650 M
+0 300 V
+Gpstroke
+12275 9170 M
+0 -300 V
+Gpstroke
+1.000 Gpsetlinewidth
+LTb
+13750 1650 M
+0 150 V
+Gpstroke
+13750 9170 M
+0 -150 V
+Gpstroke
+14613 1650 M
+0 150 V
+Gpstroke
+14613 9170 M
+0 -150 V
+Gpstroke
+15225 1650 M
+0 150 V
+Gpstroke
+15225 9170 M
+0 -150 V
+Gpstroke
+15700 1650 M
+0 150 V
+Gpstroke
+15700 9170 M
+0 -150 V
+Gpstroke
+16088 1650 M
+0 150 V
+Gpstroke
+16088 9170 M
+0 -150 V
+Gpstroke
+16416 1650 M
+0 150 V
+Gpstroke
+16416 9170 M
+0 -150 V
+Gpstroke
+16700 1650 M
+0 150 V
+Gpstroke
+16700 9170 M
+0 -150 V
+Gpstroke
+16951 1650 M
+0 150 V
+Gpstroke
+16951 9170 M
+0 -150 V
+Gpstroke
+1.000 Gpsetlinewidth
+LTa
+17175 1650 M
+0 7520 V
+Gpstroke
+1.000 Gpsetlinewidth
+LTb
+17175 1650 M
+0 300 V
+Gpstroke
+17175 9170 M
+0 -300 V
+Gpstroke
+1.000 Gpsetlinewidth
+LTb
+1.000 Gpsetlinewidth
+LTb
+2475 1650 M
+14700 0 V
+0 7520 V
+-14700 0 V
+0 -7520 V
+Gpstroke
+LTb
+LTb
+1.000 Gpsetpointsize
+1.000 Gpsetpointsize
+1.000 Gpsetlinewidth
+LT0
+17071 7970 M
+0 950 V
+Gpstroke
+16921 7970 M
+300 0 V
+Gpstroke
+16921 8920 M
+300 0 V
+Gpstroke
+16809 7396 M
+0 896 V
+Gpstroke
+16659 7396 M
+300 0 V
+Gpstroke
+16659 8292 M
+300 0 V
+Gpstroke
+16679 7097 M
+0 868 V
+Gpstroke
+16529 7097 M
+300 0 V
+Gpstroke
+16529 7965 M
+300 0 V
+Gpstroke
+16584 6899 M
+0 849 V
+Gpstroke
+16434 6899 M
+300 0 V
+Gpstroke
+16434 7748 M
+300 0 V
+Gpstroke
+16363 6529 M
+0 814 V
+Gpstroke
+16213 6529 M
+300 0 V
+Gpstroke
+16213 7343 M
+300 0 V
+Gpstroke
+16155 6274 M
+0 790 V
+Gpstroke
+16005 6274 M
+300 0 V
+Gpstroke
+16005 7064 M
+300 0 V
+Gpstroke
+15908 5641 M
+0 730 V
+Gpstroke
+15758 5641 M
+300 0 V
+Gpstroke
+15758 6371 M
+300 0 V
+Gpstroke
+15870 5533 M
+0 720 V
+Gpstroke
+15720 5533 M
+300 0 V
+Gpstroke
+15720 6253 M
+300 0 V
+Gpstroke
+15626 4789 M
+0 650 V
+Gpstroke
+15476 4789 M
+300 0 V
+Gpstroke
+15476 5439 M
+300 0 V
+Gpstroke
+15427 4566 M
+0 629 V
+Gpstroke
+15277 4566 M
+300 0 V
+Gpstroke
+15277 5195 M
+300 0 V
+Gpstroke
+15256 4788 M
+0 650 V
+Gpstroke
+15106 4788 M
+300 0 V
+Gpstroke
+15106 5438 M
+300 0 V
+Gpstroke
+15056 4385 M
+0 613 V
+Gpstroke
+14906 4385 M
+300 0 V
+Gpstroke
+14906 4998 M
+300 0 V
+Gpstroke
+14892 4278 M
+0 602 V
+Gpstroke
+14742 4278 M
+300 0 V
+Gpstroke
+14742 4880 M
+300 0 V
+Gpstroke
+14635 4316 M
+0 606 V
+Gpstroke
+14485 4316 M
+300 0 V
+Gpstroke
+14485 4922 M
+300 0 V
+Gpstroke
+14618 4484 M
+0 622 V
+Gpstroke
+14468 4484 M
+300 0 V
+Gpstroke
+14468 5106 M
+300 0 V
+Gpstroke
+14398 3654 M
+0 543 V
+Gpstroke
+14248 3654 M
+300 0 V
+Gpstroke
+14248 4197 M
+300 0 V
+Gpstroke
+14324 3944 M
+0 570 V
+Gpstroke
+14174 3944 M
+300 0 V
+Gpstroke
+14174 4514 M
+300 0 V
+Gpstroke
+14268 4093 M
+0 585 V
+Gpstroke
+14118 4093 M
+300 0 V
+Gpstroke
+14118 4678 M
+300 0 V
+Gpstroke
+14205 3496 M
+0 529 V
+Gpstroke
+14055 3496 M
+300 0 V
+Gpstroke
+14055 4025 M
+300 0 V
+Gpstroke
+14252 3668 M
+0 545 V
+Gpstroke
+14102 3668 M
+300 0 V
+Gpstroke
+14102 4213 M
+300 0 V
+Gpstroke
+14168 3491 M
+0 528 V
+Gpstroke
+14018 3491 M
+300 0 V
+Gpstroke
+14018 4019 M
+300 0 V
+Gpstroke
+13868 3732 M
+0 551 V
+Gpstroke
+13718 3732 M
+300 0 V
+Gpstroke
+13718 4283 M
+300 0 V
+Gpstroke
+13666 3256 M
+0 505 V
+Gpstroke
+13516 3256 M
+300 0 V
+Gpstroke
+13516 3761 M
+300 0 V
+Gpstroke
+13483 3245 M
+0 505 V
+Gpstroke
+13333 3245 M
+300 0 V
+Gpstroke
+13333 3750 M
+300 0 V
+Gpstroke
+13400 3601 M
+0 539 V
+Gpstroke
+13250 3601 M
+300 0 V
+Gpstroke
+13250 4140 M
+300 0 V
+Gpstroke
+13310 3529 M
+0 531 V
+Gpstroke
+13160 3529 M
+300 0 V
+Gpstroke
+13160 4060 M
+300 0 V
+Gpstroke
+13243 3762 M
+0 553 V
+Gpstroke
+13093 3762 M
+300 0 V
+Gpstroke
+13093 4315 M
+300 0 V
+Gpstroke
+13141 3743 M
+0 552 V
+Gpstroke
+12991 3743 M
+300 0 V
+Gpstroke
+12991 4295 M
+300 0 V
+Gpstroke
+12971 3413 M
+0 521 V
+Gpstroke
+12821 3413 M
+300 0 V
+Gpstroke
+12821 3934 M
+300 0 V
+Gpstroke
+12787 3793 M
+0 556 V
+Gpstroke
+12637 3793 M
+300 0 V
+Gpstroke
+12637 4349 M
+300 0 V
+Gpstroke
+12623 3693 M
+0 546 V
+Gpstroke
+12473 3693 M
+300 0 V
+Gpstroke
+12473 4239 M
+300 0 V
+Gpstroke
+12471 3921 M
+0 568 V
+Gpstroke
+12321 3921 M
+300 0 V
+Gpstroke
+12321 4489 M
+300 0 V
+Gpstroke
+12337 3842 M
+0 560 V
+Gpstroke
+12187 3842 M
+300 0 V
+Gpstroke
+12187 4402 M
+300 0 V
+Gpstroke
+11990 3861 M
+0 563 V
+Gpstroke
+11840 3861 M
+300 0 V
+Gpstroke
+11840 4424 M
+300 0 V
+Gpstroke
+11757 3790 M
+0 556 V
+Gpstroke
+11607 3790 M
+300 0 V
+Gpstroke
+11607 4346 M
+300 0 V
+Gpstroke
+11649 4032 M
+0 578 V
+Gpstroke
+11499 4032 M
+300 0 V
+Gpstroke
+11499 4610 M
+300 0 V
+Gpstroke
+11209 4105 M
+0 585 V
+Gpstroke
+11059 4105 M
+300 0 V
+Gpstroke
+11059 4690 M
+300 0 V
+Gpstroke
+10578 4262 M
+0 601 V
+Gpstroke
+10428 4262 M
+300 0 V
+Gpstroke
+10428 4863 M
+300 0 V
+Gpstroke
+10416 4344 M
+0 608 V
+Gpstroke
+10266 4344 M
+300 0 V
+Gpstroke
+10266 4952 M
+300 0 V
+Gpstroke
+10200 4438 M
+0 617 V
+Gpstroke
+10050 4438 M
+300 0 V
+Gpstroke
+10050 5055 M
+300 0 V
+Gpstroke
+9846 4496 M
+0 623 V
+Gpstroke
+9696 4496 M
+300 0 V
+Gpstroke
+9696 5119 M
+300 0 V
+Gpstroke
+9700 4613 M
+0 634 V
+Gpstroke
+9550 4613 M
+300 0 V
+Gpstroke
+9550 5247 M
+300 0 V
+Gpstroke
+9370 4494 M
+0 623 V
+Gpstroke
+9220 4494 M
+300 0 V
+Gpstroke
+9220 5117 M
+300 0 V
+Gpstroke
+8956 5078 M
+0 677 V
+Gpstroke
+8806 5078 M
+300 0 V
+Gpstroke
+8806 5755 M
+300 0 V
+Gpstroke
+8732 4959 M
+0 666 V
+Gpstroke
+8582 4959 M
+300 0 V
+Gpstroke
+8582 5625 M
+300 0 V
+Gpstroke
+8080 4946 M
+0 665 V
+Gpstroke
+7930 4946 M
+300 0 V
+Gpstroke
+7930 5611 M
+300 0 V
+Gpstroke
+7177 5392 M
+0 707 V
+Gpstroke
+7027 5392 M
+300 0 V
+Gpstroke
+7027 6099 M
+300 0 V
+Gpstroke
+7099 5398 M
+0 708 V
+Gpstroke
+6949 5398 M
+300 0 V
+Gpstroke
+6949 6106 M
+300 0 V
+Gpstroke
+6543 5696 M
+0 735 V
+Gpstroke
+6393 5696 M
+300 0 V
+Gpstroke
+6393 6431 M
+300 0 V
+Gpstroke
+5935 5908 M
+0 756 V
+Gpstroke
+5785 5908 M
+300 0 V
+Gpstroke
+5785 6664 M
+300 0 V
+Gpstroke
+5100 6478 M
+0 809 V
+Gpstroke
+4950 6478 M
+300 0 V
+Gpstroke
+4950 7287 M
+300 0 V
+Gpstroke
+5011 5963 M
+0 761 V
+Gpstroke
+4861 5963 M
+300 0 V
+Gpstroke
+4861 6724 M
+300 0 V
+Gpstroke
+4276 6885 M
+0 848 V
+Gpstroke
+4126 6885 M
+300 0 V
+Gpstroke
+4126 7733 M
+300 0 V
+Gpstroke
+4098 6488 M
+0 810 V
+Gpstroke
+3948 6488 M
+300 0 V
+Gpstroke
+3948 7298 M
+300 0 V
+Gpstroke
+3684 6647 M
+0 825 V
+Gpstroke
+3534 6647 M
+300 0 V
+Gpstroke
+3534 7472 M
+300 0 V
+Gpstroke
+3428 6677 M
+0 829 V
+Gpstroke
+3278 6677 M
+300 0 V
+Gpstroke
+3278 7506 M
+300 0 V
+Gpstroke
+17071 8445 CcF
+16809 7844 CcF
+16679 7531 CcF
+16584 7324 CcF
+16363 6936 CcF
+16155 6669 CcF
+15908 6006 CcF
+15870 5893 CcF
+15626 5114 CcF
+15427 4881 CcF
+15256 5113 CcF
+15056 4692 CcF
+14892 4579 CcF
+14635 4619 CcF
+14618 4795 CcF
+14398 3925 CcF
+14324 4229 CcF
+14268 4385 CcF
+14205 3761 CcF
+14252 3941 CcF
+14168 3755 CcF
+13868 4008 CcF
+13666 3509 CcF
+13483 3497 CcF
+13400 3870 CcF
+13310 3794 CcF
+13243 4038 CcF
+13141 4019 CcF
+12971 3674 CcF
+12787 4071 CcF
+12623 3966 CcF
+12471 4205 CcF
+12337 4122 CcF
+11990 4142 CcF
+11757 4068 CcF
+11649 4321 CcF
+11209 4398 CcF
+10578 4563 CcF
+10416 4648 CcF
+10200 4746 CcF
+9846 4808 CcF
+9700 4930 CcF
+9370 4805 CcF
+8956 5417 CcF
+8732 5292 CcF
+8080 5278 CcF
+7177 5745 CcF
+7099 5752 CcF
+6543 6063 CcF
+5935 6286 CcF
+5100 6882 CcF
+5011 6343 CcF
+4276 7309 CcF
+4098 6893 CcF
+3684 7059 CcF
+3428 7091 CcF
+1.000 Gpsetpointsize
+1.000 Gpsetlinewidth
+LT0
+LTb
+LT0
+7700 3325 M
+1400 0 V
+Gpstroke
+2727 9170 M
+136 -70 V
+863 -645 V
+612 -491 V
+475 -387 V
+388 -310 V
+328 -259 V
+284 -220 V
+251 -189 V
+224 -165 V
+203 -142 V
+185 -122 V
+170 -106 V
+158 -94 V
+147 -84 V
+137 -77 V
+129 -71 V
+122 -65 V
+115 -62 V
+109 -57 V
+104 -55 V
+99 -53 V
+94 -51 V
+91 -48 V
+87 -48 V
+83 -45 V
+81 -45 V
+77 -44 V
+75 -43 V
+72 -42 V
+70 -41 V
+67 -39 V
+66 -36 V
+63 -35 V
+62 -33 V
+60 -32 V
+58 -30 V
+57 -30 V
+55 -28 V
+54 -27 V
+53 -26 V
+51 -26 V
+50 -24 V
+49 -24 V
+48 -23 V
+46 -23 V
+46 -22 V
+45 -21 V
+44 -21 V
+43 -20 V
+42 -20 V
+41 -20 V
+41 -18 V
+40 -18 V
+39 -18 V
+38 -17 V
+38 -17 V
+37 -16 V
+36 -15 V
+36 -16 V
+35 -15 V
+35 -14 V
+34 -14 V
+33 -14 V
+33 -14 V
+33 -13 V
+32 -13 V
+31 -12 V
+31 -13 V
+31 -12 V
+30 -12 V
+30 -11 V
+29 -12 V
+29 -11 V
+29 -10 V
+28 -11 V
+28 -10 V
+27 -10 V
+27 -10 V
+27 -9 V
+27 -10 V
+26 -9 V
+25 -9 V
+26 -8 V
+25 -9 V
+25 -8 V
+25 -8 V
+24 -8 V
+24 -7 V
+24 -8 V
+23 -7 V
+24 -7 V
+23 -7 V
+22 -7 V
+23 -7 V
+22 -6 V
+22 -7 V
+22 -6 V
+22 -6 V
+21 -6 V
+21 -6 V
+21 -5 V
+21 -6 V
+20 -5 V
+21 -5 V
+20 -5 V
+20 -5 V
+20 -5 V
+19 -5 V
+20 -4 V
+19 -5 V
+19 -4 V
+19 -4 V
+19 -5 V
+18 -3 V
+19 -4 V
+18 -4 V
+18 -4 V
+18 -3 V
+18 -4 V
+18 -3 V
+17 -3 V
+17 -4 V
+18 -3 V
+17 -3 V
+17 -3 V
+17 -3 V
+16 -2 V
+17 -3 V
+16 -3 V
+17 -2 V
+16 -3 V
+16 -2 V
+16 -3 V
+16 -2 V
+15 -2 V
+16 -2 V
+15 -2 V
+16 -2 V
+15 -2 V
+15 -2 V
+15 -2 V
+15 -2 V
+15 -2 V
+15 -1 V
+14 -2 V
+15 -2 V
+14 -1 V
+15 -2 V
+14 -1 V
+14 -1 V
+14 -2 V
+14 -1 V
+14 -1 V
+14 -1 V
+13 -2 V
+14 -1 V
+13 -1 V
+14 -1 V
+13 -1 V
+13 -1 V
+14 -1 V
+13 0 V
+13 -1 V
+13 -1 V
+12 -1 V
+13 0 V
+13 -1 V
+13 -1 V
+12 0 V
+13 -1 V
+12 0 V
+12 -1 V
+13 0 V
+12 -1 V
+12 0 V
+12 0 V
+12 -1 V
+12 0 V
+12 0 V
+12 0 V
+11 -1 V
+12 0 V
+12 0 V
+11 0 V
+12 0 V
+11 0 V
+11 0 V
+12 0 V
+11 0 V
+11 0 V
+11 0 V
+11 0 V
+11 0 V
+11 0 V
+11 1 V
+11 0 V
+11 0 V
+10 0 V
+11 1 V
+11 0 V
+10 0 V
+11 1 V
+10 0 V
+11 0 V
+10 1 V
+10 0 V
+10 1 V
+11 0 V
+10 1 V
+10 0 V
+10 1 V
+10 0 V
+10 1 V
+10 1 V
+10 0 V
+10 1 V
+9 1 V
+10 0 V
+10 1 V
+9 1 V
+10 1 V
+10 0 V
+9 1 V
+10 1 V
+9 1 V
+9 1 V
+10 1 V
+9 1 V
+9 1 V
+10 1 V
+9 1 V
+9 1 V
+9 1 V
+9 1 V
+9 1 V
+9 1 V
+9 1 V
+9 1 V
+9 1 V
+9 1 V
+9 1 V
+8 1 V
+9 2 V
+9 1 V
+9 1 V
+8 1 V
+9 1 V
+8 2 V
+9 1 V
+8 1 V
+9 1 V
+8 2 V
+9 1 V
+8 1 V
+8 2 V
+9 1 V
+8 2 V
+8 1 V
+8 1 V
+8 2 V
+9 1 V
+8 2 V
+8 1 V
+8 1 V
+8 2 V
+8 1 V
+8 2 V
+8 1 V
+8 2 V
+7 2 V
+8 1 V
+8 2 V
+8 1 V
+8 2 V
+7 1 V
+8 2 V
+8 2 V
+7 1 V
+8 2 V
+8 1 V
+7 2 V
+8 2 V
+7 1 V
+8 2 V
+7 2 V
+8 1 V
+7 2 V
+7 2 V
+8 2 V
+7 1 V
+7 2 V
+8 2 V
+7 2 V
+7 1 V
+7 2 V
+7 2 V
+8 2 V
+7 2 V
+7 1 V
+7 2 V
+7 2 V
+7 2 V
+7 2 V
+7 2 V
+7 2 V
+7 1 V
+7 2 V
+7 2 V
+7 2 V
+6 2 V
+7 2 V
+7 2 V
+7 2 V
+7 2 V
+6 2 V
+7 2 V
+7 2 V
+7 2 V
+6 2 V
+7 2 V
+6 2 V
+7 2 V
+7 2 V
+6 2 V
+7 2 V
+6 2 V
+7 2 V
+6 2 V
+7 2 V
+6 2 V
+7 2 V
+6 2 V
+6 2 V
+7 3 V
+6 2 V
+6 2 V
+7 2 V
+6 2 V
+6 2 V
+6 2 V
+7 3 V
+6 2 V
+6 2 V
+6 2 V
+6 2 V
+7 2 V
+6 3 V
+6 2 V
+6 2 V
+6 2 V
+6 2 V
+6 3 V
+6 2 V
+6 2 V
+6 2 V
+6 3 V
+6 2 V
+6 2 V
+6 2 V
+6 3 V
+6 2 V
+5 2 V
+6 3 V
+6 2 V
+6 2 V
+6 3 V
+6 2 V
+5 2 V
+6 2 V
+6 3 V
+6 2 V
+5 2 V
+6 3 V
+6 2 V
+5 3 V
+6 2 V
+6 2 V
+5 3 V
+6 2 V
+5 2 V
+6 3 V
+6 2 V
+5 3 V
+6 2 V
+5 2 V
+6 3 V
+5 2 V
+6 3 V
+5 2 V
+6 3 V
+5 2 V
+5 2 V
+6 3 V
+5 2 V
+6 3 V
+5 2 V
+5 3 V
+6 2 V
+5 3 V
+5 2 V
+6 3 V
+5 2 V
+5 3 V
+5 2 V
+6 3 V
+5 2 V
+5 3 V
+5 2 V
+6 3 V
+5 2 V
+5 3 V
+5 2 V
+5 3 V
+5 2 V
+5 3 V
+6 2 V
+5 3 V
+5 3 V
+5 2 V
+5 3 V
+5 2 V
+5 3 V
+5 2 V
+5 3 V
+5 3 V
+5 2 V
+5 3 V
+5 2 V
+5 3 V
+5 3 V
+5 2 V
+5 3 V
+5 2 V
+5 3 V
+4 3 V
+5 2 V
+5 3 V
+5 3 V
+5 2 V
+5 3 V
+5 3 V
+4 2 V
+5 3 V
+5 3 V
+5 2 V
+4 3 V
+5 3 V
+5 2 V
+5 3 V
+4 3 V
+5 2 V
+5 3 V
+5 3 V
+4 2 V
+5 3 V
+5 3 V
+4 2 V
+5 3 V
+4 3 V
+5 3 V
+5 2 V
+4 3 V
+5 3 V
+4 2 V
+5 3 V
+5 3 V
+4 3 V
+5 2 V
+4 3 V
+5 3 V
+4 3 V
+5 2 V
+4 3 V
+5 3 V
+4 3 V
+5 2 V
+4 3 V
+5 3 V
+4 3 V
+4 2 V
+5 3 V
+4 3 V
+5 3 V
+4 3 V
+4 2 V
+5 3 V
+4 3 V
+5 3 V
+4 2 V
+4 3 V
+5 3 V
+4 3 V
+4 3 V
+5 2 V
+4 3 V
+4 3 V
+4 3 V
+5 3 V
+4 3 V
+4 2 V
+4 3 V
+5 3 V
+4 3 V
+4 3 V
+4 3 V
+4 2 V
+5 3 V
+4 3 V
+4 3 V
+4 3 V
+4 3 V
+5 2 V
+4 3 V
+4 3 V
+4 3 V
+4 3 V
+4 3 V
+4 3 V
+4 2 V
+4 3 V
+5 3 V
+4 3 V
+4 3 V
+4 3 V
+4 3 V
+4 3 V
+4 3 V
+4 2 V
+4 3 V
+4 3 V
+4 3 V
+4 3 V
+4 3 V
+4 3 V
+4 3 V
+4 3 V
+4 3 V
+4 2 V
+4 3 V
+4 3 V
+4 3 V
+3 3 V
+4 3 V
+4 3 V
+4 3 V
+4 3 V
+4 3 V
+4 3 V
+4 3 V
+4 3 V
+3 3 V
+4 3 V
+4 2 V
+4 3 V
+4 3 V
+4 3 V
+3 3 V
+4 3 V
+4 3 V
+4 3 V
+4 3 V
+3 3 V
+4 3 V
+4 3 V
+4 3 V
+3 3 V
+4 3 V
+4 3 V
+4 3 V
+3 3 V
+4 3 V
+4 3 V
+4 3 V
+3 3 V
+4 3 V
+4 3 V
+3 3 V
+4 3 V
+4 3 V
+3 3 V
+4 3 V
+4 3 V
+3 3 V
+4 3 V
+4 3 V
+3 3 V
+4 3 V
+4 3 V
+3 3 V
+4 3 V
+3 3 V
+4 3 V
+3 3 V
+4 3 V
+4 3 V
+3 3 V
+4 3 V
+3 3 V
+4 3 V
+3 3 V
+4 3 V
+3 3 V
+4 3 V
+4 3 V
+3 3 V
+4 3 V
+3 3 V
+4 3 V
+3 3 V
+4 3 V
+3 3 V
+3 3 V
+4 3 V
+3 4 V
+4 3 V
+3 3 V
+4 3 V
+3 3 V
+4 3 V
+3 3 V
+4 3 V
+3 3 V
+3 3 V
+4 3 V
+3 3 V
+4 3 V
+3 3 V
+3 3 V
+4 4 V
+3 3 V
+3 3 V
+4 3 V
+3 3 V
+4 3 V
+3 3 V
+3 3 V
+4 3 V
+3 3 V
+3 3 V
+4 3 V
+3 4 V
+3 3 V
+3 3 V
+4 3 V
+3 3 V
+3 3 V
+4 3 V
+3 3 V
+3 3 V
+3 4 V
+4 3 V
+3 3 V
+3 3 V
+4 3 V
+3 3 V
+3 3 V
+3 3 V
+3 3 V
+4 4 V
+3 3 V
+3 3 V
+3 3 V
+4 3 V
+3 3 V
+3 3 V
+3 3 V
+3 4 V
+4 3 V
+3 3 V
+3 3 V
+3 3 V
+3 3 V
+3 3 V
+4 4 V
+3 3 V
+3 3 V
+3 3 V
+3 3 V
+3 3 V
+3 3 V
+3 4 V
+4 3 V
+3 3 V
+3 3 V
+3 3 V
+3 3 V
+3 4 V
+3 3 V
+3 3 V
+3 3 V
+3 3 V
+4 3 V
+3 3 V
+3 4 V
+3 3 V
+3 3 V
+3 3 V
+3 3 V
+3 3 V
+3 4 V
+3 3 V
+3 3 V
+3 3 V
+3 3 V
+3 4 V
+3 3 V
+3 3 V
+3 3 V
+3 3 V
+3 3 V
+3 4 V
+3 3 V
+3 3 V
+3 3 V
+3 3 V
+3 4 V
+3 3 V
+3 3 V
+3 3 V
+3 3 V
+3 4 V
+3 3 V
+3 3 V
+3 3 V
+3 3 V
+2 4 V
+3 3 V
+3 3 V
+3 3 V
+3 4 V
+3 3 V
+3 3 V
+3 3 V
+3 3 V
+3 4 V
+3 3 V
+2 3 V
+3 3 V
+3 4 V
+3 3 V
+3 3 V
+3 3 V
+3 3 V
+3 4 V
+2 3 V
+3 3 V
+3 3 V
+3 4 V
+3 3 V
+3 3 V
+2 3 V
+3 4 V
+3 3 V
+3 3 V
+3 3 V
+3 4 V
+2 3 V
+3 3 V
+3 3 V
+3 4 V
+3 3 V
+2 3 V
+3 3 V
+3 4 V
+3 3 V
+2 3 V
+3 3 V
+3 4 V
+3 3 V
+3 3 V
+2 3 V
+3 4 V
+3 3 V
+3 3 V
+2 3 V
+3 4 V
+3 3 V
+2 3 V
+3 4 V
+3 3 V
+3 3 V
+2 3 V
+3 4 V
+3 3 V
+3 3 V
+2 3 V
+3 4 V
+3 3 V
+2 3 V
+3 4 V
+3 3 V
+2 3 V
+3 3 V
+3 4 V
+2 3 V
+3 3 V
+3 4 V
+2 3 V
+3 3 V
+3 3 V
+2 4 V
+3 3 V
+3 3 V
+2 4 V
+3 3 V
+3 3 V
+2 4 V
+3 3 V
+3 3 V
+2 3 V
+3 4 V
+2 3 V
+3 3 V
+3 4 V
+2 3 V
+3 3 V
+2 4 V
+3 3 V
+3 3 V
+2 3 V
+3 4 V
+2 3 V
+3 3 V
+3 4 V
+2 3 V
+3 3 V
+2 4 V
+3 3 V
+2 3 V
+3 4 V
+3 3 V
+2 3 V
+3 4 V
+2 3 V
+3 3 V
+2 3 V
+3 4 V
+2 3 V
+3 3 V
+2 4 V
+3 3 V
+2 3 V
+3 4 V
+3 3 V
+2 3 V
+3 4 V
+2 3 V
+3 3 V
+2 4 V
+3 3 V
+2 3 V
+3 4 V
+2 3 V
+3 3 V
+2 4 V
+3 3 V
+2 3 V
+3 4 V
+2 3 V
+2 3 V
+3 4 V
+2 3 V
+3 3 V
+2 4 V
+3 3 V
+2 3 V
+3 4 V
+2 3 V
+3 3 V
+2 4 V
+2 3 V
+3 4 V
+2 3 V
+3 3 V
+2 4 V
+3 3 V
+2 3 V
+2 4 V
+3 3 V
+2 3 V
+3 4 V
+2 3 V
+3 3 V
+2 4 V
+2 3 V
+3 3 V
+2 4 V
+3 3 V
+2 3 V
+2 4 V
+3 3 V
+2 4 V
+2 3 V
+3 3 V
+2 4 V
+3 3 V
+2 3 V
+2 4 V
+3 5 V
+2 3 V
+2 4 V
+3 3 V
+2 3 V
+3 4 V
+2 3 V
+2 3 V
+3 7 V
+2 4 V
+2 3 V
+3 3 V
+2 4 V
+2 3 V
+3 3 V
+2 7 V
+2 4 V
+3 3 V
+2 3 V
+2 4 V
+3 3 V
+2 3 V
+2 4 V
+2 7 V
+3 3 V
+2 3 V
+2 4 V
+3 3 V
+2 4 V
+2 3 V
+3 7 V
+2 3 V
+2 4 V
+2 3 V
+3 3 V
+2 4 V
+2 3 V
+2 3 V
+3 7 V
+2 4 V
+2 3 V
+3 3 V
+2 4 V
+2 3 V
+2 4 V
+3 3 V
+2 7 V
+2 3 V
+2 4 V
+3 3 V
+2 4 V
+2 3 V
+2 3 V
+2 4 V
+3 7 V
+2 3 V
+2 3 V
+2 4 V
+3 3 V
+2 4 V
+2 3 V
+2 3 V
+2 7 V
+3 4 V
+2 3 V
+2 4 V
+2 3 V
+3 3 V
+2 4 V
+2 3 V
+2 7 V
+2 3 V
+3 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+3 3 V
+2 7 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+3 3 V
+2 4 V
+2 3 V
+2 7 V
+2 4 V
+2 3 V
+3 4 V
+2 3 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 7 V
+3 3 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+3 7 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+3 6 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 7 V
+2 3 V
+2 4 V
+3 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 7 V
+2 4 V
+2 3 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 7 V
+3 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 7 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 7 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 6 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 7 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+1 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 7 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 7 V
+1 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 7 V
+2 4 V
+1 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 7 V
+1 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+1 3 V
+2 4 V
+2 7 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+1 4 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 7 V
+2 4 V
+1 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+1 3 V
+2 4 V
+2 3 V
+2 4 V
+2 7 V
+2 3 V
+1 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 4 V
+1 3 V
+2 4 V
+2 3 V
+2 4 V
+2 7 V
+2 3 V
+1 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+1 3 V
+2 4 V
+2 4 V
+2 3 V
+2 4 V
+1 3 V
+2 7 V
+2 4 V
+2 3 V
+2 4 V
+1 3 V
+2 4 V
+2 3 V
+2 4 V
+1 3 V
+2 4 V
+2 4 V
+2 3 V
+2 7 V
+1 4 V
+2 3 V
+2 4 V
+2 3 V
+1 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+1 4 V
+2 3 V
+2 4 V
+2 7 V
+1 3 V
+2 4 V
+2 3 V
+2 4 V
+1 3 V
+2 4 V
+2 4 V
+2 3 V
+1 4 V
+2 3 V
+2 4 V
+2 3 V
+1 7 V
+2 4 V
+2 3 V
+2 4 V
+1 4 V
+2 3 V
+2 4 V
+1 3 V
+2 4 V
+2 3 V
+2 4 V
+1 3 V
+2 4 V
+2 4 V
+2 7 V
+1 3 V
+2 4 V
+2 3 V
+1 4 V
+2 3 V
+2 4 V
+2 4 V
+1 3 V
+2 4 V
+2 3 V
+1 4 V
+2 3 V
+2 7 V
+2 4 V
+1 3 V
+2 4 V
+2 4 V
+1 3 V
+2 4 V
+2 3 V
+1 4 V
+2 3 V
+2 4 V
+1 4 V
+2 3 V
+2 4 V
+2 3 V
+1 7 V
+2 4 V
+2 3 V
+1 4 V
+2 4 V
+2 3 V
+1 4 V
+2 3 V
+2 4 V
+1 3 V
+2 4 V
+2 4 V
+1 3 V
+2 4 V
+2 7 V
+1 3 V
+2 4 V
+2 3 V
+1 4 V
+2 4 V
+2 3 V
+1 4 V
+2 3 V
+2 4 V
+1 4 V
+2 3 V
+1 4 V
+2 3 V
+2 4 V
+1 7 V
+2 3 V
+2 4 V
+1 4 V
+2 3 V
+2 4 V
+1 3 V
+2 4 V
+2 4 V
+1 3 V
+2 4 V
+1 3 V
+2 4 V
+2 3 V
+1 4 V
+2 7 V
+2 4 V
+1 3 V
+2 4 V
+1 3 V
+2 4 V
+2 4 V
+1 3 V
+2 4 V
+2 3 V
+1 4 V
+2 4 V
+1 3 V
+2 4 V
+2 3 V
+1 7 V
+2 4 V
+1 3 V
+2 4 V
+2 4 V
+1 3 V
+2 4 V
+1 3 V
+2 4 V
+2 4 V
+1 3 V
+2 4 V
+1 3 V
+2 4 V
+2 4 V
+1 3 V
+2 7 V
+1 4 V
+2 3 V
+2 4 V
+1 4 V
+2 3 V
+1 4 V
+2 3 V
+1 4 V
+2 4 V
+2 3 V
+1 4 V
+2 3 V
+1 4 V
+2 4 V
+1 3 V
+2 7 V
+2 4 V
+1 3 V
+2 4 V
+1 4 V
+2 3 V
+1 4 V
+2 3 V
+2 4 V
+1 4 V
+2 3 V
+1 4 V
+2 3 V
+1 4 V
+2 4 V
+1 3 V
+2 7 V
+2 4 V
+1 3 V
+2 4 V
+1 4 V
+2 3 V
+1 4 V
+2 3 V
+1 4 V
+2 4 V
+1 3 V
+2 4 V
+2 3 V
+1 4 V
+2 4 V
+1 3 V
+2 4 V
+1 7 V
+2 3 V
+1 4 V
+2 4 V
+1 3 V
+2 4 V
+1 4 V
+2 3 V
+1 4 V
+2 3 V
+1 4 V
+2 4 V
+1 3 V
+2 4 V
+2 3 V
+1 4 V
+2 4 V
+1 3 V
+2 7 V
+1 4 V
+2 3 V
+1 4 V
+2 4 V
+1 3 V
+2 4 V
+1 4 V
+2 3 V
+1 4 V
+2 3 V
+1 4 V
+2 4 V
+1 3 V
+2 4 V
+1 3 V
+2 4 V
+1 4 V
+2 7 V
+1 3 V
+2 4 V
+1 4 V
+2 3 V
+1 4 V
+2 3 V
+1 4 V
+2 4 V
+1 3 V
+2 4 V
+1 3 V
+1 4 V
+2 4 V
+1 3 V
+2 4 V
+1 4 V
+2 3 V
+1 7 V
+2 4 V
+1 3 V
+2 4 V
+1 4 V
+2 3 V
+1 4 V
+2 4 V
+1 3 V
+2 4 V
+1 3 V
+2 4 V
+1 4 V
+1 3 V
+2 4 V
+1 4 V
+2 3 V
+1 4 V
+2 3 V
+1 7 V
+2 4 V
+1 4 V
+2 3 V
+1 4 V
+1 4 V
+2 3 V
+1 4 V
+2 3 V
+1 4 V
+2 4 V
+1 3 V
+2 4 V
+1 4 V
+1 3 V
+2 4 V
+1 3 V
+2 4 V
+1 4 V
+2 7 V
+1 3 V
+2 4 V
+1 4 V
+1 3 V
+2 4 V
+1 3 V
+2 4 V
+1 4 V
+2 3 V
+1 4 V
+1 4 V
+2 3 V
+1 4 V
+2 4 V
+1 3 V
+2 4 V
+1 3 V
+1 4 V
+2 7 V
+1 4 V
+2 3 V
+1 4 V
+1 4 V
+2 3 V
+1 4 V
+2 4 V
+1 3 V
+2 4 V
+1 3 V
+1 4 V
+2 4 V
+1 3 V
+2 4 V
+1 4 V
+1 3 V
+2 4 V
+1 3 V
+2 4 V
+1 4 V
+1 7 V
+2 3 V
+1 4 V
+2 4 V
+1 3 V
+1 4 V
+2 4 V
+1 3 V
+2 4 V
+1 3 V
+1 4 V
+2 4 V
+1 3 V
+1 4 V
+2 4 V
+1 3 V
+2 4 V
+1 4 V
+1 3 V
+2 4 V
+1 4 V
+2 7 V
+1 3 V
+1 4 V
+2 3 V
+1 4 V
+1 4 V
+2 3 V
+1 4 V
+2 4 V
+1 3 V
+1 4 V
+2 4 V
+1 3 V
+1 4 V
+2 3 V
+1 4 V
+2 4 V
+1 3 V
+1 4 V
+2 4 V
+1 3 V
+1 7 V
+2 4 V
+1 4 V
+1 3 V
+2 4 V
+1 4 V
+1 3 V
+2 4 V
+1 4 V
+2 3 V
+1 4 V
+1 3 V
+2 4 V
+1 4 V
+1 3 V
+2 4 V
+1 4 V
+1 3 V
+2 4 V
+1 4 V
+1 3 V
+2 4 V
+1 7 V
+1 4 V
+2 3 V
+1 4 V
+1 4 V
+2 3 V
+1 4 V
+1 3 V
+2 4 V
+1 4 V
+1 3 V
+2 4 V
+1 4 V
+1 3 V
+2 4 V
+1 4 V
+1 3 V
+2 4 V
+1 4 V
+1 3 V
+2 4 V
+1 4 V
+1 3 V
+2 7 V
+1 4 V
+1 3 V
+2 4 V
+1 4 V
+1 3 V
+2 4 V
+1 4 V
+1 3 V
+2 4 V
+1 4 V
+1 3 V
+2 4 V
+1 4 V
+1 3 V
+2 4 V
+1 4 V
+1 3 V
+1 4 V
+2 4 V
+1 3 V
+1 4 V
+2 4 V
+1 7 V
+1 3 V
+2 4 V
+1 4 V
+1 3 V
+1 4 V
+2 3 V
+1 4 V
+1 4 V
+2 3 V
+1 4 V
+1 4 V
+2 3 V
+1 4 V
+1 4 V
+1 3 V
+2 4 V
+1 4 V
+1 3 V
+2 4 V
+1 4 V
+1 3 V
+1 4 V
+2 4 V
+1 7 V
+1 3 V
+2 4 V
+1 4 V
+1 3 V
+1 4 V
+2 4 V
+1 3 V
+1 4 V
+2 4 V
+1 3 V
+1 4 V
+1 2 V
+1.000 Gpsetpointsize
+Gpstroke
+1.000 Gpsetlinewidth
+LT1
+LTb
+LT1
+7700 2775 M
+1400 0 V
+Gpstroke
+3754 9170 M
+584 -530 V
+475 -434 V
+388 -345 V
+328 -287 V
+284 -243 V
+251 -211 V
+224 -182 V
+203 -153 V
+185 -131 V
+170 -114 V
+158 -101 V
+147 -91 V
+137 -82 V
+129 -76 V
+122 -71 V
+115 -67 V
+109 -63 V
+104 -59 V
+99 -57 V
+94 -55 V
+91 -53 V
+87 -52 V
+83 -50 V
+81 -49 V
+77 -47 V
+75 -47 V
+72 -46 V
+70 -45 V
+67 -42 V
+66 -40 V
+63 -38 V
+62 -36 V
+60 -34 V
+58 -33 V
+57 -32 V
+55 -30 V
+54 -29 V
+53 -29 V
+51 -27 V
+50 -26 V
+49 -26 V
+48 -25 V
+46 -24 V
+46 -23 V
+45 -23 V
+44 -22 V
+43 -22 V
+42 -21 V
+41 -20 V
+41 -20 V
+40 -19 V
+39 -19 V
+38 -18 V
+38 -18 V
+37 -17 V
+36 -17 V
+36 -16 V
+35 -16 V
+35 -15 V
+34 -15 V
+33 -15 V
+33 -14 V
+33 -14 V
+32 -14 V
+31 -14 V
+31 -13 V
+31 -13 V
+30 -13 V
+30 -12 V
+29 -12 V
+29 -12 V
+29 -12 V
+28 -11 V
+28 -11 V
+27 -11 V
+27 -11 V
+27 -11 V
+27 -10 V
+26 -10 V
+25 -10 V
+26 -9 V
+25 -10 V
+25 -9 V
+25 -8 V
+24 -9 V
+24 -8 V
+24 -8 V
+23 -8 V
+24 -8 V
+23 -8 V
+22 -7 V
+23 -7 V
+22 -7 V
+22 -7 V
+22 -7 V
+22 -6 V
+21 -6 V
+21 -7 V
+21 -6 V
+21 -6 V
+20 -5 V
+21 -6 V
+20 -5 V
+20 -6 V
+20 -5 V
+19 -5 V
+20 -5 V
+19 -4 V
+19 -5 V
+19 -4 V
+19 -5 V
+18 -4 V
+19 -4 V
+18 -4 V
+18 -4 V
+18 -4 V
+18 -4 V
+18 -3 V
+17 -4 V
+17 -3 V
+18 -4 V
+17 -3 V
+17 -3 V
+17 -3 V
+16 -3 V
+17 -3 V
+16 -3 V
+17 -3 V
+16 -2 V
+16 -3 V
+16 -2 V
+16 -3 V
+15 -2 V
+16 -3 V
+15 -2 V
+16 -2 V
+15 -2 V
+15 -2 V
+15 -2 V
+15 -2 V
+15 -2 V
+15 -2 V
+14 -2 V
+15 -1 V
+14 -2 V
+15 -2 V
+14 -1 V
+14 -2 V
+14 -1 V
+14 -2 V
+14 -1 V
+14 -1 V
+13 -2 V
+14 -1 V
+13 -1 V
+14 -1 V
+13 -1 V
+13 -1 V
+14 -1 V
+13 -1 V
+13 -1 V
+13 -1 V
+12 -1 V
+13 -1 V
+13 0 V
+13 -1 V
+12 -1 V
+13 0 V
+12 -1 V
+12 -1 V
+13 0 V
+12 -1 V
+12 0 V
+12 -1 V
+12 0 V
+12 0 V
+12 -1 V
+12 0 V
+11 0 V
+12 -1 V
+12 0 V
+11 0 V
+12 0 V
+11 0 V
+11 0 V
+12 0 V
+11 -1 V
+11 0 V
+11 0 V
+11 0 V
+11 0 V
+11 1 V
+11 0 V
+11 0 V
+11 0 V
+10 0 V
+11 0 V
+11 0 V
+10 1 V
+11 0 V
+10 0 V
+11 1 V
+10 0 V
+10 0 V
+10 1 V
+11 0 V
+10 0 V
+10 1 V
+10 0 V
+10 1 V
+10 0 V
+10 1 V
+10 1 V
+10 0 V
+9 1 V
+10 1 V
+10 0 V
+9 1 V
+10 1 V
+10 0 V
+9 1 V
+10 1 V
+9 1 V
+9 1 V
+10 0 V
+9 1 V
+9 1 V
+10 1 V
+9 1 V
+9 1 V
+9 1 V
+9 1 V
+9 1 V
+9 1 V
+9 1 V
+9 1 V
+9 1 V
+9 1 V
+9 1 V
+8 1 V
+9 1 V
+9 1 V
+9 2 V
+8 1 V
+9 1 V
+8 1 V
+9 1 V
+8 1 V
+9 2 V
+8 1 V
+9 1 V
+8 1 V
+8 2 V
+9 1 V
+8 1 V
+8 2 V
+8 1 V
+8 1 V
+9 2 V
+8 1 V
+8 2 V
+8 1 V
+8 2 V
+8 1 V
+8 1 V
+8 2 V
+8 1 V
+7 2 V
+8 1 V
+8 2 V
+8 1 V
+8 2 V
+7 1 V
+8 2 V
+8 2 V
+7 1 V
+8 2 V
+8 1 V
+7 2 V
+8 2 V
+7 1 V
+8 2 V
+7 2 V
+8 1 V
+7 2 V
+7 2 V
+8 1 V
+7 2 V
+7 2 V
+8 1 V
+7 2 V
+7 2 V
+7 2 V
+7 1 V
+8 2 V
+7 2 V
+7 2 V
+7 2 V
+7 1 V
+7 2 V
+7 2 V
+7 2 V
+7 2 V
+7 2 V
+7 1 V
+7 2 V
+7 2 V
+6 2 V
+7 2 V
+7 2 V
+7 2 V
+7 2 V
+6 2 V
+7 2 V
+7 2 V
+7 2 V
+6 2 V
+7 2 V
+6 2 V
+7 2 V
+7 2 V
+6 2 V
+7 2 V
+6 2 V
+7 2 V
+6 2 V
+7 2 V
+6 2 V
+7 2 V
+6 2 V
+6 2 V
+7 2 V
+6 2 V
+6 2 V
+7 3 V
+6 2 V
+6 2 V
+6 2 V
+7 2 V
+6 2 V
+6 2 V
+6 3 V
+6 2 V
+7 2 V
+6 2 V
+6 2 V
+6 3 V
+6 2 V
+6 2 V
+6 2 V
+6 2 V
+6 3 V
+6 2 V
+6 2 V
+6 2 V
+6 3 V
+6 2 V
+6 2 V
+6 2 V
+5 3 V
+6 2 V
+6 2 V
+6 3 V
+6 2 V
+6 2 V
+5 3 V
+6 2 V
+6 2 V
+6 3 V
+5 2 V
+6 2 V
+6 3 V
+5 2 V
+6 2 V
+6 3 V
+5 2 V
+6 3 V
+5 2 V
+6 2 V
+6 3 V
+5 2 V
+6 3 V
+5 2 V
+6 2 V
+5 3 V
+6 2 V
+5 3 V
+6 2 V
+5 3 V
+5 2 V
+6 3 V
+5 2 V
+6 2 V
+5 3 V
+5 2 V
+6 3 V
+5 2 V
+5 3 V
+6 2 V
+5 3 V
+5 2 V
+5 3 V
+6 2 V
+5 3 V
+5 3 V
+5 2 V
+6 3 V
+5 2 V
+5 3 V
+5 2 V
+5 3 V
+5 2 V
+5 3 V
+6 2 V
+5 3 V
+5 3 V
+5 2 V
+5 3 V
+5 2 V
+5 3 V
+5 3 V
+5 2 V
+5 3 V
+5 2 V
+5 3 V
+5 3 V
+5 2 V
+5 3 V
+5 2 V
+5 3 V
+5 3 V
+5 2 V
+4 3 V
+5 3 V
+5 2 V
+5 3 V
+5 3 V
+5 2 V
+5 3 V
+4 3 V
+5 2 V
+5 3 V
+5 3 V
+4 2 V
+5 3 V
+5 3 V
+5 2 V
+4 3 V
+5 3 V
+5 3 V
+5 2 V
+4 3 V
+5 3 V
+5 2 V
+4 3 V
+5 3 V
+4 2 V
+5 3 V
+5 3 V
+4 3 V
+5 2 V
+4 3 V
+5 3 V
+5 3 V
+4 2 V
+5 3 V
+4 3 V
+5 3 V
+4 2 V
+5 3 V
+4 3 V
+5 3 V
+4 2 V
+5 3 V
+4 3 V
+5 3 V
+4 3 V
+4 2 V
+5 3 V
+4 3 V
+5 3 V
+4 3 V
+4 2 V
+5 3 V
+4 3 V
+5 3 V
+4 3 V
+4 2 V
+5 3 V
+4 3 V
+4 3 V
+5 3 V
+4 2 V
+4 3 V
+4 3 V
+5 3 V
+4 3 V
+4 3 V
+4 2 V
+5 3 V
+4 3 V
+4 3 V
+4 3 V
+4 3 V
+5 3 V
+4 2 V
+4 3 V
+4 3 V
+4 3 V
+5 3 V
+4 3 V
+4 3 V
+4 3 V
+4 2 V
+4 3 V
+4 3 V
+4 3 V
+4 3 V
+5 3 V
+4 3 V
+4 3 V
+4 3 V
+4 2 V
+4 3 V
+4 3 V
+4 3 V
+4 3 V
+4 3 V
+4 3 V
+4 3 V
+4 3 V
+4 3 V
+4 3 V
+4 2 V
+4 3 V
+4 3 V
+4 3 V
+4 3 V
+4 3 V
+3 3 V
+4 3 V
+4 3 V
+4 3 V
+4 3 V
+4 3 V
+4 3 V
+4 3 V
+4 3 V
+3 3 V
+4 3 V
+4 3 V
+4 3 V
+4 2 V
+4 3 V
+3 3 V
+4 3 V
+4 3 V
+4 3 V
+4 3 V
+3 3 V
+4 3 V
+4 3 V
+4 3 V
+3 3 V
+4 3 V
+4 3 V
+4 3 V
+3 3 V
+4 3 V
+4 3 V
+4 3 V
+3 3 V
+4 3 V
+4 3 V
+3 3 V
+4 3 V
+4 3 V
+3 3 V
+4 3 V
+4 3 V
+3 3 V
+4 3 V
+4 3 V
+3 3 V
+4 3 V
+4 3 V
+3 3 V
+4 4 V
+3 3 V
+4 3 V
+3 3 V
+4 3 V
+4 3 V
+3 3 V
+4 3 V
+3 3 V
+4 3 V
+3 3 V
+4 3 V
+3 3 V
+4 3 V
+4 3 V
+3 3 V
+4 3 V
+3 3 V
+4 3 V
+3 3 V
+4 4 V
+3 3 V
+3 3 V
+4 3 V
+3 3 V
+4 3 V
+3 3 V
+4 3 V
+3 3 V
+4 3 V
+3 3 V
+4 3 V
+3 3 V
+3 4 V
+4 3 V
+3 3 V
+4 3 V
+3 3 V
+3 3 V
+4 3 V
+3 3 V
+3 3 V
+4 3 V
+3 4 V
+4 3 V
+3 3 V
+3 3 V
+4 3 V
+3 3 V
+3 3 V
+4 3 V
+3 3 V
+3 4 V
+3 3 V
+4 3 V
+3 3 V
+3 3 V
+4 3 V
+3 3 V
+3 3 V
+3 4 V
+4 3 V
+3 3 V
+3 3 V
+4 3 V
+3 3 V
+3 3 V
+3 4 V
+3 3 V
+4 3 V
+3 3 V
+3 3 V
+3 3 V
+4 3 V
+3 4 V
+3 3 V
+3 3 V
+3 3 V
+4 3 V
+3 3 V
+3 4 V
+3 3 V
+3 3 V
+3 3 V
+4 3 V
+3 3 V
+3 4 V
+3 3 V
+3 3 V
+3 3 V
+3 3 V
+3 3 V
+4 4 V
+3 3 V
+3 3 V
+3 3 V
+3 3 V
+3 3 V
+3 4 V
+3 3 V
+3 3 V
+3 3 V
+4 3 V
+3 4 V
+3 3 V
+3 3 V
+3 3 V
+3 3 V
+3 4 V
+3 3 V
+3 3 V
+3 3 V
+3 3 V
+3 4 V
+3 3 V
+3 3 V
+3 3 V
+3 3 V
+3 4 V
+3 3 V
+3 3 V
+3 3 V
+3 3 V
+3 4 V
+3 3 V
+3 3 V
+3 3 V
+3 3 V
+3 4 V
+3 3 V
+3 3 V
+3 3 V
+3 4 V
+3 3 V
+3 3 V
+3 3 V
+2 4 V
+3 3 V
+3 3 V
+3 3 V
+3 3 V
+3 4 V
+3 3 V
+3 3 V
+3 3 V
+3 4 V
+3 3 V
+2 3 V
+3 3 V
+3 4 V
+3 3 V
+3 3 V
+3 3 V
+3 4 V
+3 3 V
+2 3 V
+3 3 V
+3 3 V
+3 4 V
+3 3 V
+3 3 V
+2 3 V
+3 4 V
+3 3 V
+3 3 V
+3 3 V
+3 4 V
+2 3 V
+3 3 V
+3 4 V
+3 3 V
+3 3 V
+2 3 V
+3 4 V
+3 3 V
+3 3 V
+2 3 V
+3 4 V
+3 3 V
+3 3 V
+3 3 V
+2 4 V
+3 3 V
+3 3 V
+3 3 V
+2 4 V
+3 3 V
+3 3 V
+2 4 V
+3 3 V
+3 3 V
+3 3 V
+2 4 V
+3 3 V
+3 3 V
+3 3 V
+2 4 V
+3 3 V
+3 3 V
+2 4 V
+3 3 V
+3 3 V
+2 3 V
+3 4 V
+3 3 V
+2 3 V
+3 4 V
+3 3 V
+2 3 V
+3 3 V
+3 4 V
+2 3 V
+3 3 V
+3 4 V
+2 3 V
+3 3 V
+3 3 V
+2 4 V
+3 3 V
+3 3 V
+2 4 V
+3 3 V
+2 3 V
+3 3 V
+3 4 V
+2 3 V
+3 3 V
+2 4 V
+3 3 V
+3 3 V
+2 4 V
+3 3 V
+2 3 V
+3 3 V
+3 4 V
+2 3 V
+3 3 V
+2 4 V
+3 3 V
+2 3 V
+3 4 V
+3 3 V
+2 3 V
+3 4 V
+2 3 V
+3 3 V
+2 3 V
+3 4 V
+2 3 V
+3 3 V
+2 4 V
+3 3 V
+2 3 V
+3 4 V
+3 3 V
+2 3 V
+3 4 V
+2 3 V
+3 3 V
+2 3 V
+3 4 V
+2 3 V
+3 3 V
+2 4 V
+3 3 V
+2 3 V
+3 4 V
+2 3 V
+3 3 V
+2 4 V
+2 3 V
+3 3 V
+2 4 V
+3 3 V
+2 3 V
+3 4 V
+2 3 V
+3 3 V
+2 4 V
+3 3 V
+2 3 V
+2 4 V
+3 3 V
+2 3 V
+3 4 V
+2 3 V
+3 3 V
+2 4 V
+2 3 V
+3 3 V
+2 4 V
+3 3 V
+2 3 V
+3 4 V
+2 3 V
+2 3 V
+3 4 V
+2 3 V
+3 3 V
+2 4 V
+2 3 V
+3 3 V
+2 4 V
+2 3 V
+3 3 V
+2 4 V
+3 3 V
+2 3 V
+2 4 V
+3 3 V
+2 3 V
+2 4 V
+3 3 V
+2 3 V
+3 4 V
+2 3 V
+2 3 V
+3 4 V
+2 3 V
+2 3 V
+3 4 V
+2 3 V
+2 3 V
+3 4 V
+2 3 V
+2 4 V
+3 3 V
+2 3 V
+2 4 V
+3 3 V
+2 3 V
+2 4 V
+2 3 V
+3 4 V
+2 3 V
+2 3 V
+3 4 V
+2 3 V
+2 3 V
+3 4 V
+2 3 V
+2 4 V
+2 3 V
+3 3 V
+2 4 V
+2 3 V
+2 3 V
+3 4 V
+2 3 V
+2 4 V
+3 3 V
+2 3 V
+2 4 V
+2 3 V
+3 4 V
+2 3 V
+2 3 V
+2 4 V
+3 3 V
+2 4 V
+2 3 V
+2 3 V
+2 4 V
+3 3 V
+2 4 V
+2 3 V
+2 3 V
+3 4 V
+2 3 V
+2 4 V
+2 3 V
+2 3 V
+3 4 V
+2 3 V
+2 4 V
+2 3 V
+3 4 V
+2 3 V
+2 3 V
+2 4 V
+2 3 V
+3 4 V
+2 3 V
+2 4 V
+2 3 V
+2 3 V
+2 4 V
+3 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 3 V
+3 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+3 4 V
+2 3 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+3 4 V
+2 3 V
+2 4 V
+2 3 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+3 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 3 V
+2 4 V
+3 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+3 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+3 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 4 V
+2 3 V
+1 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 4 V
+2 3 V
+1 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+1 4 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+1 3 V
+2 4 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+1 3 V
+2 4 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+1 4 V
+2 3 V
+2 4 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+1 4 V
+2 3 V
+2 4 V
+2 4 V
+2 3 V
+2 4 V
+1 3 V
+2 4 V
+2 3 V
+2 4 V
+2 4 V
+2 3 V
+1 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 4 V
+1 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+1 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+1 3 V
+2 4 V
+2 4 V
+2 3 V
+2 4 V
+1 3 V
+2 4 V
+2 4 V
+2 3 V
+2 4 V
+1 3 V
+2 4 V
+2 3 V
+2 4 V
+1 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+1 4 V
+2 3 V
+2 4 V
+2 3 V
+1 4 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+1 4 V
+2 3 V
+2 4 V
+2 4 V
+1 3 V
+2 4 V
+2 3 V
+2 4 V
+1 4 V
+2 3 V
+2 4 V
+2 3 V
+1 4 V
+2 4 V
+2 3 V
+2 4 V
+1 3 V
+2 4 V
+2 4 V
+2 3 V
+1 4 V
+2 4 V
+2 3 V
+1 4 V
+2 3 V
+2 4 V
+2 4 V
+1 3 V
+2 4 V
+2 3 V
+2 4 V
+1 4 V
+2 3 V
+2 4 V
+1 3 V
+2 4 V
+2 4 V
+2 3 V
+1 4 V
+2 3 V
+2 4 V
+1 4 V
+2 3 V
+2 4 V
+2 4 V
+1 3 V
+2 4 V
+2 3 V
+1 4 V
+2 4 V
+2 3 V
+1 4 V
+2 4 V
+2 3 V
+1 4 V
+2 3 V
+2 4 V
+2 4 V
+1 3 V
+2 4 V
+2 3 V
+1 4 V
+2 4 V
+2 3 V
+1 4 V
+2 4 V
+2 3 V
+1 4 V
+2 3 V
+2 4 V
+1 4 V
+2 3 V
+2 4 V
+1 4 V
+2 3 V
+2 4 V
+1 4 V
+2 3 V
+2 4 V
+1 3 V
+2 4 V
+2 4 V
+1 3 V
+2 4 V
+1 4 V
+2 3 V
+2 4 V
+1 3 V
+2 4 V
+2 4 V
+1 3 V
+2 4 V
+2 4 V
+1 3 V
+2 4 V
+2 4 V
+1 3 V
+2 4 V
+1 3 V
+2 4 V
+2 4 V
+1 3 V
+2 4 V
+2 4 V
+1 3 V
+2 4 V
+1 4 V
+2 3 V
+2 4 V
+1 4 V
+2 3 V
+2 4 V
+1 3 V
+2 4 V
+1 4 V
+2 3 V
+2 4 V
+1 4 V
+2 3 V
+1 4 V
+2 4 V
+2 3 V
+1 4 V
+2 4 V
+1 3 V
+2 4 V
+2 4 V
+1 3 V
+2 4 V
+1 3 V
+2 4 V
+2 4 V
+1 3 V
+2 4 V
+1 4 V
+2 3 V
+2 4 V
+1 4 V
+2 3 V
+1 4 V
+2 4 V
+1 3 V
+2 4 V
+2 4 V
+1 3 V
+2 4 V
+1 4 V
+2 3 V
+1 4 V
+2 4 V
+2 3 V
+1 4 V
+2 4 V
+1 3 V
+2 4 V
+1 3 V
+2 4 V
+2 4 V
+1 3 V
+2 4 V
+1 4 V
+2 3 V
+1 4 V
+2 4 V
+1 3 V
+2 4 V
+2 4 V
+1 3 V
+2 4 V
+1 4 V
+2 3 V
+1 4 V
+2 4 V
+1 3 V
+2 4 V
+1 4 V
+2 3 V
+2 4 V
+1 4 V
+2 3 V
+1 4 V
+2 4 V
+1 3 V
+2 4 V
+1 4 V
+2 3 V
+1 4 V
+2 4 V
+1 3 V
+2 4 V
+1 4 V
+2 3 V
+1 4 V
+2 4 V
+1 3 V
+2 4 V
+2 4 V
+1 3 V
+2 4 V
+1 4 V
+2 4 V
+1 3 V
+2 4 V
+1 4 V
+2 3 V
+1 4 V
+2 4 V
+1 3 V
+2 4 V
+1 4 V
+2 3 V
+1 4 V
+2 4 V
+1 3 V
+2 4 V
+1 4 V
+2 3 V
+1 4 V
+2 4 V
+1 3 V
+2 4 V
+1 4 V
+2 3 V
+1 4 V
+2 4 V
+1 3 V
+2 4 V
+1 4 V
+2 3 V
+1 4 V
+1 4 V
+2 4 V
+1 3 V
+2 4 V
+1 4 V
+2 3 V
+1 4 V
+2 4 V
+1 3 V
+2 4 V
+1 4 V
+2 3 V
+1 4 V
+2 4 V
+1 3 V
+2 4 V
+1 4 V
+2 4 V
+1 3 V
+1 4 V
+2 4 V
+1 3 V
+2 4 V
+1 4 V
+2 3 V
+1 4 V
+2 4 V
+1 3 V
+2 4 V
+1 4 V
+1 3 V
+2 4 V
+1 4 V
+2 4 V
+1 3 V
+2 4 V
+1 4 V
+2 3 V
+1 4 V
+1 4 V
+2 3 V
+1 4 V
+2 4 V
+1 3 V
+2 4 V
+1 4 V
+2 4 V
+1 3 V
+1 4 V
+2 4 V
+1 3 V
+2 4 V
+1 4 V
+2 3 V
+1 4 V
+1 4 V
+2 4 V
+1 3 V
+2 4 V
+1 4 V
+2 3 V
+1 4 V
+1 4 V
+2 3 V
+1 4 V
+2 4 V
+1 4 V
+1 3 V
+2 4 V
+1 4 V
+2 3 V
+1 4 V
+2 4 V
+1 3 V
+1 4 V
+2 4 V
+1 4 V
+2 3 V
+1 4 V
+1 4 V
+2 3 V
+1 4 V
+2 4 V
+1 3 V
+1 4 V
+2 4 V
+1 4 V
+2 3 V
+1 4 V
+1 4 V
+2 3 V
+1 4 V
+2 4 V
+1 4 V
+1 3 V
+2 4 V
+1 4 V
+1 3 V
+2 4 V
+1 4 V
+2 4 V
+1 3 V
+1 4 V
+2 4 V
+1 3 V
+2 4 V
+1 4 V
+1 3 V
+2 4 V
+1 4 V
+1 4 V
+2 3 V
+1 4 V
+2 4 V
+1 3 V
+1 4 V
+2 4 V
+1 4 V
+1 3 V
+2 4 V
+1 4 V
+2 3 V
+1 4 V
+1 4 V
+2 4 V
+1 3 V
+1 4 V
+2 4 V
+1 3 V
+1 4 V
+2 4 V
+1 4 V
+1 3 V
+2 4 V
+1 4 V
+2 3 V
+1 4 V
+1 4 V
+2 4 V
+1 3 V
+1 4 V
+2 4 V
+1 3 V
+1 4 V
+2 4 V
+1 4 V
+1 3 V
+2 4 V
+1 4 V
+1 4 V
+2 3 V
+1 4 V
+1 4 V
+2 3 V
+1 4 V
+1 4 V
+2 4 V
+1 3 V
+1 4 V
+2 4 V
+1 3 V
+1 4 V
+2 4 V
+1 4 V
+1 3 V
+2 4 V
+1 4 V
+1 3 V
+2 4 V
+1 4 V
+1 4 V
+2 3 V
+1 4 V
+1 4 V
+2 4 V
+1 3 V
+1 4 V
+2 4 V
+1 3 V
+1 4 V
+2 4 V
+1 4 V
+1 3 V
+2 4 V
+1 4 V
+1 4 V
+2 3 V
+1 4 V
+1 4 V
+1 3 V
+2 4 V
+1 4 V
+1 4 V
+2 3 V
+1 4 V
+1 4 V
+2 4 V
+1 3 V
+1 4 V
+1 4 V
+2 3 V
+1 4 V
+1 4 V
+2 4 V
+1 3 V
+1 4 V
+2 4 V
+1 4 V
+1 3 V
+1 4 V
+2 4 V
+1 4 V
+1 3 V
+2 4 V
+1 4 V
+1 3 V
+1 4 V
+2 4 V
+1 4 V
+1 3 V
+2 4 V
+1 4 V
+1 4 V
+1 3 V
+2 4 V
+1 4 V
+1 3 V
+2 4 V
+1 4 V
+1 4 V
+1 2 V
+1.000 Gpsetpointsize
+Gpstroke
+1.000 Gpsetlinewidth
+LT2
+LTb
+LT2
+7700 2225 M
+1400 0 V
+Gpstroke
+4205 9170 M
+133 -92 V
+475 -372 V
+388 -315 V
+328 -273 V
+284 -239 V
+251 -211 V
+224 -189 V
+203 -164 V
+185 -141 V
+170 -123 V
+158 -109 V
+147 -98 V
+137 -89 V
+129 -82 V
+122 -77 V
+115 -71 V
+109 -67 V
+104 -64 V
+99 -61 V
+94 -59 V
+91 -57 V
+87 -55 V
+83 -54 V
+81 -52 V
+77 -51 V
+75 -50 V
+72 -50 V
+70 -47 V
+67 -45 V
+66 -43 V
+63 -40 V
+62 -39 V
+60 -37 V
+58 -35 V
+57 -34 V
+55 -33 V
+54 -31 V
+53 -30 V
+51 -29 V
+50 -29 V
+49 -27 V
+48 -27 V
+46 -25 V
+46 -25 V
+45 -25 V
+44 -24 V
+43 -23 V
+42 -22 V
+41 -22 V
+41 -22 V
+40 -20 V
+39 -20 V
+38 -20 V
+38 -18 V
+37 -19 V
+36 -18 V
+36 -17 V
+35 -17 V
+35 -17 V
+34 -16 V
+33 -16 V
+33 -15 V
+33 -15 V
+32 -15 V
+31 -15 V
+31 -14 V
+31 -14 V
+30 -13 V
+30 -14 V
+29 -13 V
+29 -12 V
+29 -13 V
+28 -12 V
+28 -12 V
+27 -12 V
+27 -12 V
+27 -11 V
+27 -11 V
+26 -11 V
+25 -11 V
+26 -10 V
+25 -10 V
+25 -10 V
+25 -9 V
+24 -10 V
+24 -9 V
+24 -8 V
+23 -9 V
+24 -8 V
+23 -8 V
+22 -8 V
+23 -8 V
+22 -8 V
+22 -7 V
+22 -7 V
+22 -7 V
+21 -7 V
+21 -7 V
+21 -7 V
+21 -6 V
+20 -6 V
+21 -6 V
+20 -6 V
+20 -6 V
+20 -5 V
+19 -6 V
+20 -5 V
+19 -5 V
+19 -5 V
+19 -5 V
+19 -5 V
+18 -5 V
+19 -4 V
+18 -5 V
+18 -4 V
+18 -4 V
+18 -4 V
+18 -4 V
+17 -4 V
+17 -4 V
+18 -3 V
+17 -4 V
+17 -4 V
+17 -3 V
+16 -3 V
+17 -4 V
+16 -3 V
+17 -3 V
+16 -3 V
+16 -3 V
+16 -2 V
+16 -3 V
+15 -3 V
+16 -2 V
+15 -3 V
+16 -3 V
+15 -2 V
+15 -2 V
+15 -2 V
+15 -3 V
+15 -2 V
+15 -2 V
+14 -2 V
+15 -2 V
+14 -2 V
+15 -2 V
+14 -1 V
+14 -2 V
+14 -2 V
+14 -2 V
+14 -1 V
+14 -2 V
+13 -1 V
+14 -2 V
+13 -1 V
+14 -1 V
+13 -2 V
+13 -1 V
+14 -1 V
+13 -1 V
+13 -1 V
+13 -1 V
+12 -1 V
+13 -1 V
+13 -1 V
+13 -1 V
+12 -1 V
+13 -1 V
+12 -1 V
+12 0 V
+13 -1 V
+12 -1 V
+12 0 V
+12 -1 V
+12 -1 V
+12 0 V
+12 -1 V
+12 0 V
+11 -1 V
+12 0 V
+12 0 V
+11 -1 V
+12 0 V
+11 0 V
+11 -1 V
+12 0 V
+11 0 V
+11 0 V
+11 0 V
+11 -1 V
+11 0 V
+11 0 V
+11 0 V
+11 0 V
+11 0 V
+10 0 V
+11 0 V
+11 0 V
+10 1 V
+11 0 V
+10 0 V
+11 0 V
+10 0 V
+10 1 V
+10 0 V
+11 0 V
+10 0 V
+10 1 V
+10 0 V
+10 1 V
+10 0 V
+10 1 V
+10 0 V
+10 1 V
+9 0 V
+10 1 V
+10 0 V
+9 1 V
+10 1 V
+10 0 V
+9 1 V
+10 1 V
+9 0 V
+9 1 V
+10 1 V
+9 1 V
+9 0 V
+10 1 V
+9 1 V
+9 1 V
+9 1 V
+9 1 V
+9 1 V
+9 0 V
+9 1 V
+9 1 V
+9 1 V
+9 1 V
+9 1 V
+8 1 V
+9 1 V
+9 2 V
+9 1 V
+8 1 V
+9 1 V
+8 1 V
+9 1 V
+8 1 V
+9 1 V
+8 2 V
+9 1 V
+8 1 V
+8 1 V
+9 1 V
+8 2 V
+8 1 V
+8 1 V
+8 2 V
+9 1 V
+8 1 V
+8 1 V
+8 2 V
+8 1 V
+8 2 V
+8 1 V
+8 1 V
+8 2 V
+7 1 V
+8 2 V
+8 1 V
+8 2 V
+8 1 V
+7 2 V
+8 1 V
+8 2 V
+7 1 V
+8 2 V
+8 1 V
+7 2 V
+8 1 V
+7 2 V
+8 1 V
+7 2 V
+8 2 V
+7 1 V
+7 2 V
+8 2 V
+7 1 V
+7 2 V
+8 2 V
+7 1 V
+7 2 V
+7 2 V
+7 1 V
+8 2 V
+7 2 V
+7 2 V
+7 1 V
+7 2 V
+7 2 V
+7 2 V
+7 1 V
+7 2 V
+7 2 V
+7 2 V
+7 2 V
+7 1 V
+6 2 V
+7 2 V
+7 2 V
+7 2 V
+7 2 V
+6 2 V
+7 2 V
+7 2 V
+7 1 V
+6 2 V
+7 2 V
+6 2 V
+7 2 V
+7 2 V
+6 2 V
+7 2 V
+6 2 V
+7 2 V
+6 2 V
+7 2 V
+6 2 V
+7 2 V
+6 2 V
+6 2 V
+7 2 V
+6 3 V
+6 2 V
+7 2 V
+6 2 V
+6 2 V
+6 2 V
+7 2 V
+6 2 V
+6 2 V
+6 2 V
+6 3 V
+7 2 V
+6 2 V
+6 2 V
+6 2 V
+6 2 V
+6 3 V
+6 2 V
+6 2 V
+6 2 V
+6 2 V
+6 3 V
+6 2 V
+6 2 V
+6 2 V
+6 3 V
+6 2 V
+5 2 V
+6 2 V
+6 3 V
+6 2 V
+6 2 V
+6 2 V
+5 3 V
+6 2 V
+6 2 V
+6 3 V
+5 2 V
+6 2 V
+6 3 V
+5 2 V
+6 2 V
+6 3 V
+5 2 V
+6 2 V
+5 3 V
+6 2 V
+6 3 V
+5 2 V
+6 2 V
+5 3 V
+6 2 V
+5 3 V
+6 2 V
+5 2 V
+6 3 V
+5 2 V
+5 3 V
+6 2 V
+5 3 V
+6 2 V
+5 3 V
+5 2 V
+6 2 V
+5 3 V
+5 2 V
+6 3 V
+5 2 V
+5 3 V
+5 2 V
+6 3 V
+5 2 V
+5 3 V
+5 2 V
+6 3 V
+5 3 V
+5 2 V
+5 3 V
+5 2 V
+5 3 V
+5 2 V
+6 3 V
+5 2 V
+5 3 V
+5 2 V
+5 3 V
+5 3 V
+5 2 V
+5 3 V
+5 2 V
+5 3 V
+5 3 V
+5 2 V
+5 3 V
+5 2 V
+5 3 V
+5 3 V
+5 2 V
+5 3 V
+5 2 V
+4 3 V
+5 3 V
+5 2 V
+5 3 V
+5 3 V
+5 2 V
+5 3 V
+4 3 V
+5 2 V
+5 3 V
+5 3 V
+4 2 V
+5 3 V
+5 3 V
+5 2 V
+4 3 V
+5 3 V
+5 2 V
+5 3 V
+4 3 V
+5 2 V
+5 3 V
+4 3 V
+5 3 V
+4 2 V
+5 3 V
+5 3 V
+4 2 V
+5 3 V
+4 3 V
+5 3 V
+5 2 V
+4 3 V
+5 3 V
+4 3 V
+5 2 V
+4 3 V
+5 3 V
+4 3 V
+5 2 V
+4 3 V
+5 3 V
+4 3 V
+5 2 V
+4 3 V
+4 3 V
+5 3 V
+4 2 V
+5 3 V
+4 3 V
+4 3 V
+5 3 V
+4 2 V
+5 3 V
+4 3 V
+4 3 V
+5 3 V
+4 2 V
+4 3 V
+5 3 V
+4 3 V
+4 3 V
+4 3 V
+5 2 V
+4 3 V
+4 3 V
+4 3 V
+5 3 V
+4 3 V
+4 2 V
+4 3 V
+4 3 V
+5 3 V
+4 3 V
+4 3 V
+4 3 V
+4 2 V
+5 3 V
+4 3 V
+4 3 V
+4 3 V
+4 3 V
+4 3 V
+4 2 V
+4 3 V
+4 3 V
+5 3 V
+4 3 V
+4 3 V
+4 3 V
+4 3 V
+4 3 V
+4 2 V
+4 3 V
+4 3 V
+4 3 V
+4 3 V
+4 3 V
+4 3 V
+4 3 V
+4 3 V
+4 3 V
+4 3 V
+4 3 V
+4 2 V
+4 3 V
+4 3 V
+3 3 V
+4 3 V
+4 3 V
+4 3 V
+4 3 V
+4 3 V
+4 3 V
+4 3 V
+4 3 V
+3 3 V
+4 3 V
+4 3 V
+4 3 V
+4 3 V
+4 3 V
+3 3 V
+4 3 V
+4 3 V
+4 2 V
+4 3 V
+3 3 V
+4 3 V
+4 3 V
+4 3 V
+3 3 V
+4 3 V
+4 3 V
+4 3 V
+3 3 V
+4 3 V
+4 3 V
+4 3 V
+3 3 V
+4 3 V
+4 3 V
+3 3 V
+4 3 V
+4 3 V
+3 3 V
+4 3 V
+4 3 V
+3 3 V
+4 3 V
+4 3 V
+3 4 V
+4 3 V
+4 3 V
+3 3 V
+4 3 V
+3 3 V
+4 3 V
+3 3 V
+4 3 V
+4 3 V
+3 3 V
+4 3 V
+3 3 V
+4 3 V
+3 3 V
+4 3 V
+3 3 V
+4 3 V
+4 3 V
+3 3 V
+4 3 V
+3 3 V
+4 3 V
+3 4 V
+4 3 V
+3 3 V
+3 3 V
+4 3 V
+3 3 V
+4 3 V
+3 3 V
+4 3 V
+3 3 V
+4 3 V
+3 3 V
+4 3 V
+3 4 V
+3 3 V
+4 3 V
+3 3 V
+4 3 V
+3 3 V
+3 3 V
+4 3 V
+3 3 V
+3 3 V
+4 4 V
+3 3 V
+4 3 V
+3 3 V
+3 3 V
+4 3 V
+3 3 V
+3 3 V
+4 3 V
+3 4 V
+3 3 V
+3 3 V
+4 3 V
+3 3 V
+3 3 V
+4 3 V
+3 3 V
+3 4 V
+3 3 V
+4 3 V
+3 3 V
+3 3 V
+4 3 V
+3 3 V
+3 4 V
+3 3 V
+3 3 V
+4 3 V
+3 3 V
+3 3 V
+3 3 V
+4 4 V
+3 3 V
+3 3 V
+3 3 V
+3 3 V
+4 3 V
+3 3 V
+3 4 V
+3 3 V
+3 3 V
+3 3 V
+4 3 V
+3 4 V
+3 3 V
+3 3 V
+3 3 V
+3 3 V
+3 3 V
+3 4 V
+4 3 V
+3 3 V
+3 3 V
+3 3 V
+3 3 V
+3 4 V
+3 3 V
+3 3 V
+3 3 V
+3 3 V
+4 4 V
+3 3 V
+3 3 V
+3 3 V
+3 3 V
+3 4 V
+3 3 V
+3 3 V
+3 3 V
+3 3 V
+3 4 V
+3 3 V
+3 3 V
+3 3 V
+3 3 V
+3 4 V
+3 3 V
+3 3 V
+3 3 V
+3 3 V
+3 4 V
+3 3 V
+3 3 V
+3 3 V
+3 4 V
+3 3 V
+3 3 V
+3 3 V
+3 4 V
+3 3 V
+3 3 V
+3 3 V
+3 3 V
+3 4 V
+2 3 V
+3 3 V
+3 3 V
+3 4 V
+3 3 V
+3 3 V
+3 3 V
+3 4 V
+3 3 V
+3 3 V
+3 3 V
+2 4 V
+3 3 V
+3 3 V
+3 3 V
+3 4 V
+3 3 V
+3 3 V
+3 3 V
+2 4 V
+3 3 V
+3 3 V
+3 3 V
+3 4 V
+3 3 V
+2 3 V
+3 4 V
+3 3 V
+3 3 V
+3 3 V
+3 4 V
+2 3 V
+3 3 V
+3 4 V
+3 3 V
+3 3 V
+2 3 V
+3 4 V
+3 3 V
+3 3 V
+2 3 V
+3 4 V
+3 3 V
+3 3 V
+3 4 V
+2 3 V
+3 3 V
+3 3 V
+3 4 V
+2 3 V
+3 3 V
+3 4 V
+2 3 V
+3 3 V
+3 4 V
+3 3 V
+2 3 V
+3 3 V
+3 4 V
+3 3 V
+2 3 V
+3 4 V
+3 3 V
+2 3 V
+3 4 V
+3 3 V
+2 3 V
+3 4 V
+3 3 V
+2 3 V
+3 3 V
+3 4 V
+2 3 V
+3 3 V
+3 4 V
+2 3 V
+3 3 V
+3 4 V
+2 3 V
+3 3 V
+3 4 V
+2 3 V
+3 3 V
+3 4 V
+2 3 V
+3 3 V
+2 4 V
+3 3 V
+3 3 V
+2 4 V
+3 3 V
+2 3 V
+3 4 V
+3 3 V
+2 3 V
+3 4 V
+2 3 V
+3 3 V
+3 4 V
+2 3 V
+3 3 V
+2 4 V
+3 3 V
+2 3 V
+3 4 V
+3 3 V
+2 3 V
+3 4 V
+2 3 V
+3 3 V
+2 4 V
+3 3 V
+2 3 V
+3 4 V
+2 3 V
+3 3 V
+2 4 V
+3 3 V
+3 3 V
+2 4 V
+3 3 V
+2 3 V
+3 4 V
+2 3 V
+3 4 V
+2 3 V
+3 3 V
+2 4 V
+3 3 V
+2 3 V
+3 4 V
+2 3 V
+3 3 V
+2 4 V
+2 3 V
+3 4 V
+2 3 V
+3 3 V
+2 4 V
+3 3 V
+2 3 V
+3 4 V
+2 3 V
+3 3 V
+2 4 V
+2 3 V
+3 4 V
+2 3 V
+3 3 V
+2 4 V
+3 3 V
+2 3 V
+2 4 V
+3 3 V
+2 4 V
+3 3 V
+2 3 V
+3 4 V
+2 3 V
+2 3 V
+3 4 V
+2 3 V
+3 4 V
+2 3 V
+2 3 V
+3 4 V
+2 3 V
+2 4 V
+3 3 V
+2 3 V
+3 4 V
+2 3 V
+2 3 V
+3 4 V
+2 3 V
+2 4 V
+3 3 V
+2 3 V
+3 4 V
+2 3 V
+2 4 V
+3 3 V
+2 4 V
+2 3 V
+3 3 V
+2 4 V
+2 3 V
+3 4 V
+2 3 V
+2 3 V
+3 4 V
+2 3 V
+2 4 V
+3 3 V
+2 3 V
+2 4 V
+2 3 V
+3 4 V
+2 3 V
+2 4 V
+3 3 V
+2 3 V
+2 4 V
+3 3 V
+2 4 V
+2 3 V
+2 4 V
+3 3 V
+2 3 V
+2 4 V
+2 3 V
+3 4 V
+2 3 V
+2 4 V
+3 3 V
+2 3 V
+2 4 V
+2 3 V
+3 4 V
+2 3 V
+2 4 V
+2 3 V
+3 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+3 4 V
+2 3 V
+2 4 V
+2 3 V
+3 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+3 4 V
+2 3 V
+2 4 V
+2 3 V
+3 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+3 4 V
+2 3 V
+2 4 V
+2 3 V
+2 3 V
+2 4 V
+3 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+3 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 3 V
+3 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+3 3 V
+2 4 V
+2 3 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+3 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+3 3 V
+2 4 V
+2 3 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+3 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+3 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+1 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+1 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+1 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+1 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+1 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+1 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 4 V
+1 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+1 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+1 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+1 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+1 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+1 3 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+1 4 V
+2 4 V
+2 3 V
+2 4 V
+2 3 V
+1 4 V
+2 3 V
+2 4 V
+2 3 V
+1 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+1 4 V
+2 3 V
+2 4 V
+2 3 V
+1 4 V
+2 3 V
+2 4 V
+2 3 V
+2 4 V
+1 3 V
+2 4 V
+2 3 V
+2 4 V
+1 4 V
+2 3 V
+2 4 V
+2 3 V
+1 4 V
+2 3 V
+2 4 V
+2 3 V
+1 4 V
+2 3 V
+2 4 V
+2 4 V
+1 3 V
+2 4 V
+2 3 V
+2 4 V
+1 3 V
+2 4 V
+2 3 V
+1 4 V
+2 4 V
+2 3 V
+2 4 V
+1 3 V
+2 4 V
+2 3 V
+2 4 V
+1 3 V
+2 4 V
+2 3 V
+1 4 V
+2 4 V
+2 3 V
+2 4 V
+1 3 V
+2 4 V
+2 3 V
+1 4 V
+2 3 V
+2 4 V
+2 4 V
+1 3 V
+2 4 V
+2 3 V
+1 4 V
+2 3 V
+2 4 V
+1 3 V
+2 4 V
+2 3 V
+1 4 V
+2 4 V
+2 3 V
+2 4 V
+1 3 V
+2 4 V
+2 3 V
+1 4 V
+2 4 V
+2 3 V
+1 4 V
+2 3 V
+2 4 V
+1 3 V
+2 4 V
+2 3 V
+1 4 V
+2 4 V
+2 3 V
+1 4 V
+2 3 V
+2 4 V
+1 3 V
+2 4 V
+2 3 V
+1 4 V
+2 4 V
+2 3 V
+1 4 V
+2 3 V
+1 4 V
+2 3 V
+2 4 V
+1 4 V
+2 3 V
+2 4 V
+1 3 V
+2 4 V
+2 3 V
+1 4 V
+2 3 V
+2 4 V
+1 4 V
+2 3 V
+1 4 V
+2 3 V
+2 4 V
+1 3 V
+2 4 V
+2 4 V
+1 3 V
+2 4 V
+1 3 V
+2 4 V
+2 3 V
+1 4 V
+2 4 V
+2 3 V
+1 4 V
+2 3 V
+1 4 V
+2 3 V
+2 4 V
+1 4 V
+2 3 V
+1 4 V
+2 3 V
+2 4 V
+1 3 V
+2 4 V
+1 3 V
+2 4 V
+2 4 V
+1 3 V
+2 4 V
+1 3 V
+2 4 V
+2 3 V
+1 4 V
+2 4 V
+1 3 V
+2 4 V
+2 3 V
+1 4 V
+2 4 V
+1 3 V
+2 4 V
+1 3 V
+2 4 V
+2 3 V
+1 4 V
+2 3 V
+1 4 V
+2 4 V
+1 3 V
+2 4 V
+2 3 V
+1 4 V
+2 4 V
+1 3 V
+2 4 V
+1 3 V
+2 4 V
+2 3 V
+1 4 V
+2 4 V
+1 3 V
+2 4 V
+1 3 V
+2 4 V
+1 3 V
+2 4 V
+2 4 V
+1 3 V
+2 4 V
+1 3 V
+2 4 V
+1 4 V
+2 3 V
+1 4 V
+2 3 V
+1 4 V
+2 3 V
+2 4 V
+1 4 V
+2 3 V
+1 4 V
+2 3 V
+1 4 V
+2 3 V
+1 4 V
+2 4 V
+1 3 V
+2 4 V
+1 3 V
+2 4 V
+1 4 V
+2 3 V
+1 4 V
+2 3 V
+1 4 V
+2 3 V
+2 4 V
+1 4 V
+2 3 V
+1 4 V
+2 3 V
+1 4 V
+2 4 V
+1 3 V
+2 4 V
+1 3 V
+2 4 V
+1 3 V
+2 4 V
+1 4 V
+2 3 V
+1 4 V
+2 3 V
+1 4 V
+2 3 V
+1 4 V
+2 4 V
+1 3 V
+2 4 V
+1 3 V
+2 4 V
+1 4 V
+2 3 V
+1 4 V
+2 3 V
+1 4 V
+2 4 V
+1 3 V
+2 4 V
+1 3 V
+1 4 V
+2 3 V
+1 4 V
+2 4 V
+1 3 V
+2 4 V
+1 3 V
+2 4 V
+1 4 V
+2 3 V
+1 4 V
+2 3 V
+1 4 V
+2 4 V
+1 3 V
+2 4 V
+1 3 V
+2 4 V
+1 3 V
+1 4 V
+2 4 V
+1 3 V
+2 4 V
+1 3 V
+2 4 V
+1 4 V
+2 3 V
+1 4 V
+2 3 V
+1 4 V
+1 4 V
+2 3 V
+1 4 V
+2 3 V
+1 4 V
+2 4 V
+1 3 V
+2 4 V
+1 3 V
+1 4 V
+2 3 V
+1 4 V
+2 4 V
+1 3 V
+2 4 V
+1 4 V
+2 3 V
+1 4 V
+1 3 V
+2 4 V
+1 3 V
+2 4 V
+1 4 V
+2 3 V
+1 4 V
+1 3 V
+2 4 V
+1 4 V
+2 3 V
+1 4 V
+2 3 V
+1 4 V
+1 4 V
+2 3 V
+1 4 V
+2 3 V
+1 4 V
+1 4 V
+2 3 V
+1 4 V
+2 3 V
+1 4 V
+2 4 V
+1 3 V
+1 4 V
+2 3 V
+1 4 V
+2 4 V
+1 3 V
+1 4 V
+2 3 V
+1 4 V
+2 4 V
+1 3 V
+1 4 V
+2 3 V
+1 4 V
+2 4 V
+1 3 V
+1 4 V
+2 3 V
+1 4 V
+2 4 V
+1 3 V
+1 4 V
+2 3 V
+1 4 V
+1 4 V
+2 3 V
+1 4 V
+2 3 V
+1 4 V
+1 4 V
+2 3 V
+1 4 V
+2 3 V
+1 4 V
+1 4 V
+2 3 V
+1 4 V
+1 3 V
+2 4 V
+1 4 V
+2 3 V
+1 4 V
+1 3 V
+2 4 V
+1 4 V
+1 3 V
+2 4 V
+1 3 V
+2 4 V
+1 4 V
+1 3 V
+2 4 V
+1 3 V
+1 4 V
+2 4 V
+1 3 V
+1 4 V
+2 3 V
+1 4 V
+1 4 V
+2 3 V
+1 4 V
+2 3 V
+1 4 V
+1 4 V
+2 3 V
+1 4 V
+1 3 V
+2 4 V
+1 4 V
+1 3 V
+2 4 V
+1 3 V
+1 4 V
+2 4 V
+1 3 V
+1 4 V
+2 4 V
+1 3 V
+1 4 V
+2 3 V
+1 4 V
+1 4 V
+2 3 V
+1 4 V
+1 3 V
+2 4 V
+1 4 V
+1 3 V
+2 4 V
+1 3 V
+1 4 V
+2 4 V
+1 3 V
+1 4 V
+2 3 V
+1 4 V
+1 4 V
+2 3 V
+1 4 V
+1 4 V
+2 3 V
+1 4 V
+1 3 V
+2 4 V
+1 4 V
+1 3 V
+2 4 V
+1 3 V
+1 4 V
+2 4 V
+1 3 V
+1 4 V
+2 3 V
+1 4 V
+1 4 V
+1 3 V
+2 4 V
+1 3 V
+1 4 V
+2 4 V
+1 3 V
+1 4 V
+2 4 V
+1 3 V
+1 4 V
+1 3 V
+2 4 V
+1 4 V
+1 3 V
+2 4 V
+1 3 V
+1 4 V
+2 4 V
+1 3 V
+1 4 V
+1 3 V
+2 4 V
+1 4 V
+1 3 V
+2 4 V
+1 3 V
+1 4 V
+1 4 V
+2 3 V
+1 4 V
+1 4 V
+2 3 V
+1 4 V
+1 3 V
+1 4 V
+2 4 V
+1 3 V
+1 4 V
+2 3 V
+1 4 V
+1 4 V
+1 2 V
+Gpstroke
+1.000 Gpsetlinewidth
+LTb
+2475 1650 M
+14700 0 V
+0 7520 V
+-14700 0 V
+0 -7520 V
+1.000 Gpsetpointsize
+Gpstroke
+grestore
+end
+showpage
+%%%%EOF

@@ -1,0 +1,28 @@
+set terminal epslatex
+#set grid
+#set key box
+set size 1,0.9
+#set logscale x
+#set xrange [0.01:100]
+#set yrange [0:6]
+set ytics 4000
+#set xtics 0.0002
+set key right top
+set ylabel "$P$ $[Pa]$"
+set xlabel "$x$ $[m]$"
+
+set style line 1 lt 1 lw 1
+set style line 2 lt 1 pt 8 ps 1
+set style line 3 lt 1 pt 7 ps 1
+set style line 4 lt 1 pt 2 ps 1
+set style line 5 lt 1 pt 6 ps 1
+set style line 6 lt 2 lw 1
+
+set out "Pression3.eps";plot     "Pression0.txt"   using  2:7   title "$P_{Cell}$ simple"  linestyle 3
+set out "Pression3.eps";replot     "Pression1.txt"   using  2:7   title "$P_{Cell}$ multiple"  linestyle 4
+set out "Pression3.eps";replot     "p_alpha1.txt"   using  ($1*1E-3+4E-5):($2*2.593E4)   title "Th\\'eorie"  linestyle 1 with line
+
+
+set output
+set terminal pop
+

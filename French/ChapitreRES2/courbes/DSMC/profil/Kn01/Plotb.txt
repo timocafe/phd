@@ -1,0 +1,32 @@
+set terminal epslatex
+
+set size 0.6,1
+
+set xrange [0:0.5]
+set yrange [3:15]
+set ytics 2
+
+set label "a)" at graph 0.4, graph 14
+
+#set grid
+set key left bottom
+set ylabel "$U(Y) \\, [m/s]$"
+set xlabel "$Y/H$"
+
+set style line 1 pt 1 lt 1 lw 1 #losange blanc - trait plein
+set style line 2 pt 2 lt 2 lw 1 #rond blanc - trait pointillé
+set style line 3 pt 3 lt 3 lw 1 #croix +
+set style line 4 pt 4 lt 4 lw 1 #croix x
+set style line 5 pt 5 lt 5 lw 1 #carré blanc
+set style line 6 pt 6 lt 6 lw 1 #losange noir
+set style line 7 pt 7 lt 7 lw 1 #rond noir
+
+#set out "profil.eps"; replot "Pre2.txt" using ($3)/9.38E-6:($4)/8.44 title "DSMC $Kn_m = 0.78$" linestyle 4
+#Theory NS
+set out "profilb.eps"; plot "u1exp_HS_ms.dat"  title "$\\sigma_p = 1.204$" linestyle 1 w l
+
+#DSMC
+set out "profilb.eps"; replot "Pression_0.1_1.txt" using ($3/9.38E-6)-0.5:4 title "DSMC $\\alpha = 1$" linestyle 7
+set out "profilb.eps"; replot "Pression_0.91.txt" using ($3/9.38E-6)-0.5:4 title "DSMC $\\alpha = 0.91$" linestyle 2
+
+set terminal pop

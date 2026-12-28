@@ -1,0 +1,695 @@
+%\documentclass[oneside,11 pt]{Classes/CUEDthesisPSnPDF}
+%\usepackage{graphicx}
+%\usepackage{graphics}
+%\usepackage{amsfonts}
+%\usepackage{epstopdf}
+%\usepackage{pifont}
+%\usepackage{color}
+%\usepackage{latexsym}
+%\usepackage{amsmath}
+%\usepackage[frenchb]{babel}
+%\usepackage[applemac]{inputenc}
+%\begin{document}
+\chapter{Modélisation : état de l'art et objectifs}
+\label{chapitretheorie}
+\section{Introduction}
+L'étude théorique des écoulements raréfiés peut s'envisager selon deux points de vue. Le
+premier, \guillemotleft macroscopique\guillemotright \, consiste à  appliquer le principe
+fondamental de la dynamique à un élément matériel, la particule fluide,  pour obtenir les
+équations de Navier-Stokes (\cite{Guyon:1994}). Cette approche ne s'intéresse pas aux
+molécules qui composent cet élément matériel et ignorent  leurs interactions mutuelles.
+L'autre approche au contraire, considère un élément macroscopique composé de molécules,
+objets microscopiques, ayant une position, une vitesse, une énergie, et des interactions
+entre elles.  Cette approche  \guillemotleft microscopique\guillemotright \, est
+modélisée généralement  par l'équation de Boltzmann (\cite{Brun:1986}).
+
+L'approche continue de Navier-Stokes privilégie l'étude du régime hydrodynamique car dans
+ce régime les collisions entre les molécules sont suffisamment  nombreuses, permettant
+d'obtenir un équilibre thermodynamique local ainsi que la continuité des grandeurs
+macroscopiques (vitesse tangentielle du fluide, température) à la paroi. Une telle
+adéquation n'a rien de surprenant si l'on considère les liens structurels tissés entre
+l'approche cinétique basée sur l'équation de Boltzmann et les équations NS à travers la
+démarche de Chapmann-Ensgok. On sait en effet que les équations de conservation de la
+dynamique des fluides se déduisent aussi formellement de l'équation de Boltzmann. On les
+obtient alors sous forme d'équations de transfert exprimant le bilan macroscopique des
+invariants collisionnels microscopiques. Enfin on sait que pour expliciter ces équations
+il faut exprimer les coefficients de transport : viscosité  et conductivité. Dans
+l'approche classique basée sur les principes fondamentaux de la dynamique, on fait appel
+pour cela  à des lois phénoménologiques  dites de fermeture. Mais il est bien connu que
+les coefficients de transport du système NS s'obtiennent aussi en utilisant la solution
+\guillemotleft d'ordre 1\guillemotright \, de l'équation de Boltzmann linéarisée suivant
+le nombre de Knudsen $Kn$. Il est donc clair \emph{a priori}  qu'un tel système
+conviendra pour les situations faiblement raréfiées où $Kn$ reste faible devant 1 et où
+les collisions sont assez nombreuses pour assurer, au moins loin de la paroi, une
+situation locale proche d'un état équilibre thermodynamique.
+
+Quand la raréfaction augmente, le régime hydrodynamique laisse la place au régime de
+glissement. Le nombre de  collisions locales diminue entre les molécules, en même temps
+que diminue l'influence relative des collisions intermoléculaires   par rapport aux
+collisions avec la paroi. Une discontinuité significative  de la vitesse tangentielle du
+fluide et un saut  de température apparaissent à la paroi. L'application des équations de
+Navier-Stokes nécessite alors l'utilisation de conditions limites qui intègrent ce saut
+de température et ce glissement de vitesse.
+
+Lorsque raréfaction  devient encore plus importante un régime transitionnel se déve-loppe
+où l'utilisation des nouvelles conditions limites n'est plus suffisante pour rendre
+l'approche continue pertinente.  Le recours à la  théorie cinétique (où à une approche
+équivalente) devient nécessaire car la validité de ces approches  est pratiquement
+indépen-dante  de la raréfaction.
+
+Dans ce chapitre, nous ne donnerons que les éléments essentiels des différentes théories.
+Nous insisterons surtout sur les aspects qui permettent l'exploitation et
+l'interprétation de nos résultats expérimentaux, notamment les conditions limites de paroi.
+
+\section{Régime hydrodynamique et régime de glissement}
+C'est en régime hydrodynamique et en régime de glissement que les microécou-lements
+gazeux ont été le plus étudiés. Cela s'explique sans doute par l'existence dans
+ce régime d'équations analytiques (dérivées du système NS) et aussi par des débits plus
+facilement mesurables puisque plus élevés que pour des régimes plus raréfiés.
+Néanmoins, nous verrons que les mesures y sont assez rares, surtout en microtube où la
+section plus faible que dans les microcanaux (à Knudsen équivalent) réduit la valeur du débit.
+Dans ce paragraphe, nous donnons une description sommaire de la modélisation continue
+existante, en insistant sur les conditions de paroi (premier ordre ou deuxième ordre) qui
+sont associées à cette modélisation en régime de glissement. Pour autant, on ne perdra
+pas de vue que le recours à la modélisation cinétique (ou DSMC) reste toujours possible
+dans ce régime.
+
+\subsection{Modélisation analytique approchée}
+Nous allons présenter ici les équations bidimensionelles relatives à des microcanaux de
+grande largeur. Nous préciserons éventuellement ensuite  comment ces équations sont
+modifiées en microtube.
+
+Nous prenons en compte les particularités géométriques de l'écoulement ($\epsilon = H/L
+\ll  1$ qui permet de négliger les effets d'entrée et de sortie), ainsi que ses
+particularités physiques : ici les variations des grandeurs macroscopiques (pression,
+vitesse longitudinale et masse volumique) sont du même ordre  de grandeur que ces
+grandeurs elles-mêmes et le nombre de Mach est petit devant un. Nous obtiendrons  ainsi
+un système simplifié  dont l'expression finale dépendra étroitement des conditions limites de paroi.
+
+\subsubsection{Conditions limites à la paroi}
+
+Pour un écoulement gazeux isotherme la condition limite de glissement du second ordre
+\guillemotleft suivant le nombre de Knudsen\guillemotright \, est donnée par
+\cite{Cercignani:1964} sous la forme générale :
+\begin{eqnarray}
+  u_s = \pm \sigma_p \frac{\lambda}{k_{\lambda}}  \left ( \frac{\partial u}{\partial n}
+  \right)_w - \sigma_{2p} \frac{\lambda^2}{k^2_{\lambda}}   ( \Delta u )_w
+  \label{corecTHE0}
+\end{eqnarray}
+où $ \frac{\partial u}{\partial n}$ est la dérivée dans la direction normale à la paroie
+et $\Delta$ est l'opérateur laplacien. Dans cette expression générale $\sigma_p$ et
+$\sigma_{2p}$ sont les coefficients de glissement du premier et du second ordre que nous
+commenterons plus loin. Par ailleurs on note dans la formule (\ref{corecTHE0}) la
+présence du libre parcours moyen $\lambda$ dont une expression générale s'écrit sous la forme :
+\begin{eqnarray}
+  \lambda = k_{\lambda} \frac{\mu}{P} \sqrt{2 { \cal R} T},
+\end{eqnarray}
+où $P, T$ et $\cal R$ sont respectivement la pression, la température et la constante
+spécifique du gaz. L'expression exacte de $\lambda$ dépend évidemment du modèle de
+potentiel qui décrit l'interaction moléculaire, par l'intermédiaire du coefficient
+$k_{\lambda}$ et de la viscosité $\mu$ : $\mu = \mu_{ref} (T/T_{ref})^\omega$ où la
+température de référence $T_{ref} = 275.15\, ^\circ K$,
+$\omega$ est l'indice de viscosité. Dans les modèles d'interactions les plus courant
+$k_\lambda$ est un coefficient constant sans dimension. Les modèles aux quels on se
+réfère  dans ce mémoire sont :
+\begin{itemize}
+  \item D'abord,  le modèle des sphères rigides (modèle HS) \emph{stricto sensu}
+    (\cite{Brun:1986}) où $k_\lambda = \frac{8}{5 \sqrt{\pi}}$ et $\omega = \frac{1}{2}$.
+  \item En suite, le modèle proposé par \cite{Chapman:1970} qui est très proche du modèle
+    des sphères rigides et pour lequel on adopte $k_\lambda = \frac{\sqrt{\pi}}{2}$ et
+    $\omega = \frac{1}{2}$.
+  \item Et enfin, le modèle des sphères rigides variables (VHS) \cite{Bird:1994} qui
+    parait plus réaliste.
+    Dans ce dernier modèle $k_{\lambda} = \frac{(7-2\omega)(5-2\omega)}{15\sqrt{\pi}}$
+    dépend du gaz à travers l'indice de viscosité $\omega$ qui pour ce modèle varie selon
+    la nature du gaz.
+    L'ensemble de ces paramètres sont présentés dans la  table \ref{The03}.
+\end{itemize}
+
+Il faut enfin ajouter deux remarques sur l'utilisation de la relation (\ref{corecTHE0}) :
+\begin{enumerate}
+  \item En toute rigueur cette expression est proposée par \cite{Cercignani:1964} pour un
+    écoulement de type Poiseuille où la vitesse ne dépend pas de la cordonnée $x$ qui
+    décrit la direction de l'écoulement. Nous admettrons  néanmoins cette forme de
+    relation pour développer nôtre modèle théorique, car elle est très largement
+    utilisée. Nous rediscuterons ensuite l'expression des coefficients $\sigma$ et leur
+    dépendance en fonction de certains paramètres.
+  \item On peut \emph{a priori} se poser la question de la pertinence d'une relation
+    (\ref{corecTHE0}) du second ordre suivant $\lambda$ (ou $Kn$), lorsqu'elle est
+    associée, comme c'est le cas dans ce mémoire, avec un système d'équation du premier
+    ordre (NS). A cet égard des arguments ont été donné par \cite{Cercignani:1964}
+    tendant à montrer que dans les systèmes d'écoulements symétriques les termes du
+    second ordre proviennent essentiellement des conditions de paroi.  Ainsi si l'on
+    utilise loin de la paroi une modélisation du second ordre (\emph{i.e.} les équations
+    de Burnett à la place de celles de NS), les termes du second ordre provenant de ce
+    traitement se révèlent négligeables devant ceux de la relation (\ref{corecTHE0}).
+\end{enumerate}
+Voyons maintenant  les différentes formes particulières de (\ref{corecTHE0}).
+
+\begin{table}[t]
+  \begin{center}
+    \begin{tabular}{lcccc}
+      \hline
+      \hline
+      Paramètres                  & $Xe$ & $Ar$& $He$ & $N_2$  \\
+      \hline
+      Viscosité ($\mu_{ref}$) [$N s/m^2$]   $\times 10^{-5}$ & 2.107 & $2.117$ & $1.865$
+      & $1.656$  \\
+      Index de viscosité ($\omega$)           &  0.85 &$0.81$   & $0.66$   & $0.74$  \\
+      Constante  spécifique (${\cal R}$) [$J/kg\, K$]  &  63.&$208.$   & $2077.$ & $297.$  \\
+      $k_{\lambda}$                 &  0.658 &$0.684$ & $0.786$ & $0.731$  \\
+      Masse moléculaire[$g \, mol^{-1}$]              & 131.29 & 39.95 & 4.00 & 28.00 \\
+      \hline
+      \hline
+    \end{tabular}
+    \caption{Paramètres des gaz utilisés dans nos expériences et simulations}
+    \label{The03}
+  \end{center}
+\end{table}
+
+Dans le microtube cylindrique (\cite{Graour:2006}) le laplacien se réduit  à sa partie
+radiale du fait de la symétrie du système. La formule (\ref{corecTHE0}) devient :
+\begin{eqnarray}
+  u_{s_{tu}} = \pm  \frac{\sigma_p}{k_{\lambda}} Kn \left ( \frac{\partial u}{\partial
+  \tilde  r} \right)_w -  \frac{\sigma_{2p}}{k^2_{\lambda}} Kn^2 \left( \frac{1}{\tilde
+    r} \left ( \frac{\partial }{ \partial \tilde r} \tilde  r  \frac{\partial u}{\partial
+  \tilde  r} \right) \right)_w,
+  \label{The00}
+\end{eqnarray}
+où $\tilde r$   est la coordonnée radiale adimensionnée par le rayon $R$ et où le nombre
+de Knudsen local $Kn = \lambda(x)/R$.
+Dans le microcanal de section rectangulaire ($H \ll w$) cette formule devient simplement :
+\begin{eqnarray}
+  u_{s_{ca}} = \pm \frac{\sigma_p}{k_{\lambda}} Kn \left ( \frac{\partial u}{\partial
+  \tilde y} \right)_w -  \frac{\sigma_{2p}}{k^2_{\lambda}} Kn^2 \left ( \frac{\partial^2
+  u }{ \partial \tilde  y^2}  \right)_w.
+  \label{The01}
+\end{eqnarray}
+où $\tilde y$ est la coordonnée dans la direction normale à la paroi, adimensionnée par
+la hauteur $H$ du canal et où le nombre de Knudsen local $Kn = \lambda(x)/H$. C'est cette
+dernière équation qui sera utilisée pour le système d'équations en microcanal dans le
+paragraphe suivant. Dans ce prochain paragraphe, nous développerons le système
+d'équations qui décrit l'écoulement dans un canal plan. Comme nous l'avons indiqué au
+début de ce paragraphe, nous préciserons éventuellement ensuite  les variantes à
+introduire en symétrie cylindrique.
+
+Il faut maintenant commenter les propriétés des coefficients de glissement $\sigma_p$ et
+$\sigma_{2p}$ introduis dans la relation (\ref{corecTHE0}). D'une manière générale ces
+coefficients dépendent du modèle d'interaction entre les molécules. Mais, nous verrons
+lors de la discussion des résultats de quelle façon cette dépendance peut être précisée.
+
+Historiquement le coefficient du premier ordre $\sigma_p$ a été calculé pour la première
+fois en fonction du coefficient d'accommodation $\alpha$  de la composante tangentielle
+de la quantité de mouvement par Maxwell (\cite{Maxwell:1878}) qui obtient :
+\begin{eqnarray}
+  \label{The011}
+  \sigma_p = \frac{\sqrt{\pi}}{2} \frac{2 - \alpha_M}{\alpha_M}.
+\end{eqnarray}
+Maxwell établit cette relation à partir d'un bilan de force. Dans ce bilan il admet le
+caractère Newtonien du fluide jusqu'à la paroi et néglige ainsi l'influence de la couche
+de Knudsen sur le coefficient de glissement. Dans le cas de l'accommodation totale la
+formule (\ref{The011}) conduit à une valeur de 0.886 pour $\sigma_p$ alors que,  en
+prenant en compte l'influence de la couche de Knudsen à l'aide d'un modèle BGK,
+\cite{Albertoni:1963} puis \cite{Kogan:1969} ont trouvé respectivement dans ces  mêmes
+conditions d'accommodation, $\sigma_p = 1.016$ et $\sigma_p = 1.012$.
+
+Pour tenir  compte de cette influence et pour l'intégrer dans une expression plus
+générale de $\sigma_p$, traduisant une réflexion non complètement diffuse,
+\cite{Loyalka:1975a} a proposé :
+\begin{eqnarray}
+  \sigma_p = \frac{\sqrt{\pi}}{2} \frac{2 - \alpha_L}{\alpha_L} \left( \sigma_p(1) -
+  0.1211(1 - \alpha_L) \right),
+  \label{The0111}
+\end{eqnarray}
+dans cette formule $\sigma_p(1)$ représente la valeur 1.016 trouvé par
+\cite{Albertoni:1963}. Cette expression a été obtenue par l'auteur sur la base d'une
+compilation de ses résultats numériques et de leur comparaison avec l'expression
+(\ref{The0111}) semi-empirequement. Dans ce travail, nous nous référerons surtout à
+l'expression (\ref{The011}) pour des raisons historiques et à (\ref{The0111}) pour des
+raisons physiques même si bien d'autres auteurs ont modélisé l'influence de la couche de
+Knudsen (\cite{Welander:1954}).
+
+La signification du coefficient $\sigma_{2p}$ est moins claire. Il semble \emph{a priori}
+que $\sigma_{2p}$ soit lié à $\sigma_p$ (\cite{Cercignani:1990}, \cite{Colin:2004b}. Mais
+  sa signification physique n'en demeure pas moins une question ouverte.
+  %mettre lengrand après colin
+  Des valeurs numériques de ce coefficient ont été calculées notamment par
+  \cite{Albertoni:1963} sur la base du modèle BGK. Comme on l'a évoqué précédemment, ce
+  calcul ne prend pas en compte l'existence d'un gradient de vitesse dans le sens de
+  l'écoulement et par ailleurs il concerne \emph{a priori} un écoulement plan. Néanmoins
+  la valeur qu'il donne ($\sigma_{2p} = 0.7667$) constitue une première estimation. Cette
+  valeur n'est pas très éloignée de celle que donne une étude plus phénoménologique
+  conduite par \cite{Deissler:1964} (où $\sigma_{2p} = 9\pi / 32$). On trouve ces valeurs
+  dans la table \ref{The02}.
+
+  \begin{table}[t]
+    \centering
+    \begin{tabular}{ l c c }
+      \hline
+      \hline
+      & $\sigma_p$ & $\sigma_{2p}$ \\
+      \hline
+      \cite{Albertoni:1963}     & 1.016         &  -  \\
+      \cite{Kogan:1969}      & 1.012         &  -  \\
+      \cite{Cercignani:1964}    & 1.016         & 0.7667  \\
+      \cite{Deissler:1964}      &  -         &$ 9 \pi /32$\\
+      \hline
+      \hline
+    \end{tabular}
+    \caption{Valeurs théoriques des coefficients de glissement du premier et du second
+    ordre. \label{The02}}
+  \end{table}
+
+  En régime de glissement, nous nous proposons de pallier les insuffisances de la
+  modélisation, plus précisément au niveau de ce coefficient $\sigma_{2p}$ du second
+  ordre. A partir des mesures de débits réalisées pour divers différentiels de pression,
+  pour différents gaz et pour différentes courbures de la paroi, nous nous efforcerons de
+  préciser la structure de $\sigma_{2p}$ ainsi que sa dépendance à l'égard de ces
+  différents facteurs. Comme on l'a déjà évoqué, l'autre objectif de ce travail, en
+  régime de glissement,  sera de préciser les domaines de validité respectifs des
+  approches continues  de premier et de second ordre. On verra que ces domaines seront
+  essentiellement définis par les valeurs du nombre de Knudsen moyen de l'écoulement.
+
+  Enfin pour terminer ce tour d'horizon sur les conditions de glissement, il faut
+  signaler que de nombreux auteurs (\cite{Barber:2005}, \cite{Beskok:2002},
+    \cite{Bird:1994}, \cite{Chapman:1970}, \cite{Hadjiconstantinou:2003}, \cite{Lang:1984}
+  et \cite{Sharipov:1998})  définissent des coefficients réduits $A_1$ et $A_2$ :
+  \begin{eqnarray}
+    A_1 = \sigma_p / k_\lambda,  \qquad A_2 =  \sigma_{2p} / k^2_\lambda.
+  \end{eqnarray}
+  Certains ont rassemblé ou calculé des coefficients sous cette forme. On constate des
+  différences sensibles entre les résultats  prévus par les différentes approches
+  théoriques surtout en ce qui concerne $A_2$ (coefficient du second ordre) dont on a
+  déjà vu qu'il était le plus mal connu.
+  %Si nous considérons un écoulement gazeux obtenu par un gradient de pression dans des
+  % conditions isothermes,  la vitesse de l'écoulement  ne dépend que de la direction
+  % normale à la paroi. Les conditions limites de glissement du second ordre à la paroi
+  % (indice $w$) s'exprime dans un microtube (\cite{Graour:2006}) par :
+  %\begin{eqnarray}
+  %u_{s_{tu}} = \pm \sigma_p \frac{\lambda}{k_{\lambda}}  \left ( \frac{\partial
+  % u}{\partial r} \right)_w - \sigma_{2p} \frac{\lambda^2}{k^2_{\lambda}} \left(
+  % \frac{1}{r} \left ( \frac{\partial }{ \partial r} r  \frac{\partial u}{\partial r}
+  % \right) \right)_w,
+  %\label{The00}
+  %\end{eqnarray}
+  %et par analogie, dans un microcanal (\cite{Ewart:2006}):
+  %\begin{eqnarray}
+  %u_{s_{ca}} = \pm \sigma_p \frac{\lambda}{k_{\lambda}}  \left ( \frac{\partial
+  % u}{\partial y} \right)_w - \sigma_{2p} \frac{\lambda^2}{k^2_{\lambda}}  \left (
+  % \frac{\partial^2 u }{ \partial y^2}  \right)_w.
+  %\label{The01}
+  %\end{eqnarray}
+  %Où $\sigma_p$ et $\sigma_{2p}$ sont les coefficients de glissement du premier et du
+  % second ordre. Ils dépendent de la loi de réflexion utilisée à la paroi.
+  % Historiquement, la première définition du coefficient de glissement $\sigma^M_p$  est
+  % celle de \cite{Maxwell:1878}:
+  %\begin{eqnarray}
+  %\sigma^M_p = \frac{\sqrt{\pi}}{2} \frac{2 - \alpha}{\alpha},
+  %\label{The011}
+  %\end{eqnarray}
+  %où $\alpha$ est le coefficient d'accommodation. Il représente le type de réflexion à
+  % la paroi. Si $\alpha = 0$ les réflexions sont totalement spéculaires, à l'inverse
+  % pour $\alpha = 1$ les réflexions sont totalement diffuses. \cite{Cercignani:1990} a
+  % montré que le formalisme du \guillemotleft scaterring kernel\guillemotright  amène à
+  % considérer $\alpha$ comme un coefficient d'accommodation  valable pour l'ensemble des
+  % paramètres cinétiques des particules. Néanmoins, pour ce travail de thèse, le sens
+  % physique de $\alpha$ sera celui de la définition de Maxwell.
+
+  %Dans le cas d'une accommodation totale, la valeur théorique du coefficient
+  % $\sigma^M_p$ est égal à 0.886.
+  %Cette estimation ne prend pas en compte la couche de Knudsen \footnote{L'influence de
+  % la couche de Knudsen est de l'ordre de quelques libres parcours moyens au niveau de
+  % la paroi. Elle est caractérisée par une forte influence des interactions gaz/paroi
+  % par rapport aux interactions gaz/gaz.}. L'influence de cette couche sur  $\sigma_p$ a
+  % été calculé par \cite{Albertoni:1963}
+  %($\sigma_p = 1.016$) ou par \cite{Kogan:1969} ($\sigma_p =1.012$) en utilisant les
+  % équations cinétiques avec le modèle BGK et une accommodation totalement diffuse.
+  % Pour prendre en compte cette influence, \cite{Loyalka:1975a} propose une écriture différente
+  %du coefficient de glissement $\sigma^L_p$ :
+  %\begin{eqnarray}
+  %\sigma^L_p = \frac{\sqrt{\pi}}{2} \frac{2 - \alpha}{\alpha} (\sigma_p(1) - 0.1211(1 - \alpha)),
+  %\label{The0111}
+  %\end{eqnarray}
+  %où $\sigma_p(1) = 1.016$ est la valeur théorique  pour $\alpha = 1$   calculée par
+  % \cite{Albertoni:1963}.
+
+  %La signification du second ordre $\sigma_{2p}$ est plus complexe, à priori, il semble
+  % que  $\sigma_2p$ dépende de $\sigma_p$  \cite{Colin:2004b}  néanmoins la
+  % signification de son sens physique reste ouverte. Des valeurs théoriques de  ce
+  % coefficient ont été calculé par \cite{Cercignani:1964}. Il trouve une  valeur du
+  % coefficient de glissement du second ordre égal à $0.7667$  en utilisant  le modèle
+  % BGK dans le cas d'un écoulement simple de Poiseuille avec un gradient de vitesse dans
+  % le sens de l'écoulement nul. Cependant, ce n'est pas notre configuration physique.
+  % Une autre étude théorique  \cite{Deissler:1964} trouve quand à lui une valeur égal à
+  % $ 9 \pi /32$ proche de celle de \cite{Cercignani:1964}. L'ensembles des valeurs
+  % théoriques de ces coefficients sont présentés dans la table
+  %\ref{The02}.
+
+  %Les autres variables des équations (\ref{The00}) et (\ref{The01}) sont le libre
+  % parcours moyen $\lambda$ et  le coefficient $k_{\lambda}$.
+  %Le libre parcours moyen est défini par la relation :
+  %\begin{eqnarray}
+  %\lambda = k_{\lambda} \frac{\mu}{P} \sqrt{2 { \cal R} T},
+  %\end{eqnarray}
+  %$P$, $T$ et $\cal R$ sont la pression, la température et la constante spécifique du
+  % gaz. Le coefficient $k_{\lambda}$ dépend du modèle d'interaction. Dans ce travail de
+  % thèse, nous utiliserons deux modèles d'interactions. Le modèle hard-sphere (HS)
+  % \cite{Chapman:1970}, où $k_{\lambda} = \sqrt{\pi}/2$, il s'agit du modèle le plus
+  % souvent utilisé, il est indépendant du gaz. Et le modèle variable hard sphere (VHS),
+  % où $k_{\lambda} = \frac{(7-2\omega)(5-2\omega)}{15\sqrt{\pi}}$ dépend du gaz à
+  % travers l'indice de viscosité $\omega$. La viscosité est défini par $\mu = \mu_{ref}
+  % (T/T_{ref})^\omega$ où la température de référence $T_{ref} = 300\, ^\circ K$ .
+  % L'ensemble de ces paramètres sont présentés dans la  table. \ref{The03}.
+
+
+  %Introduisons deux coefficients $A_1$ et $ A_2$ sous la forme :
+  %\begin{eqnarray}
+  % A_1 = \frac{\sigma_p}{k_\lambda},  \hspace{1cm} A_2 = \frac{\sigma_{2p}}{k^2_\lambda},
+  %\end{eqnarray}
+  %De leur définition même, les coefficients $A_1$ et $A_2$ dépendent du modèle
+  % d'interaction (HS ou VHS). Des valeurs théoriques,
+  %des coefficients $A_1$ et $A_2$ sont disponibles dans la littérature
+  % (\cite{Barber:2005}, \cite{Beskok:2002}, \cite{Bird:1994},
+  %\cite{Chapman:1970}, \cite{Hadjiconstantinou:2003}, \cite{Lang:1984} et
+  % \cite{Sharipov:1998}) néanmoins ces  calculs font
+  %apparaître des différences qui laissent la question ouverte sur les valeurs de ces coefficients.
+
+  % L'introduction de ces coefficients  dans  les équations  (\ref{The00}) et
+  % (\ref{The01}) donne pour  le microtube,
+  %\begin{eqnarray}
+  %u_{s_{tu}} = \pm A_1 \lambda  \left ( \frac{\partial u}{\partial r} \right)_w - A_2
+  % \lambda^2 \left( \frac{1}{r} \left ( \frac{\partial }{ \partial r} r  \frac{\partial
+  % u}{\partial r} \right) \right)_w,
+  % \label{The04}
+  %\end{eqnarray}
+  %et dans le microcanal
+  %\begin{eqnarray}
+  %u_{s_{ca}} = \pm A_1 \lambda  \left ( \frac{\partial u}{\partial y} \right)_w - A_2
+  % \lambda^2  \left ( \frac{\partial^2 u }{ \partial y^2}  \right)_w.
+  % \label{The044}
+  %\end{eqnarray}
+  %D'après \cite{Cercignani:1964} l'opérateur laplacien de l'équations (\ref{The04})
+  % contient des termes provenant de la courbure du microtube. Dans cette équation, à
+  % cause de la symétrie,  l'opérateur est réduit à sa partie radiale. De plus,
+  % \cite{Cercignani:1964} à aussi montrer  que l'effet de la couche de Knudsen sur le
+  % profil de vitesse modifie la valeur du coefficient $A_2$. C'est pourquoi d'après nos
+  % résultats expérimentaux, nous essayerons d'évaluer l'influence de la courbure sur le
+  % coefficient expérimental $A_2$. Dans le cas du microcanal l'opérateur laplacien est
+  % présent néanmoins faire une analogie %avec la courbure semble difficile à justifier
+  % en raison de la géométrie.
+
+  \subsubsection{\'Equations de l'écoulement}
+
+  Compte tenu des hypothèses rappelées au début du paragraphe, l'équation de quantité de
+  mouvement (équation de Stokes) conduit à une forme analytique de  la vitesse de
+  l'écoulement dans le microcanal. Moyennant  l'équation  (\ref{The01})
+  (\cite{Graour:2006}) le profil de vitesse s'écrit :
+  \begin{eqnarray}
+    v(y)=-\frac{H^2}{8\mu}\frac{dP}{dx}\left(1-4
+    \left(\frac{y}{H}\right)^2+4A_1Kn(x)+8A_2Kn^2(x)\right),
+    \label{The0444}
+  \end{eqnarray}
+  où $u$ est la composante longitudinale de la vitesse (la composante normale $v$ est
+  d'ordre $\epsilon$) et où  $Kn(x) = \frac{k_\lambda \mu}{P(x) H} \sqrt{2 {\cal R} T}$.
+
+  En intégrant le flux de masse  sur une section de largeur unité du microcanal, à l'aide
+  de l'équation (\ref{The0444}) et de la loi des gaz parfaits sous la forme $\rho = P
+  /{\cal R} T$, nous obtenons une expression locale du débit massique dépendant du
+  gradient de pression
+  \begin{eqnarray}
+    Q_{ca}=-\frac{H^3P}{12\mu{\cal R}T}\frac{dP}{dx}\left(1+ 6A_1Kn(x)+12A_2Kn^2(x)\right).
+    \label{J}
+  \end{eqnarray}
+  L'intégration  entre 0 et $L$ du débit massique donné par l'équation (\ref{J}), compte
+  tenu de  sa conservation dans la direction de l'écoulement, permet d'obtenir une
+  expression qui ne dépend plus que de la  pression d'entrée, de la pression de sortie et
+  de la température :
+  \begin{eqnarray}\label{JL}
+    &&Q_{ca}=\frac{H^3P_{out}^2}{24\mu{\cal R}TL}{\cal F}({\cal P},Kn_{out}),
+    \nonumber\\
+    && {\cal F}({\cal P}, Kn_{out})={\cal P}^2-1+12A_1Kn_{out}({\cal P}-1)+24A_2Kn_{out}^2\ln {\cal
+    P},
+  \end{eqnarray}
+  où ${\cal P} = P_{in}/P_{out}$ est le rapport de pression entre l'entrée et la sortie
+  du microcanal, $Kn_{out}$ est le nombre de Knudsen calculé pour la pression aval.
+
+  Selon \cite{Sharipov:1999a}, l'influence des parois latérales sur le débit massique
+  peut être prise en compte par un facteur multiplicatif $1 - 0.63H/w$. Or, dans nos
+  expériences $H/w = 0.019$, ce facteur correctif est donc égal à 0.99;  c'est pourquoi
+  nous avons négligé  l'influence des parois latérales.
+
+  En intégrant  l'équation (\ref{J}) de 0 à $x$, nous obtenons une expression implicite
+  de la pression dans le canal. En utilisant un développement limité, on explicite cette
+  relation implicite par la formule approchée :
+  %\begin{eqnarray}\label{pJ}
+  %\left(P(x)+6A_1\frac{k_{\lambda}}{H}\mu  \sqrt{2{\cal R}T}\right)^2-
+  % \left(P_{in}+6A_1\frac{k_{\lambda}}{H}\mu  \sqrt{2{\cal R}T}\right)^2 \\ \nonumber
+  %+  24 A_2\left(\frac{k_{\lambda}}{H}\mu \sqrt{2{\cal
+  % R}T}\right)^2\ln\frac{P_{in}}{P(x)}=-  \frac{24\mu{\cal R}T}{H^3}Qx.
+  %\end{eqnarray}
+  %Le débit massique apparaît dans le terme de droite de l'équation (\ref{pJ}), il dépend
+  % de la pression du réservoir aval et du ratio de pression $\cal P$ (\ref{J}).
+  %De plus comme $P(x) < P_{in}$, nous pouvons développer cette expression le logarithme
+  % népérien en série de Taylor  comme dans (\cite{Graour:2006}). Si nous tronquons cette
+  % série pour ne garder que les termes du premier ordre, nous obtenons une expression de
+  % la distribution de pression le long du canal :
+  \begin{eqnarray}
+    \label{p}
+    \lefteqn{\frac{P(x)}{P_{out}}  =  } \\  \nonumber
+    &&\sqrt{ \left({\cal P}  +
+      6A_1Kn_{out}\right)^2+\left(6A_1Kn_{out}+12A_2Kn_{out}^2\frac{1}{\cal P}\right)^2+
+    Kn_{out}^2(24A_2-36A_1^2)-{\cal F}\frac{x}{L}} \\ \nonumber
+    &&-  \left(6A_1Kn_{out}+12A_2Kn_{out}^2\frac{1}{\cal P}\right).
+  \end{eqnarray}
+  Enfin, en combinant les équations (\ref{The0444}) et (\ref{p}), nous obtenons le profil
+  de vitesse le long du microcanal :
+  \begin{eqnarray}
+    \label{The04444}
+    \lefteqn{u(y)=\frac{H^2}{8\mu} \times }\\ \nonumber
+    &&\frac{{\cal F}/L \left(1-4
+    \left(\frac{y}{H}\right)^2+4A_1Kn(x)+8A_2Kn^2(x)\right)P_{out}}{2\sqrt{ \left({\cal
+        P}  +  6A_1Kn_{out}\right)^2+\left(6A_1Kn_{out}+12A_2Kn_{out}^2\frac{1}{\cal
+    P}\right)^2+ Kn_{out}^2(24A_2-36A_1^2)-{\cal F}\frac{x}{L} }}.  \\ \nonumber
+  \end{eqnarray}
+
+  \subsection{Expressions du débit massique}
+
+  La relation (\ref{JL}) représente,  sous la forme dimensionnelle, le débit par unité de
+  largeur exprimé à l'aide du nombre de Knudsen de sortie. Le débit massique dimensionnel
+  correspondant pour une largeur $w$ s'écrit en fonction du nombre de Knudsen moyen :
+  \begin{eqnarray}
+    \dot{M}_{ca} = \frac{H^3 w \Delta P P_m}{12 \mu {\cal R} T L} \left( 1 + 6 A_1 Kn_m+
+    12 A_2 \frac{P_m}{\Delta P} ln {\cal P} Kn^2_m \right),
+    \label{The06}
+  \end{eqnarray}
+  où $\Delta P = P_{in} - P_{out}$, $Kn_m$ est le nombre de Knudsen moyen calculé avec la
+  pression moyenne $P_m = 0.5(P_{in} + P_{out})$.
+
+  Dans des conditions analogues, le débit massique dans un microtube de diamètre $D$ et
+  de longeur $L$ obtenu avec les équations de Navier-Stockes et les conditions limites du
+  second ordre présentées dans l'équation (\ref{The00}) est (\cite{Ewart:2006}) :
+  \begin{eqnarray}
+    \dot{M}_{tu} = \frac{\pi D^4 \Delta P P_m}{128 \mu {\cal R} T L} \left( 1 + 8 A_1
+    Kn_m+ 32 A_2 \frac{P_m}{\Delta P} ln {\cal P} Kn^2_m \right).
+    \label{The05}
+  \end{eqnarray}
+  Les deux équations  (\ref{The06}) et (\ref{The05})  peuvent être écrites sous une forme
+  adimmensionée $S_{ca}$ pour le microcanal,
+  \begin{eqnarray}
+    S_{ca} = \dot{M}_{ca} \left/ \frac{H^3 w \Delta P P_m}{12 \mu {\cal R} T L}= 1 + 6
+    A_1 Kn_m+ 12 A_2 \frac{P_m}{\Delta P} ln {\cal P} Kn^2_m,
+    \label{The07}
+    \right.
+  \end{eqnarray}
+  et $S_{tu}$ pour le microtube,
+  \begin{eqnarray}
+    S_{tu} = \dot{M}_{tu} \left/ \frac{\pi D^4 \Delta P P_m}{128 \mu {\cal R} T L}  =  1
+    + 8 A_1 Kn_m+ 32 A_2 \frac{P_m}{\Delta P} ln {\cal P} Kn^2_m
+    \label{The08}
+    \right.
+  \end{eqnarray}
+  sous une forme générale condensée :
+  \begin{eqnarray}
+    S = 1 + A^{theor} Kn_m + B^{theor} Kn^2_m,
+    \label{The09}
+  \end{eqnarray}
+  où suivant les géométries $A^{theor} = 8 A_1 \textrm{ ou } 6 A_1$ et $B^{theor} =  32
+  A_2 \frac{P_m}{\Delta P} ln {\cal P} \textrm{ ou }  12 A_2 \frac{P_m}{\Delta P} ln {\cal P} $.
+  Les expression analytiques du débit massique (\ref{The05} - \ref{The09}), nous
+  permettrons  de comparer les modèles théoriques existants et les résultats des mesures
+  en régime de glissement, de déterminer les coefficients de glissement expérimentaux et
+  de faire évoluer la modélisation du premier et du second ordre.
+  %délimiter la limite de validation des équations continues  pour les régimes raréfiés.
+
+  \section{Régime transitionnel}
+  Le régime transitionnel est le domaine le plus compliqué pour la modélisation car il
+  nécessite la résolution de l'équation de Boltzmann.
+  Un large revue des résultats principaux est disponible dans \cite{Sharipov:1998}. Nous
+  présenterons ici quelques idées de base ainsi que les résultats nécessaires à l'analyse
+  de nos résultats expérimentaux. Les premières analyses théoriques faite par
+  \cite{Cercignani:1963} portent sur la modélisation  d'un écoulement entre deux plaques
+  infinies pour un large intervalle de nombre de Knudsen. Ces auteurs ont obtenus une
+  expression  du débit massique à partir  de l'équation cinétique BGK pour une
+  accommodation totale à la paroi. Par ailleurs en microtube \cite{Cercignani:1966} puis
+  \cite{Cercignani:1967} ont résolu cette équation en utilisant respectivement une
+  méthode numérique directe et  une  méthode variationelle.  Le modèle BGK a été
+  abondamment utilisé ensuite dans les années 70, notamment par Loyalka et ses
+  collaborateurs. Ainsi, les écoulements entre deux plaques parallèles ont été traités
+  par \cite{Loyalka:1975b} pour une accommodation non totalement diffuse. Un peu plus
+  tard \cite{Loyalka:1976} ont résolu numériquement le modèle BGK pour un conduit
+  rectangulaire. Enfin le modèle BGK a été appliqué à nouveau aux écoulements en
+  microtubes par \cite{Porodnov:1978} puis par \cite{Lo:1982} pour une réflexion diffuse
+  à la paroi et par \cite{Porodnov:1978},  \cite{Porodnov:1979} et \cite{Lo:1984} pour
+  une réflexion spéculaire-diffuse.
+
+  Les traitements cinétiques utilisant différentes équations modèles ont été repris et
+  développés ensuite par Sharipov en microcanal pour une accommodation totale aux parois
+  :  ainsi on peut citer \cite{Sharipov:1999b} pour le modèle BGK et
+  \cite{Sharipov:1999a} pour le S-modèle (construit avec un nombre Prandtl plus réaliste
+  que BGK). En microtube ce type d'étude basée sur des équations  modèles cinétiques
+  avait été également repris auparavant par \cite{Sharipov:1996} puis prolongé récemment
+  (pour des tubes de rayon variable) par  \cite{Sharipov:2005}. On notera à propos de ces
+  différents  modèles (BGK, S-model) que, selon la revue de \cite{Sharipov:1998}  évoquée
+  précédemment,  la différence de leurs résultats respectifs n'excèdent pas $1 \%$ en
+  microcanal et $2 \%$ en microtube, du moins en écoulements isothermes.
+
+  L'autre approche cinétique usuelle (basée sur la linéarisation de l'équation de
+  Boltzmann (EBL)), a été développée dans les années 90 par  \cite{Aoki:1989} et
+  \cite{Hickey:1990} pour des plaques parallèles en supposant l'accommodation totale et
+  un utilisant le modèle des sphères dures pour d'écrire l'interaction  moléculaire. On
+  peut encore remarquer que selon  \cite{Sharipov:1998}  l'écart entre les résultats du
+  modèle EBL et ceux du modèle BGK (ou S-modèle) est de l'ordre de $2 \%$.
+
+  Compte tenu de ces faibles écarts, nos résultats expérimentaux (\cite{Ewart:2007a} et
+  \cite{Ewart:2007b}  et notre modélisation \cite{Ewart:2006}) ne seront pas comparés à
+  tous les modèles cinétiques. En microcannaux   on les  comparera essentiellement avec
+  les modèles BGK ( \cite{Sharipov:1999a} et  \cite{Loyalka:1975b}) ainsi qu'avec le modèle EBL
+  (\cite{Aoki:1989}) pour les profils de vitesse.  D'autre part on se référera surtout  à
+  \cite{Porodnov:1979}  pour les écoulement en microtube.
+
+  % Ce même modèle BGK a été associé avec une accommodation quasi-diffuse à la surface
+  % est résolue par \cite{Loyalka:1975b} entre deux plaques parralèles et par
+  % \cite{Lo:1982} dans des microtubes. De plus,  la linéarisation de l'équation pour des
+  % écoulements entre deux plaques parallèles avec une accommodation totale et
+  % l'utilisation du modèle hard-sphere est résolu  par  \cite{Aoki:1989} et
+  % \cite{Hickey:1990}. La différence entre la solution du système BGK et linéarisation
+  % de l'équation de Boltzmann et de l'ordre de $2 \%$ \cite{Sharipov:1998}.
+  % \cite{Loyalka:1976} a résolu numériquement le système BGK pour des dimensions finies
+  % et une accommodation totale. La différence entre le modèle  BGK
+  % (\cite{Sharipov:1999b}) et le modèle S (S-model) (\cite{Sharipov:1999a}) pour une
+  % accommodation totale des particules à la paroi n'excède  pas $1 \%$
+  % (\cite{Sharipov:1998}) pour les microcanaux. Pour les microtubes la différence entre
+  % le S-modèle (\cite{Sharipov:1996}) et le modèle BGK (\cite{Lo:1982}) est inférieur à
+  % $2\%$ (\cite{Sharipov:1998}). Les différences entre l'équation de Boltzmann
+  % linéarisée et les deux modèles cinétiques (BGK et S-model) sont faibles, c'est
+  % pourquoi, nous utiliserons les résultats du modèle BGK (\cite{Sharipov:1999a}) et
+  % (\cite{Loyalka:1975b}) dans les microcanaux et \cite{Porodnov:1979} pour les
+  % microtubes  pour comparer nos résultats expérimentaux et ces modèles théoriques.
+
+  \subsection{Débits massiques}
+  \label{theofelix}
+
+  Dans tous les modèles présentés précédemment, on suppose que le gradient de pression
+  local ne devient pas trop élevé. Plus précisément, dans un microcanal de hauteur $H$ et
+  dans un microtube de rayon $R$, on pose :
+  \begin{eqnarray}
+    \nu_{ca} = \frac{H}{P} \frac{d P}{ d x} \ll 1, \hspace{1cm}  \nu_{tu} = \frac{R}{P}
+    \frac{d P}{ d x} \ll 1.
+    \label{The12}
+  \end{eqnarray}
+  D'après les auteurs cités au paragraphe précédent, cette hypothèse  permet la
+  résolution des équations cinétiques et le calcul du débit massique $\dot{M}_{ca}$  à
+  travers une section du microcanal  (pour une largeur standard $w$) ou du débit massique
+  $\dot{M}_{tu}$ pour une section du microtube.
+  Ici les les quantités adimensionnées correspondantes s'écrivent :
+  \begin{eqnarray}
+    \Sigma_{ca} = - \frac{\sqrt{ 2{\cal R} T}}{H w P \nu_{ca}}  \dot{M}_{ca},
+    \hspace{1cm} \Sigma_{tu} = - \frac{ \sqrt{ 2{\cal R} T}}{\pi R^2 P \nu_{tu}}  \dot{M}_{tu}.
+    \label{The10}
+  \end{eqnarray}
+  On note que lorsque le gradient de pression $\frac{d P}{d x}$ varie peu le long du
+  microdispositif  le débit massique
+  adimensioné  est alors peu influencé par ses variations. Dans ce cas ce débit dépend
+  essentiellement du  paramètre de raréfaction de l'écoulement  (\emph{i.e.},
+  à un facteur près, de l'inverse du nombre de Knudsen) :
+  \begin{eqnarray}
+    \delta = \frac{ \sqrt{\pi} }{2} \frac{H}{\lambda} , \hspace{1 cm} \delta = \frac{
+    \sqrt{\pi} }{2} \frac{R}{\lambda}.
+    \label{The11}
+  \end{eqnarray}
+  Ces débits massiques adimensionés, représentés par l'équation (\ref{The10}),  ont été
+  calculés et tabulés en fonction du paramètre de raréfaction local $\delta$ par de
+  nombreux auteurs : dans les microcanaux, on peut citer \cite{Loyalka:1975b},
+  \cite{Loyalka:1976},  \cite{Aoki:1989},  \cite{Hickey:1990}, \cite{Sharipov:1999b},
+  \cite{Sharipov:1999a} et dans les microtubes  \cite{Porodnov:1979}, \cite{Lo:1982},
+  \cite{Sharipov:1996}, \cite{Sharipov:2005}.
+
+  Dans presque tous ces travaux de recherche, le paramètre de raréfaction est supposé
+  quasi-constant le long du microdispositif.  Il faut noter que cette hypothèse
+  est beaucoup plus restrictive que les conditions (\ref{The12}) car elle implique
+  $\frac{L}{P} \frac{d P}{d x} \ll 1$. Or, dans nos conditions expérimentales, la
+  pression le long du microdispositif varie dans un rapport qui peut aller de 3 à 5.
+  Cette dernière inégalité n'est donc pas réalisée (même si (\ref{The12}) est vérifiée). Par suite
+  le paramètre de raréfaction $\delta$ n'est pas constant le long du microdispositif.
+
+  Toutefois certains auteurs \cite{Sharipov:1998} considèrent que puisque  pour un
+  microcanal ou un microtube suffisamment  long, le gradient de pression local, défini au
+  sens de  l'équation (\ref{The12}), est toujours faible quelque soit le gradient de
+  pression, il est possible d'étendre cette approche théorique au cas d'un rapport de
+  pression élevé :  il suffit pour cela
+  de prendre en compte, après-coup, la variation du paramètre de raréfaction. Se basant
+  sur les remarques qui suivent la relation (\ref{The10}) ces auteurs admettent en effet
+  que dans une section correspondant à un paramètre de raréfaction
+  local le débit adimensionné $\Sigma$ défini en (\ref{The10}) est le même que celui que
+  l'on obtiendrait pour un paramètre de raréfaction quasi-constant (et pour un $\frac{d
+  P}{d x}$ constant).
+  Nous reviendrons dans la discussion des résultats sur le degré de validité de cette
+  hypothèse. En admettant pour l'instant le point de vue de ces auteurs, on intègre  les
+  deux membre des équations
+  (\ref{The10}) le long du microdispositif. En utilisant la propriété de la conservation
+  du débit $(\dot{M})$, on en déduit les relations suivantes :
+  \begin{eqnarray}
+    G_{ca} = \frac{L \sqrt{2 {\cal R} T}}{H^2 w (P_{in} - P_{out})} \dot{M} ,
+    \hspace{1cm} G_{tu} = \frac{L \sqrt{2 {\cal R} T}}{\pi R^3(P_{in} - P_{out})} \dot{M}
+    \label{The122}
+  \end{eqnarray}
+  avec
+  \begin{eqnarray}
+    G(\delta_{in},\delta_{out}) = \frac{1}{\delta_{out} - \delta_{in}}
+    \int_{\delta_{in}}^{\delta_{out}} \Sigma (\delta) d\delta.
+    \label{The13}
+  \end{eqnarray}
+  Comme l'a fait remarquer \cite{Sharipov:1999b} on constante que $G$ est   la valeur
+  moyenne de $\Sigma $ le long du microdispositif et qu'il ne dépend plus du gradient de
+  pression local mais uniquement  de sa valeur moyenne. Les équations (\ref{The122}) et
+  (\ref{The13}) peuvent être utilisées pour calculer numériquement le débit adimensionné
+  $G(\delta_{in},\delta_{out})$ à l'aide des tables de $\Sigma(\delta)$ donné dans
+  \cite{Sharipov:1999a} où le débit adimensionné $\Sigma(\delta)$ a été obtenu par la
+  résolution des équations cinétiques BGK pour un microcanal de rapport $H/w$ variable.
+
+  Par ailleurs, pour évaluer l'influence  des interactions gaz/paroi sur le débit
+  massique, nous utiliserons les résultats donnés par le modèle cinétique BGK associé à
+  une réflexion quasi-diffuse à la paroi mis en oeuvre \cite{Loyalka:1975a} dans les
+  microcanaux et \cite{Porodnov:1979} dans les microtubes.  Dans le cas des microcanaux
+  \cite{Loyalka:1975a} considère un écoulement entre deux plaques parallèles, où les
+  débits seront donc calculés par unité de largeur. Notons enfin qu'une solution du modèle
+  cinétique BGK a été calculée dans un microcanal de rapport $H/w = 1$
+  (\cite{Loyalka:1976}), malheureusement cette  valeur est très éloignée de notre
+  rapport expérimental (0.019).
+
+  \section{Régime moléculaire libre}
+  Dans l'étude de ce dernier régime, le débit massique entre deux plaques  a été calculé
+  analytiquement par \cite{Cercignani:1963} en considérant une accommodation totale à la paroi;
+  entre les deux plaques on constate que  l'expression du débit, adimensionnée ici comme
+  en régime transitionnel, tend vers l'infini quand le nombre de Knudsen augmente
+  infiniment (\cite{Cercignani:1963}). Par contre dans un microcanal de largeur finie, le
+  débit massique, toujours adimensionné suivant (\ref{The122}),   converge vers une
+  valeur asymptotique lorsque $Kn$ tend vers l'infini; ce résultat  est obtenu par
+  \cite{Loyalka:1976} et par \cite{Sharipov:1999a} pour une réflexion diffuse à la paroi.
+  De plus pour les microtubes \cite{Sharipov:1998} ont montré que le débit adimensionné
+  converge vers une valeur asymptotique proportionnelle  au coefficient d'accommodation.
+
+  %\bibliographystyle{Classes/jmb}
+  %\bibliography{biblio}
+
+  %\end{document}

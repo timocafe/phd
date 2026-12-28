@@ -1,0 +1,37 @@
+set terminal epslatex
+set out "comp.eps"
+#set grid
+#set key box
+#set title "Argon"
+set xtics 0.025 
+#version abstract
+set size 1,0.8
+set key top right
+set logscale y
+#version presentation oral
+#set size 0.55,0.6 
+set xrange [0:0.1]
+set yrange [1E-12:1E-10]
+#set key left top
+#set label "Argon" at 0.02,-0.5
+
+set ylabel "$Q [kg/s]$" 
+set xlabel "$Kn_m$"
+
+set style line 1 lt 1 lw 1
+set style line 2 lt 1 pt 8 ps 1
+set style line 3 lt 1 pt 7 ps 1 lw 2
+set style line 4 lt 1 pt 2 ps 1 lw 2
+set style line 5 lt 1 pt 6 ps 1
+set style line 6 lt 2 lw 1
+
+#set label "$e^i_{1er} \\hspace{0.5cm} \\circ $" at 0.02,0.8
+#set label "$e^i_{2nd} \\hspace{0.45cm}\\bullet $" at 0.02,0.45
+ 
+set out "comp.eps";plot     "goutte.txt" using  1:2 title "Goutte"   linestyle 3
+set out "comp.eps";replot   "Pression.txt" using  1:2 title  "Pression"    linestyle 4
+set out "comp.eps";replot   "T2nd.txt" using  1:2 smooth csplines title  "$Q_{tu}$"     linestyle 1 w l
+
+set output
+set terminal pop
+

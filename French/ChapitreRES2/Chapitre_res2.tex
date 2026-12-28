@@ -1,0 +1,1138 @@
+\chapter{Résultats dans les microcanaux}
+\label{chapitreres2}
+
+Les résultats obtenus dans ce chapitre concernent l'écoulement de l'hélium dans un
+microcanal de grande largeur (qui sera modélisé
+en première approximation comme un écoulement entre deux plaques planes). La source des
+résultats rapportés ici est double.
+D'une part nous avons effectué des mesures de débits sur une très large gamme de Knudsen
+$[0-50]$. Pour des raisons que nous détaillons
+ci-dessous l'analyse de ces résultats expérimentaux est \emph{a priori} scindée en deux
+grandes parties. On analyse d'une part la zone
+$Kn_m \in [0-0.7]$ et l'on essaie d'en caractériser le régime (glissement et/ou
+transitionnel proche). Puis on présente le domaine $Kn_m \in [0.7-50]$
+où s'ordonnent les régimes transitionnel et moléculaire libre.
+
+La deuxième source de nos résultats est constituée par des calculs numériques de type
+DSMC dont le principe et la validation ont été exposés
+dans le chapitre \ref{ChapitreDSMC}. On obtient ainsi des indications précieuses,
+notamment  sur les profils de vitesses pour l'instant hors de portée
+de notre approche expérimentale.
+
+\section[Régime de glissement pour le microcanal expérimental]{Résultats pour l'hélium
+dans le microcanal expérimental en régime de glissement et régime transitionnel $Kn_m < 0.7$ }
+%\subsection[Canal de $9.38 \, \mu m \times 492 \, \mu m \times 9.32 \, mm $]{Canal de
+% $9.38 \, \mu m \times 492 \, \mu m \times 9.32 \, mm $}
+%\addcontentsline{toc}{section}{A \hspace{0.34cm} Régime de glissement}
+\label{ResMicroCanal}
+%\subsection{Conditions expérimentales}
+Les expériences effectuées dans le microcanal (décrit dans la table \ref{technical2} page
+\pageref{technical2}), nous ont permis d'explorer l'ensemble des régimes d'écoulements :
+du régime hydrodynamique continu au proche régime moléculaire libre. Ces expériences ont
+été menées avec un unique gaz (Hélium) pour trois rapports de pression différents (${\cal
+P} = 3,4,5$). Le résumé des conditions expérimentales est présenté dans le tableau \ref{RES2_01}.
+\begin{table}[h]
+  \begin{center}
+    \begin{tabular}{l c c  c c  c c}
+      \hline\hline
+      &\multicolumn{6}{c}{Hélium} \\
+      \hline
+      ${\cal P}_{Th}$          &\multicolumn{2}{c}{5} &\multicolumn{2}{c}{4}
+      &\multicolumn{2}{c}{3}   \\
+      \hline
+      &  $Min$   & $Max$  & $Min$   & $Max$        & $Min$   & $Max$  \\
+      \hline
+      %Mass flow rate $(10^{-13} kg/s)$           & $4.94 $ &$ 21 100 $& $5.29 $&$ 22 500
+      %  $&$ 8.16 $&$ 15 100$ \\
+      $P_{in}$ $[Pa]$                              &  60.4     & 109825.  & 65.1      &
+      115474.    & 121.2 & 96665.  \\
+      $P_{out}$  $[Pa]$                              & 12.2      & 22633.    &  15.9
+      & 29275.       &40.3    & 32654.1. \\
+      $Kn_{m}$    & 0.027  & 50.2          & 0.025     & 45.4           & 0.028 & 22.76  \\
+      $\cal{P}$$_E$             &   4.82    &  5.14        &  3.90      & 4.11
+      &2.90 & 3.06 \\
+      $\cal{P}$$_C$                          & \multicolumn{2}{c}{4.98}
+      &\multicolumn{2}{c}{ 4.01}&\multicolumn{2}{c}{ 2.98}  \\
+      \hline \hline
+    \end{tabular}
+    \caption{ Conditions expérimentales dans le microcanal. \label{RES2_01}}
+  \end{center}
+\end{table}
+L'intervalle de nombres de  Knudsen étudié est trop large ($Kn_m \in [0-50]$) pour être
+analysé en totalité avec l'approche continue. Par conséquent,
+cette intervalle a été divisé en plusieurs domaines d'études.
+
+Le premier domaine $Kn_m \in [0-0.7]$  a été analysé  suivant trois séquences :  $Kn_m
+\in [0-0.3]$, $Kn_m \in [0-0.5]$  et  $Kn_m \in [0-0.7]$.  En microcanal  on se rend
+compte que, au moins pour l'hélium, l'approximation linéaire en $Kn_m$ est suffisante
+(voir seule pertinente) jusque pour des $Kn_m$
+relativement élevés ($Kn_m =0.5$). De même pour voir l'influence de terme du second degré
+nous avons dû pousser l'analyse jusqu'à $Kn_m = 0.7$.
+
+Le second domaine est localisé dans  $Kn_m \in [0.7-50]$ il inclut un  régime
+transitionnel et le   proche régime moléculaire libre. Il sera traité avec l'aide de la
+théories cinétique dans
+un prochain paragraphe.
+\subsection{Représentation polynomiale du $1^{er}$ et $2^{nd}$ degré}
+Dans ce domaine de Knudsen, \emph{i.e.} $Kn_m \in [0-0.7]$, nous appliquons les méthodes
+d'approximations polynomiales basées sur les moindres   carrés comme on l'a fait  dans
+les microtubes (équation(\ref{RES05})). Les coefficients $A^{exp}_i$ et $B^{exp}_i$,
+obtenus par cette méthode  utilisée pour les débit expérimentaux adimensionnés
+\begin{eqnarray}
+  S_{ca} = \dot{M}_{ca} \left/ \frac{H^3 w \Delta P P_m}{12 \mu {\cal R} T L} \right.
+\end{eqnarray}
+sont présentés dans la table \ref{RES2_02}.
+\begin{table}[t]
+  \begin{center}
+    \begin{tabular}{ c  c  c  c  c c c c}
+      \hline \hline
+      $\cal P_{Th}$ &  $A_{1}^{exp}$        & $s_{r}$ & $r^2$ & $A_{2}^{exp}$ &
+      $B_{2}^{exp}$ & $s_{r}$ & $r^2 $  \\
+      \hline
+      \multicolumn{8}{c}{$ Kn_m \in [0-0.3]$}  \\
+      \hline
+      5 &$8.23 \pm 0.08$          & $0.064$  &  $0.991$    & $7.58 \pm 0.20$     & $3.42
+      \pm 0.90$    & $0.054$ & $0.994$  \\
+      4 &$8.27 \pm 0.06$          & $0.044$  & $0.996$     &  $7.87 \pm 0.18$    & $1.90
+      \pm 0.82$   & $0.030$ & $0.998$  \\
+      3 &$7.73 \pm 0.05$          & $0.015$  &  $0.998$    &  $7.40 \pm 0.12$    & $1.53
+      \pm 0.53$   & $0.025$ & $0.999$  \\
+      \hline
+      5-3&$8.15 \pm 0.05$ & 0.060 & 0.992 & $7.67 \pm 0.14$ & $2.29 \pm 0.62$ & 0.056 & 0.993 \\
+      \hline
+      \multicolumn{8}{c}{ $Kn_m  \in [0-0.5]$}  \\
+      \hline
+      5 &$8.18 \pm 0.06$       & $0.085$  &  $0.994$    & $8.23 \pm 0.20$    & $- 0.14\pm
+      0.55$  & $0.086$ & $0.994$ \\
+      4 &$8.28 \pm 0.05$          & $0.062$  &  $0.997$    &  $8.27 \pm 0.16$   & $0.04
+      \pm 0.43$   & $0.063$ & $0.997$ \\
+      3 &$7.89 \pm 0.05$          & $0.079$  &  $0.994$    &  $7.18\pm 0.21$    & $2.21
+      \pm 0.60$   & $0.061$ & $0.996$ \\
+      \hline
+      5-3 &  $8.17 \pm 0.04 $ & 0.0813 & 0.995 & $8.01 \pm 0.12$ & $0.47 \pm 0.34$ &
+      0.065 & 0.995 \\
+      \hline
+      \multicolumn{8}{c}{$ Kn_m \in [0-0.7]$}  \\
+      \hline
+      5 &$8.69 \pm 0.088$          & $0.179$  &  $0.989$     &  $7.35 \pm 0.20$     &
+      $2.80 \pm 0.39$     & $0.123$ & $0.995$ \\
+      4 &$8.48 \pm 0.053$          & $0.093$  &  $0.997$     &  $7.95 \pm 0.15$     &
+      $1.10 \pm 0.29$     & $0.079$ & $0.998$ \\
+      3 &$8.54 \pm 0.139$          & $0.200$  &  $0.989$     &  $7.18 \pm 0.29$     &
+      $2.36 \pm 0.48$     & $0.140$ & $0.995$ \\
+      \hline
+      5-3 & $8.58 \pm 0.05$ & 0.163 & 0.991 & $7.57 \pm 0.13$ & $2.02 \pm 0.24$ & 0.126 & 0.995 \\
+      \hline \hline
+    \end{tabular}
+    \caption{ Coefficients   $A^{exp}_i$ et $B^{exp}_i$ obtenus avec l'approximation
+      polynomiale du premier ($i=1$) ou
+      du second ($i=2$) degré. $s_{r_i}$ est la somme des résidus et $r_i$  est le
+    coefficient de détermination. \label{RES2_02} }
+  \end{center}
+\end{table}
+Les incertitudes sur les  coefficients sont estimées avec l'écart type provenant de la
+méthode des moindres carrés.
+
+Il est bien connu, et nous l'avons montré pour le cas des microtubes, que les effets du
+second ordre existent dans le régime de glissement et qu'ils croissent quand le nombre de
+Knudsen augmente (en deçà de 1). Pour analyser des effets du second ordre dans cette
+nouvelle géométrie, nous allons comparer d'abord  la pertinence des approximations
+polynomiales (du premier et du second degré)  sur les différents intervalles énumérés
+précédemment  en utilisant les différents outils statistiques ($s_r$ et $r^2 $) définis
+et utilisés dans le chapitre (paragraphe \ref{outilstat}, page \pageref{outilstat}).
+
+Toutefois les valeurs  de $Kn_m$ n'étant plus ici très petites devant 1 nous utilisons
+dans un premier temps les termes \guillemotleft d'approximations polynomiales du premier
+ou du second degré\guillemotright \, ou encore ceux \guillemotleft d'approximation
+linéaire \guillemotright \, et \guillemotleft d'approximation quadratique\guillemotright
+\, lorsque nous effectuons la comparaison des différentes formes du débit massique. Dans
+un deuxième temps nous nous demanderons si une telle représentation peut avoir une
+signification théorique générale dans le cadre de la modélisation du deuxième ordre du
+système d'équations continues. En d'autres termes nous verrons si cette  forme du second
+degré  peut être interprétée  comme provenant du développement à l'ordre deux de
+solutions de l'équation cinétique. \emph{A priori} ce domaine ($Kn_m \in [0-0.7]$) peut
+relever du régime de glissement et du début du régime de transition. L'analyse qui est
+faite doit aboutir à clarifier ces questions.
+
+L'analyse des coefficients statistiques présentés dans la  table \ref{RES2_02} montre
+que  les modélisations polynomiales du premier et du second degré ne sont pas vraiment
+discernables dans les intervalles de Knudsen $[0-0.3]$ et $[0-0.5]$; dès lors les
+coefficients des termes du second degré ne sont pas forcément pertinents. Par contre pour
+un intervalle de $Kn_m$ étendu à $[0-0.7]$, le coefficient de détermination $r^2$ est
+plus proche de 1 pour la modélisation du second degré. De même le coefficient $s_r$ est
+alors plus proche de 0  pour la modélisation quadratique. A partir de  cette courte
+analyse, nous pouvons dire qu'une modélisation linéaire  est suffisante  sur les
+intervalles $[0-0.3]$ et $[0-0.5]$. Sur ces intervalles  la  modélisation quadratique
+n'est pas requise pour obtenir des résultats satisfaisants et elle comporte des
+coefficients non significatifs pour le terme du second degré. Notons que sur l'intervalle
+$[0-0.5]$, le coefficient $B_{2}^{exp}$ est quasi-nul, ce qui conforte notre choix d'une
+modélisation linéaire. Au delà,  sur l'intervalle $[0-0.7]$ la modélisation du second
+degré  apparaît comme  plus pertinente au vue des coefficients $s_r$ et $r^2$; néanmoins
+se pose la question de la validité du régime de glissement pour des $Kn_m > 0.5$ et nous
+reviendrons sur ce point
+un peu plus loin.
+
+Pour étayer  l'accord entre les données expérimentales et les approximations polynomiales
+respectives du premier et second degré, tout comme dans le paragraphe \ref{outilstat}
+page \pageref{outilstat}, nous comparons les erreurs de mesures expérimentales  ($\pm 4.5
+\%$) avec l'erreur statistique des approximations : $\sqrt{\frac{1}{n-p} \sum e^2_i} /
+S^{exp}_m$, où $S^{exp}_m$ est la valeur moyenne des valeurs mesurées. On voit ainsi sur
+les intervalles de Knudsen  $[0-0.3]$ et $[0-0.5]$ que  quelque soit le degré de  la
+modélisation cette erreur statistique d'approximation est égale à $3.5 \%$. Par contre
+sur l'intervalle $[0-0.7]$,  ce rapport pour la modélisation quadratique est encore  égal
+à $3.5 \%$ alors que pour la modélisation linéaire il est supérieur à l'erreur
+expérimentale. Ces nouveaux critères  confirment la pertinence de  l'approximation du
+premier degré pour les intervalles $[0-0.3]$ et $[0-0.5]$ et celle de l'approximation du
+second degré pour l'intervalle $[0-0.7]$.
+
+Les données expérimentales adimensionnées selon l'équation (\ref{The07}) sont présentées
+sur la figure \ref{RES2_03}. Cette figure montre un léger effet quadratique lorsque l'on
+représente les débits sur une gamme de Knudsen moyen dépassant 0.5 \emph{e.g.} $Kn_m \in
+[0-0.7]$. Cet aspect graphique confirme l'analyse exposée dans les deux  paragraphes précédents.
+
+\begin{figure}
+  \centering
+  \begin{picture}(0,0)%
+    \includegraphics{He5}%
+  \end{picture}%
+  \begingroup
+  \setlength{\unitlength}{0.0200bp}%
+  \begin{picture}(18000,7019)(0,0)%
+    \put(1650,2339){\makebox(0,0)[r]{\strut{} 2}}%
+    \put(1650,3716){\makebox(0,0)[r]{\strut{} 4}}%
+    \put(1650,5093){\makebox(0,0)[r]{\strut{} 6}}%
+    \put(1650,6470){\makebox(0,0)[r]{\strut{} 8}}%
+    \put(1925,1100){\makebox(0,0){\strut{} 0}}%
+    \put(4104,1100){\makebox(0,0){\strut{} 0.1}}%
+    \put(6282,1100){\makebox(0,0){\strut{} 0.2}}%
+    \put(8461,1100){\makebox(0,0){\strut{} 0.3}}%
+    \put(10639,1100){\makebox(0,0){\strut{} 0.4}}%
+    \put(12818,1100){\makebox(0,0){\strut{} 0.5}}%
+    \put(14996,1100){\makebox(0,0){\strut{} 0.6}}%
+    \put(17175,1100){\makebox(0,0){\strut{} 0.7}}%
+    \put(550,4060){\rotatebox{90}{\makebox(0,0){\strut{}$S$}}}%
+    \put(9550,275){\makebox(0,0){\strut{}$Kn_m$}}%
+    \put(5500,5895){\makebox(0,0)[r]{\strut{}$\cal P$$=5$}}%
+    \put(5500,5345){\makebox(0,0)[r]{\strut{}$1^{er}$}}%
+    \put(5500,4795){\makebox(0,0)[r]{\strut{}$2^{nd}$}}%
+  \end{picture}%
+  \endgroup
+
+  \begin{picture}(0,0)%
+    \includegraphics{He4}%
+  \end{picture}%
+  \begingroup
+  \setlength{\unitlength}{0.0200bp}%
+  \begin{picture}(18000,7019)(0,0)%
+    \put(1650,2339){\makebox(0,0)[r]{\strut{} 2}}%
+    \put(1650,3716){\makebox(0,0)[r]{\strut{} 4}}%
+    \put(1650,5093){\makebox(0,0)[r]{\strut{} 6}}%
+    \put(1650,6470){\makebox(0,0)[r]{\strut{} 8}}%
+    \put(1925,1100){\makebox(0,0){\strut{} 0}}%
+    \put(4104,1100){\makebox(0,0){\strut{} 0.1}}%
+    \put(6282,1100){\makebox(0,0){\strut{} 0.2}}%
+    \put(8461,1100){\makebox(0,0){\strut{} 0.3}}%
+    \put(10639,1100){\makebox(0,0){\strut{} 0.4}}%
+    \put(12818,1100){\makebox(0,0){\strut{} 0.5}}%
+    \put(14996,1100){\makebox(0,0){\strut{} 0.6}}%
+    \put(17175,1100){\makebox(0,0){\strut{} 0.7}}%
+    \put(550,4060){\rotatebox{90}{\makebox(0,0){\strut{}$S$}}}%
+    \put(9550,275){\makebox(0,0){\strut{}$Kn_m$}}%
+    \put(5500,5895){\makebox(0,0)[r]{\strut{}$\cal P$$=4$}}%
+    \put(5500,5345){\makebox(0,0)[r]{\strut{}$1^{er}$}}%
+    \put(5500,4795){\makebox(0,0)[r]{\strut{}$2^{nd}$}}%
+  \end{picture}%
+  \endgroup
+
+  \begin{picture}(0,0)%
+    \includegraphics{He3}%
+  \end{picture}%
+  \begingroup
+  \setlength{\unitlength}{0.0200bp}%
+  \begin{picture}(18000,7019)(0,0)%
+    \put(1650,2339){\makebox(0,0)[r]{\strut{} 2}}%
+    \put(1650,3716){\makebox(0,0)[r]{\strut{} 4}}%
+    \put(1650,5093){\makebox(0,0)[r]{\strut{} 6}}%
+    \put(1650,6470){\makebox(0,0)[r]{\strut{} 8}}%
+    \put(1925,1100){\makebox(0,0){\strut{} 0}}%
+    \put(4104,1100){\makebox(0,0){\strut{} 0.1}}%
+    \put(6282,1100){\makebox(0,0){\strut{} 0.2}}%
+    \put(8461,1100){\makebox(0,0){\strut{} 0.3}}%
+    \put(10639,1100){\makebox(0,0){\strut{} 0.4}}%
+    \put(12818,1100){\makebox(0,0){\strut{} 0.5}}%
+    \put(14996,1100){\makebox(0,0){\strut{} 0.6}}%
+    \put(17175,1100){\makebox(0,0){\strut{} 0.7}}%
+    \put(550,4060){\rotatebox{90}{\makebox(0,0){\strut{}$S$}}}%
+    \put(9550,275){\makebox(0,0){\strut{}$Kn_m$}}%
+    \put(5500,5895){\makebox(0,0)[r]{\strut{}$\cal P$$=3$}}%
+    \put(5500,5345){\makebox(0,0)[r]{\strut{}$1^{er}$}}%
+    \put(5500,4795){\makebox(0,0)[r]{\strut{}$2^{nd}$}}%
+  \end{picture}%
+  \endgroup
+  \caption{Débits massiques adimensionnés obtenus d'après l'équation (\ref{The07}). Les
+    différents types de lignes représentent les approximations polynomiales du premier
+    degré (trait pointillé) ou second degré (trait plein). Les  différents symboles des
+    rapports de pression $\cal P$ sont : $3 \, \blacksquare$, $4 \, \Circle$, $5 \,
+  \CIRCLE$     \label{RES2_03}.}
+\end{figure}
+
+Finalement, dans nos conditions expérimentales (un écoulement d'hélium isotherme dans un
+canal parallélépipèdique pour $Kn_m \in [0-0.7]$),
+nous distinguerons deux grandes régions :
+\begin{enumerate}
+  \item Pour une gamme de Knudsen incluse dans $[0-0.5]$ : une modélisation du premier
+    degré apparaît suffisante et la modélisation quadratique n'est pas pertinente.
+    Toutefois pour ce référer explicitement au régime de glissement (qui ici serait
+    forcément du premier ordre) on préfère choisir l'intervalle plus restreint $Kn_m \in
+    [0-0.3]$. En
+    effet, comme cela a déjà  été évoqué, des valeurs maximales $Kn_m = 0.5$ peuvent
+    correspondre localement à des Knudsen proche de 1 notamment en sortie de canal :
+    cela est évidement incompatible avec un traitement continu complet du problème. Par
+    ailleurs nous verrons  dans le paragraphe \ref{DSMCRES2} que l'écart entre les
+    profils de vitesses
+    obtenus par la méthode DSMC et ceux issus de la méthode NS indique  que la valeur
+    $Kn_m = 0.3$ constitue bien  une borne supérieure pour la méthode continue.
+  \item Pour des nombres de Knudsen supérieur  à 0.5 allant ici,  jusqu'à 0.7, l'analyse
+    statistique des données a montré qu'un modèle quadratique était plus pertinent que le
+    modèle linéaire.
+    Cette approche quadratique parait intéressante sur le plan pratique car les résultats
+    que nous obtenons pour les coefficients du second ordre sont plus précis
+    que ceux proposés dans  la littérature (\cite{Maurer:2003}). Toutefois pour des
+    raisons analogues à celles données pour l'intervalle $[0-0.5]$, on ne peut garantir
+    que cette modélisation puisse être basée sur une approche continue de l'écoulement
+    complet. Par conséquent l'approche quadratique concernant le débit sur le domaine
+    $Kn_m \in [0-0.7]$ sera plutôt considérée pour l'instant comme une approche empirique
+    pouvant servir pour la conception et la réalisation de microsystèmes fonctionnant
+    dans des conditions proches de notre étude.
+\end{enumerate}
+
+\subsection{Effet du premier ordre dans le régime de glissement}
+
+En accord avec les  conclusions énoncées dans le paragraphe précédent, nous avons étudié
+d'un point de vue théorique  l'intervalle de Knudsen $[0-0.3]$
+à travers une modélisation du régime de glissement du premier ordre.  Nous estimons les
+coefficients théoriques figurant de (\ref{The07})
+à l'aide des coefficients expérimentaux  figurant dans  l'expression (\ref{The09}). Le
+coefficient $A_1$ s'exprime par :
+\begin{eqnarray}
+  A_1 = \frac{\sigma_p^{1er}}{k_\lambda} = \frac{A^{exp}_1}{6}.
+  \label{RES2irina}
+\end{eqnarray}
+Cette relation nous permet d'obtenir une estimation des coefficients de glissement
+$\sigma_p^{1er}$. Ils sont présentés dans la table \ref{RES2_04}. Comme dans les microtubes,
+en général ces résultats ne semblent pas être influencés significativement par le rapport
+de pression.
+
+\begin{table}[h]
+  \begin{center}
+    \small
+    \begin{tabular}{ l  c  c  c  c  c}
+      \hline \hline
+      \multicolumn{6}{c}{$Kn_m \in [0-0.3]$}  \\
+      \hline
+      $\cal P$ & $\alpha^{1er}_M$        &$\sigma_p^{1er}$   & $\alpha^{2nd}_M$
+      &$\sigma_p^{2nd \clubsuit }$   & $\sigma_{2p}^{2nd \clubsuit}$ \\
+      5         &$0.834 \pm 0.005$ &$1.226 \pm 0.011$ &  $0.884 \pm 0.014$ &$1.119 \pm
+      0.030$  & $0.186 \pm 0.023$ \\
+      4         & $0.841 \pm 0.004$ &$1.221 \pm 0.009$&    $0.865 \pm 0.012$  &$ 1.162
+      \pm 0.027$ & $0.107 \pm 0.046$ \\
+      3         & $0.874 \pm 0.004$ &$1.142 \pm 0.007$&    $0.896 \pm 0.009$  &$1.093 \pm
+      0.009$ & $0.091 \pm 0.031$  \\
+      \hline
+      3-5         & $0.847 \pm 0.002$ &$1.204 \pm 0.007$&    $0.878 \pm 0.009$  &$1.133
+      \pm 0.020$ & $0.129 \pm 0.034$  \\
+      \hline
+      \multicolumn{6}{c}{$Kn_m \in  [0-0.5]$}  \\
+      \hline
+      5         & $0.846 \pm 0.004$ &$1.208 \pm 0.009$ & $0.844 \pm 0.012$ &$1.215 \pm
+      0.029$  & $-0.007 \pm  0.029$\\
+      4         & $0.840 \pm 0.003$ &$1.223 \pm 0.005$ & $0.841 \pm 0.010$    &$ 1.221
+      \pm 0.023$ &  $0.002 \pm  0.024$\\
+      3         & $0.864 \pm 0.004$  &$1.165 \pm 0.008$& $0.910 \pm 0.014$    &$1.093 \pm
+      0.030$ &   $0.132 \pm 0.035$\\
+      \hline
+      3-5         & $0.847 \pm 0.003$ &$1.207 \pm 0.005$&    $0.857 \pm 0.008$  &$1.183
+      \pm 0.018$ & $0.026 \pm 0.019$  \\
+      \hline
+      \hline
+    \end{tabular}
+    \normalsize
+    \caption{Coefficients expérimentaux d'accommodations tangentiels $\alpha^i_M$ et de
+      glissement $\sigma_p^i$ en fonction de  l'ordre de la modélisation,
+      calculé à partir des données expérimentales en utilisant la relation
+      (\ref{RES2irina}) et (\ref{The011}). Les coefficients de glissement
+      $\sigma_p^{2nd}$ et $\sigma_{2p}^{2nd}$
+      sont donnés à titre indicatifs (symbole $\clubsuit$) car on a vu que  la
+      modélisation du second ordre n'est pas pertinente  sur ces intervalles de Knudsen.
+    \label{RES2_04}}
+  \end{center}
+\end{table}
+
+Nous comparons maintenant nos résultats expérimentaux avec ceux de la littérature, plus
+particulièrement avec les résultats expérimentaux de \cite{Porodonov:1974} (table
+\ref{RES2_05}). Les auteurs de cette étude ont supposé une dépendance linéaire du débit
+massique par rapport au nombre de Knudsen :  cette hypothèse se justifie ici par  le
+domaine de faibles Knudsen exploré ($Kn_m< 0.04$). Le coefficient de glissement est alors
+proportionnel aux débits massiques. Cependant, leurs conditions expérimentales sont
+différentes des nôtres sur deux autres points. Premièrement leur variation de pression
+est bien plus petite que la notre; il en va donc de même pour l'ordre de grandeur du
+gradient local de pression. Deuxièmement la rugosité des parois  n'est pas du tout la
+même  :  \cite{Porodonov:1974} utilisent comme matériaux du verre qui a deux rugosités
+différentes. La première rugosité varie entre $1-5 \, \mu m$ ce qui correspond à $1.1-5.6
+\, \%$ de la hauteur du canal, la deuxième rugosité moyenne est de $\sim 0.05 \, \mu m$
+(verre poli), \emph{i.e.} $0.055 \%$ de cette hauteur. Dans nos expériences, la rugosité
+de notre microcanal a été estimée  inférieure à $20 \, nm$, \emph{i.e.} une valeur
+relative de  $0.2 \%$  de la hauteur de microcanal. C'est  une valeur  intermédiaire par
+rapport à la rugosité  des deux surfaces  de  \cite{Porodonov:1974}. Notre valeur
+expérimentale du coefficient de glissement est bien comprise entre les deux valeurs de
+\cite{Porodonov:1974} ce qui semble confirmer l'influence de la rugosité sur les
+résultats.  En tout cas, compte tenu des différences entre les conditions expérimentales
+nos résultats peuvent être estimés comme globalement en accord
+avec ceux obtenus par \cite{Porodonov:1974}.
+
+\begin{table}
+  \begin{center}
+    \begin{tabular}{l  c c c}
+      \hline\hline
+      Coefficients                                                     & $\alpha_M$
+      &$\alpha_L$                   & $\sigma_p^{1st}$\\
+      \hline
+      \cite{Porodonov:1974}$^{**} \dagger $                         & $0.893 \pm 0.005$
+      &$0.958 \pm 0.005$ & $1.099 \pm 0.020   $ \\
+      \cite{Porodonov:1974}$^{***} \dagger $                        & $0.803 \pm 0.006$
+      &$0.862 \pm 0.006$  & $1.320 \pm 0.010   $ \\
+      \cite{Colin:2004}$^* \ddagger $  & 0.93& 0.99 & 1.02\\
+      \cite{Maurer:2003}$^* \ddagger $ & $0.87 \pm 0.03 $& $ 0.98 \pm 0.03$ & $1.06 \pm 0.07$\\
+      Nos résultats$^* \dagger $                         & $0.847 \pm 0.003$     &$0.908
+      \pm 0.003$ & $1.207 \pm 0.005$   \\
+      \cite{Cercignani:1963}$^T$                              & $ 0.886 $         &$1$
+      &  $1.016$ \\
+      \hline \hline
+    \end{tabular}
+    \caption{Coefficients théoriques et expérimentaux d'accommodations tangentiels
+      ($\alpha$) pour des écoulements l'hélium ($^*$
+        silicium, $^{**}$ verre, $^{***}$ verre poli, $^T$ valeur théorique,$\dagger$
+      modélisation premier ordre, $\ddagger$ modélisation du second ordre).  Nos résultats
+      utilisent l'ensemble des données expérimentales de la table  \ref{RES2_02} sur
+    l'intervalle de Knudsen $[0-0.3]$,  (${\cal P}=3-5$). \label{RES2_05}}
+  \end{center}
+\end{table}
+
+A partir de l'estimations des coefficients de glissement, nous pouvons déduire les
+coefficients d'accommodation  (dérivé du \guillemotleft scattering-kernel\guillemotright
+\, de Maxwell) en utilisant l'équation (\ref{The011}) de Maxwell ou la relation
+\ref{The0111} de Loyalka. Cette dernière prend en compte l'effet de la couche de Knudsen.
+Les résultats de ces calculs sont présentés dans le tableau \ref{RES2_05} et comparés
+avec différents résultats issus de la littérature. Les auteurs cités dans le tableau
+\ref{RES2_05} utilisent des techniques de mesures variées dans des microcanaux dont la
+nature des parois est différentes.  Une analyse comparée de toutes ces données sort du
+cadre de ce travail,
+néanmoins il nous a semblé intéressant de les rassembler en vue d'une analyse ultérieure
+plus poussée.
+
+Nous verrons par  la suite qu'il est aussi possible d'obtenir le coefficient
+d'accommodation avec l'aide des résultats numériques de la résolution de l'équation BGK
+(\cite{Loyalka:1975a})
+notamment pour des régimes plus raréfiés. Nous comparerons plus loin les différentes
+valeurs de $\alpha$ ainsi obtenues.
+
+\subsection{Effet du second ordre en régime de glissement  ou modélisation quadratique du
+débit $Kn_m \in [0-0.7]$?}
+Les coefficients du second ordre de l'approximation polynomiale quadratique ($A^{exp}_2$
+et $B^{exp}_2$) sont présentés dans la table \ref{RES2_02}. Les coefficients
+statistiques, montrent comme on l'a dit précédemment, que le coefficient $B^{exp}_2$
+n'est justifié que sur l'intervalle de Knudsen $[0-0.7]$. Des expériences voisines des
+nôtres  ont été effectuées par \cite{Maurer:2003} qui ont interprété leurs résultats  à
+l'aide d'une modélisation du second ordre pour des nombres de Knudsen allant jusqu'à 0.8,
+\emph{i.e.} proche de notre intervalle d'étude. Leurs résultats sont reportés dans la
+table \ref{RES2_06}.
+Tout d'abord il apparaît que leur coefficient $B^{exp}_2$ est affecté d'une très forte
+incertitude. Dans nos travaux cette erreur est plus faible que dans les résultats de
+\cite{Maurer:2003}. Malgré tout  les résultats expérimentaux respectifs  peuvent être
+considérés comme globalement en bon accord. Dans le but de pousser plus loin la
+comparaison avec ces auteurs, nous
+avons porté à titre purement indicatif des valeurs de coefficient de glissement de second
+ordre qui pour nous, compte tenu de l'analyse précédente, sont purement fictifs. Ces grandeurs
+sont affectées du symbole $\clubsuit$ dans le tableau \ref{RES2_06}.
+
+% La  comparaison des coefficients de glissement expérimentaux  et le  coefficient de
+% glissement théorique $\sigma_{2p}^{2nd}$ de \cite{Cercignani:1964} présentée dans la
+% table  \ref{RES2_06} sont différents. Ce qui peut être  expliquer par la négligence  du
+% gradient de vitesse dans la modélisation de \cite{Cercignani:1964}.
+%De plus l'effet de courbure sur les effets du second ordre, la géométrie du microcanal
+% pourrait  être assimiler à une courbure infini, les effets du second ordre sur les
+% intervalles allant jusqu'à 0.05 pourrait être du à la répartition des points. Au delà
+% sur l'intervalle $[0-0.7]$, bien que statistiquement le coefficient du second ordre
+% soit justifié, sa validité ne serait du qu'à l'intégration de points provenant du
+% régime transitionnel.
+\label{RES2_077}
+\begin{table}[h]
+  \begin{center}
+    \small
+    \begin{tabular}{l  c c c c c}
+      \hline\hline
+      Coefficients                                                     & $A^{exp}_2$
+      &$B^{exp}_2$             & $\sigma_p^{2nd \clubsuit}$ & $\sigma_{2p}^\clubsuit$ & $Kn_m$\\
+      \hline
+      \cite{Maurer:2003}          & $7.20 \pm 0.30$ & $2.76 \pm 1.2$ & $1.06 \pm 0.07$ &
+      $0.18 \pm 0.08$ & [0-0.8] \\
+      Nos résultats            &$7.57 \pm 0.13$ & $2.02 \pm 0.24$ & $1.119 \pm 0.018$ &
+      $0.133 \pm 0.007$ & [0-0.7]  \\
+      %\cite{Cercignani:1964} & - & - & 1.016 & 0.7667 & -\\
+      %\cite{Deissler:1964} & - & - & - & $0.883 (9 \pi /32)$& -\\
+      \hline \hline
+    \end{tabular}
+    \caption{Coefficients expérimentaux. Les coefficients de glissement du premier $\sigma_p^{2nd}$
+      Les coefficients de  second  $\sigma_{2nd}$  ordre sont donnés à titre purement
+      indicatif (symbole $\clubsuit$).
+      Selon notre analyse ils n'ont pas de sens de physique clairs sur ces intervalles de $Kn_m$
+    \label{RES2_06}}
+  \end{center}
+\end{table}
+\normalsize
+
+\section{Régime transitionnel et moléculaire libre}
+%\addcontentsline{toc}{section}{B \hspace{0.34cm} Régime transitionnel et moléculaire libre}
+\label{libre}
+
+\begin{figure}
+  \begin{center}
+    \begin{picture}(0,0)%
+      \includegraphics{canalHe1bis}%
+    \end{picture}%
+    \begingroup
+    \setlength{\unitlength}{0.0200bp}%
+    \begin{picture}(18000,9720)(0,0)%
+      \put(2200,1650){\makebox(0,0)[r]{\strut{} 1}}%
+      \put(2200,3530){\makebox(0,0)[r]{\strut{} 1.5}}%
+      \put(2200,5410){\makebox(0,0)[r]{\strut{} 2}}%
+      \put(2200,7290){\makebox(0,0)[r]{\strut{} 2.5}}%
+      \put(2200,9170){\makebox(0,0)[r]{\strut{} 3}}%
+      \put(2475,1100){\makebox(0,0){\strut{} 0.01}}%
+      \put(7375,1100){\makebox(0,0){\strut{} 0.1}}%
+      \put(12275,1100){\makebox(0,0){\strut{} 1}}%
+      \put(17175,1100){\makebox(0,0){\strut{} 10}}%
+      \put(550,5410){\rotatebox{90}{\makebox(0,0){\strut{}$G_{ca}$}}}%
+      \put(9825,275){\makebox(0,0){\strut{}$\delta_m$}}%
+      \put(8525,2775){\makebox(0,0)[r]{\strut{}\cite{Sharipov:1999a}}}%
+      \put(8525,2225){\makebox(0,0)[r]{\strut{}\cite{Loyalka:1975a}}}%
+    \end{picture}%
+    \endgroup
+    \caption{Débits massiques adimensionnés d'après  l'équation (\ref{The122}) dans un
+      microcanal pour trois rapports de pression
+      différents avec les courbes théoriques de \cite{Sharipov:1999a} (trait plein,
+      microcanal ,  $H/w  = 0.02$) et \cite{Loyalka:1975a}
+      (trait pointillé, plaque parallèle).     Les  différents symboles des rapports de
+      pression $\cal P$ sont : $3 \, \blacksquare$, $4 \, \Circle$, $5 \, \CIRCLE$.
+    \label{RES2_07}}
+  \end{center}
+\end{figure}
+
+Les débits massiques pour le régime transitionel et moléculaire libre sont présentés sur
+la figure \ref{RES2_07} sous une forme adimensionnée selon
+l'équation  (\ref{The12}) pour les rapports de pressions ${\cal P} = 3, 4$ et 5. Les
+résultats sont tracés en fonction du paramètre de raréfaction $\delta_m$
+de l'équation (\ref{The11}) qui est calculé avec la pression moyenne de l'expérience.  La
+comparaison des résultats obtenus pour des rapport de pression différents sous-entend
+qu'il n'y a pas d'influence  significative du rapport de pression sur les résultats, ce
+qui est généralement la cas dans le régime de glissement
+
+\begin{figure}[t!]
+  \begin{center}
+    \begin{picture}(0,0)%
+      \includegraphics{canalHe543}%
+    \end{picture}%
+    \begingroup
+    \setlength{\unitlength}{0.0200bp}%
+    \begin{picture}(18000,9720)(0,0)%
+      \put(2200,1650){\makebox(0,0)[r]{\strut{} 1}}%
+      \put(2200,3530){\makebox(0,0)[r]{\strut{} 1.5}}%
+      \put(2200,5410){\makebox(0,0)[r]{\strut{} 2}}%
+      \put(2200,7290){\makebox(0,0)[r]{\strut{} 2.5}}%
+      \put(2200,9170){\makebox(0,0)[r]{\strut{} 3}}%
+      \put(2475,1100){\makebox(0,0){\strut{} 0.01}}%
+      \put(7375,1100){\makebox(0,0){\strut{} 0.1}}%
+      \put(12275,1100){\makebox(0,0){\strut{} 1}}%
+      \put(17175,1100){\makebox(0,0){\strut{} 10}}%
+      \put(550,5410){\rotatebox{90}{\makebox(0,0){\strut{}$G_{ca}$}}}%
+      \put(9825,275){\makebox(0,0){\strut{}$\delta_m$ }}%
+      \put(7425,3325){\makebox(0,0)[r]{\strut{}$\alpha_L = 1$}}%
+      \put(7425,2775){\makebox(0,0)[r]{\strut{}$\alpha_L = 0.96$}}%
+      \put(7425,2225){\makebox(0,0)[r]{\strut{}$\alpha_L = 0.92$}}%
+    \end{picture}%
+    \endgroup
+
+    \begin{picture}(0,0)%
+      \includegraphics{canalHe5}%
+    \end{picture}%
+    \begingroup
+    \setlength{\unitlength}{0.0200bp}%
+    \begin{picture}(18000,9720)(0,0)%
+      \put(2200,1650){\makebox(0,0)[r]{\strut{} 1}}%
+      \put(2200,3530){\makebox(0,0)[r]{\strut{} 1.5}}%
+      \put(2200,5410){\makebox(0,0)[r]{\strut{} 2}}%
+      \put(2200,7290){\makebox(0,0)[r]{\strut{} 2.5}}%
+      \put(2200,9170){\makebox(0,0)[r]{\strut{} 3}}%
+      \put(2475,1100){\makebox(0,0){\strut{} 0.01}}%
+      \put(7375,1100){\makebox(0,0){\strut{} 0.1}}%
+      \put(12275,1100){\makebox(0,0){\strut{} 1}}%
+      \put(17175,1100){\makebox(0,0){\strut{} 10}}%
+      \put(550,5410){\rotatebox{90}{\makebox(0,0){\strut{}$G_{ca}$}}}%
+      \put(9825,275){\makebox(0,0){\strut{}$\delta_m$ }}%
+      \put(7425,3325){\makebox(0,0)[r]{\strut{}$\alpha_L = 1$}}%
+      \put(7425,2775){\makebox(0,0)[r]{\strut{}$\alpha_L = 0.96$}}%
+      \put(7425,2225){\makebox(0,0)[r]{\strut{}$\alpha_L = 0.92$}}%
+    \end{picture}%
+    \endgroup
+    \caption{Débits massiques adimensionnés d'après  l'équation (\ref{The122}) dans un
+      microcanal pour trois rapports de pression
+      différents avec les courbes théoriques de \cite{Loyalka:1975a} pour trois
+      coefficients d'accommodation différents.
+      Les  différents symboles des rapports de pression $\cal P$ sont : $3 \,
+      \blacksquare$, $4 \, \Circle$, $5 \, \CIRCLE$.
+    \label{RES2_08}}
+  \end{center}
+\end{figure}
+Le premier  modèle théorique  que nous utilisons pour comparer nos débits est le modèle
+cinétique BGK (\cite{Sharipov:1999a}) dont la modélisation a déjà été commentée
+dans le chapitre \ref{chapitretheorie}.
+Cet auteur a obtenu une solution numérique de l'équation BGK dans des microcanaux  pour
+différents rapports d'aspect $H/w$ et pour une accommodation complétement
+diffuse à la paroi.  Ces résultats sont disponibles sous la forme de débit
+adimensionnée  $\Sigma(\delta)$ (équation (\ref{The10})); ils nécessitent l'hypothèse
+\guillemotleft  des faibles gradient de pression adimensionné \guillemotright
+relation (\ref{The12}), ce qui est toujours vérifié dans les microconduits même si le
+gradient de pression réel est important, car le rapport $R/L \ll 1$.
+Mais par contre d'autres hypothèses explicites ou non sont plus discutables. Parmi
+celles-ci on peut relever que la forme adimensionée $\Sigma$
+est supposée ne dépendre localement que de $\delta$ \emph{e.g.} de la pression et non pas
+du gradient de pression.
+
+Pour comparer nos résultats expérimentaux obtenus  avec des  variations de pression
+importantes  dans le microcanal, nous devons d'abord les mettre sous la forme adimensionée
+(\ref{The122}). Ensuite, selon la méthode de l'auteur,  nous devons intégrer la quantité
+$\Sigma$ théorique suivant  $\delta$,
+selon l'équation (\ref{The13}), pour prendre en compte les variations du paramètre de
+raréfaction réel
+comme nous l'avons mentionné dans le paragraphe \ref{theofelix} page \pageref{theofelix}.
+Sur la figure \ref{RES2_07}, le débit massique théorique ainsi calculé est présenté  sous
+la forme $G_{ca}$ par une courbe en traits pleins. Sur cette même figure est
+représentée aussi la même forme d'expression théorique (\ref{The13})  obtenue à partir
+des résultats tabulés de  \cite{Loyalka:1975a} : précisons que
+ces résultats tabulés sont obtenus sous les mêmes hypothèses générales que le $\Sigma$ de
+\cite{Sharipov:1999a}. De plus sur la figure  \ref{RES2_07}
+le calcul théorique de \cite{Loyalka:1975a} est effectué comme celui de
+\cite{Sharipov:1999a} pour une accommodation totale à la paroi mais
+il s'en différencie par le fait qu'il modélise deux plaques parallèles.
+
+En régime de glissement et au début du régime transitionnel les différences entre les
+débits massiques adimensionnés donnés par ces deux modèles théoriques sont faibles.
+Cependant,  au cours du régime transitionnel une différence apparaît entre les résultats
+des deux approches et cette différence devient
+plus importante au début du régime moléculaire libre ($Kn_m \in [8.9 -12.7]$ ou $\delta_m
+\in [0.07-0.1]$).
+Si on les compare à ces modèles, le comportement
+de nos résultats expérimentaux peut paraître un peu surprenant :
+au cours du  régime transitionnel,  et jusqu'au  début du régime moléculaire libre ($ 0.6
+< Kn_m < [8.9 - 12.7]$, ou $ 1.5 > \delta_m > [0.07 - 0.1]$)
+les mesures obtenues pourtant dans un conduit de largeur limitée, sont plus proches de la
+courbe de \cite{Loyalka:1975a} que de celle de \cite{Sharipov:1999a}; cela semble
+indiquer que, dans le régime transitionnel,
+l'influence des parois latérales n'est pas suffisante pour  différencier  le cas $H/w =
+0.019$ (correspondant au canal réel) du cas $H/w = 0.0$ qui correspond au traitement
+théorique de \cite{Loyalka:1975a}. Mais quand le nombre de Knudsen croit dans le régime
+moléculaire libre et que $Kn_m \rightarrow \infty $ (\emph{i.e.} $\delta_m \rightarrow
+0$), le comportement
+asymptotique de la courbe théorique de \cite{Loyalka:1975a} ne correspond plus  à nos
+mesures : pour $Kn_m \in [15-50]$ \emph{i.e.} $\delta_m \in [0.17-0.06]$  nos résultats
+s'éloignent de plus en plus  de la solution de \cite{Loyalka:1975a}  pour se rapprocher
+de celle prédite par \cite{Sharipov:1999a}.
+
+En complément, pour évaluer le coefficient d'accommodation à la  paroi, nous utilisons
+des résultats complémentaires de \cite{Loyalka:1975a}  qui a donné
+numériquement les solutions  de l'équation cinétique BGK avec des conditions
+spéculaire-diffuse de Maxwell à la paroi.
+Ces résultats numériques, soumis au traitement définis par l'équation (\ref{The13}), sont
+présentés avec nos débits expérimentaux adimensionnés
+sur la figure \ref{RES2_08} pour des coefficients $\alpha_L$ variant entre 0.92 et 1.
+Cette nouvelle compariason fait ressortir deux résultats.
+
+%%%%%
+\begin{figure}[t]
+  \begin{center}
+    \begin{picture}(0,0)%
+      \includegraphics{canal_tube}%
+    \end{picture}%
+    \begingroup
+    \setlength{\unitlength}{0.0200bp}%
+    \begin{picture}(18000,9720)(0,0)%
+      \put(2200,1650){\makebox(0,0)[r]{\strut{} 1}}%
+      \put(2200,3530){\makebox(0,0)[r]{\strut{} 1.5}}%
+      \put(2200,5410){\makebox(0,0)[r]{\strut{} 2}}%
+      \put(2200,7290){\makebox(0,0)[r]{\strut{} 2.5}}%
+      \put(2200,9170){\makebox(0,0)[r]{\strut{} 3}}%
+      \put(2475,1100){\makebox(0,0){\strut{} 0.01}}%
+      \put(7375,1100){\makebox(0,0){\strut{} 0.1}}%
+      \put(12275,1100){\makebox(0,0){\strut{} 1}}%
+      \put(17175,1100){\makebox(0,0){\strut{} 10}}%
+      \put(550,5410){\rotatebox{90}{\makebox(0,0){\strut{}$G$}}}%
+      \put(9825,275){\makebox(0,0){\strut{}$\delta_m$}}%
+      \put(13475,8230){\makebox(0,0)[r]{\strut{}\cite{Porodnov:1979}}}%
+      \put(13475,7680){\makebox(0,0)[r]{\strut{}\cite{Loyalka:1975a}}}%
+      \put(13475,7130){\makebox(0,0)[r]{\strut{}microtube}}%
+      \put(13475,6580){\makebox(0,0)[r]{\strut{}microcanal}}%
+    \end{picture}%
+    \endgroup
+    \caption{Comparaisons des débits massiques d'hélium adimensionnés selon l'équation
+      (\ref{The122}) dans un microtube et un microcanal pour  ${\cal P} = 5$. Les deux
+      courbes théoriques \cite{Loyalka:1975a} et \cite{Porodnov:1979} sont tracées pour
+      le coefficient d'accommodation le mieux adapté : $\alpha_L = 0.96$ pour le microcanal
+    et $\alpha_L = 1$ pour le microtube. \label{RES2_09}}
+  \end{center}
+\end{figure}
+
+Premièrement, l'étude de  l'intervalle de Knudsen intermédiaire défini précédemment ($0.6
+< Kn_m < [8.9-12.7]$, ou $ [0.07-0.1] < \delta_m < 1.5$),  montre
+que l'influence de l'accommodation à la paroi va croissant quand le milieu devient plus
+raréfié (figure \ref{RES2_08}) : on constate en effet que l'écart entre les courbes correspondant
+à différentes accommodations augmente. De plus, d'après les commentaires précédents sur
+l'influence du rapport $H/w$
+dans le régime transitionnel (qui correspond à l'intervalle précisé ci-dessus), nos
+résultats se raccordent à \cite{Loyalka:1975a} (avec $\alpha_L < 1$), tandis que vers le
+régime moléculaire libre l'approche  de \cite{Sharipov:1999a}  (avec $\alpha_L = 1$)
+s'avère meilleure. Cela signifie aussi que lorsque la raréfaction augmente, \emph{i.e.}
+lorsque les collisions gaz/paroi deviennent  plus  importantes que les collisions
+gaz/gaz,  l'augmentation de l'influence de la  paroi sur l'écoulement passe d'abord par
+le phénomène  d'accommodation et seulement ensuite  par le rapport d'aspect et la
+géométrie des surfaces.
+
+Deuxièmement, un bon accord avec les mesures de Loyalka est trouvé pour $\alpha_L = 0.96$
+sur l'intervalle $\delta_m \in [0.1-1]$ (régime transitionnel). Ce résultat confirme
+qu'une accommodation totale à la paroi est inappropriée, tant dans le régime
+transitionnel que dans le régime de glissement. De plus, il semble indiquer, \emph{a
+priori}, que pour des écoulements isothermes d'hélium, quand une unique approche
+théorique cinétique est appliquée, un seul coefficient  d'accommodation est trouvé dans
+le régime de glissement et transitionnel : de plus la valeur de ce coefficient ($\alpha =
+0.96$) s'écarte de la valeur trouvée avec  la méthode continue en régime de glissement
+($\alpha = 0.91$) au delà de ce que semble permettre l'erreur expérimentale.
+
+Toutefois ce commentaire qui ressort d'un examen global des courbes données sur la figure
+\ref{RES2_08} doit être nuancé  à la lumière d'un examen plus
+détaillé. En effet dans la zone du transitionnel proche  on peut déceler une rupture dans
+l'allure des points expérimentaux, qui survient autour de $\delta = 1.3$
+et qui rappelle celles constatées lors de l'étude du régime transitionnel, dans le tube
+de diamètre $D = 50 \, \mu m$ (\emph{cf.} section \ref{tube_libre}).
+La présence dans cette zone de nombreux points expérimentaux  s'écartant de la courbe
+théorique au delà de la distance permise par les barres d'erreur, jette
+un doute sur la pertinence de la modélisation cinétique dans cette plage (\emph{cf.}
+l'explication  donnée à la fin de la section \ref{RES2_08}).
+Il en découle une interrogation sur le degré d'exactitude des valeurs du coefficient
+d'accommodation déduites de la méthode cinétique, dans la zone du régime
+transitionnel proche et peut être en régime de glissement.
+\hspace{-0.01cm}
+Enfin à titre de comparaison, nous  traçons  sur le même graphique (figure \ref{RES2_09})
+les débits massiques adimensionnés obtenus respectivement  dans le microcanal et dans le
+microtube de $50 \, \mu m$ de diamètre  (paragraphe \ref{tube_libre} page
+\pageref{tube_libre}). On note  sur la figure \ref{RES2_09}  que l'intersection des deux
+courbes théoriques se situe au même $\delta_m$ que l'intersection des points
+expérimentaux. Les deux courbes théoriques reproduisent aussi assez correctement le
+comportement asymptotique des débits  expérimentaux vers le régime moléculaire libre.
+
+Finalement si nous considérons à la fois l'incertitude de nos mesures, l'influence
+éventuelle de la largeur finie du microcanal, l'imperfection des différentes modélisations,
+les comparaisons entre les résultats expérimentaux et les résultats  théoriques
+rapportés peuvent être considérés comme globalement  satisfaisants,
+même si quelques écarts demeurent encore en partie inexpliqués.
+
+Pour comparer nos mesures à une approche théorique mieux adaptée il faudrait disposer
+d'un modèle cinétique  combinant
+les propriétés du modèle de  \cite{Loyalka:1975a} (\emph{i.e.} une approche paramétrée en
+$\alpha$) et celles du modèle de \cite{Sharipov:1999a}
+(\emph{i.e.} tenant compte de rapports d'aspects  non nuls $H/w$). Malheureusement, à
+notre connaissance,  le seul travail existant dans cette direction \cite{Loyalka:1976}
+concerne une valeur de $H/w = 1$, \emph{i.e.} très éloignée du rapport d'aspect de notre microcanal.
+
+\clearpage
+\section[Régime de glissement pour le microcanal \guillemotleft  numérique\guillemotright
+\,: DSMC]{Résultats dans le microcanal \guillemotleft numérique\guillemotright : calcul
+de Monte Carlo}
+\subsection{Canal de $9.38 \, \mu m \times 492 \, \mu m \times 1 \, mm $ : similitude}
+\label{DSMCRES2}
+
+Notre simulation de type Monte Carlo a deux objectifs. Premièrement, elle nous fournira
+des profils de vitesses dans tous les régimes et à ce titre
+elle contribuera à fixer les limites du régime de glissement. Deuxièmement,  elle doit
+représenter une modélisation complémentaire pour l'analyse
+du régime transitionnel dans la gamme $Kn_m \in [1-10]$. Dans les deux cas, l'idéal
+aurait été de modéliser le microcanal dans sa totalité,
+néanmoins procéder de la sorte eût été extrêmement coûteux en temps de calcul.  C'est
+pourquoi, le microcanal modélisé
+reproduit deux plaques parallèles d'une longueur égale au dixième  de la longueur
+expérimentale. La schématisation  du microcanal par deux plaques parallèles  n'est pas gênante
+car nous avons vu dans le paragraphe précédent que les effets des parois latérales ne
+devenaient importants que lorsque $Kn_m > 15$; or, ici l'utilisation de la simulation de
+Monte Carlo sera  limitée à des $Kn_m < 10$.  La longueur est  pour sa part  réduite dans
+des proportions importantes  ($1 \, mm$ au lieu de $9.39 \, mm$).  Néanmoins nous
+veillerons à ce que la longueur du canal simulé reste au minimum 10 fois supérieures au libre
+parcours moyen pour éviter d'introduire des effets de raréfaction intempestifs provenant
+de cette réduction  supplémentaire de l'espace.
+
+Comme on l'a exposé au chapitre (\ref{ChapitreDSMC}) section (\ref{similitudeDSMC}), on
+justifie cette réduction de dimension en admettant
+des principes de similituded basés sur les expressions analytiques approchées que l'on
+peut établir en régime de glissement.
+Pour étayer ce principe en régime plus raréfié on a eu recours à quelques tests
+numériques  en régime transitionnel et par ailleurs
+on s'est basé aussi sur l'analyse de (\cite{Lengrand:2006}) en régime moléculaire libre.
+
+\subsection{Profils de vitesses en régime de glissement}
+
+Pour étudier les profils de vitesses en régime de glissement $Kn_m \in [0-0.3]$, nous
+allons utiliser la \guillemotleft fonction zoom\guillemotright, que nous avons développée
+(voir chapitre \ref{ChapitreDSMC}). La fonction zoom est ici construite sur une suite
+géométrique $4^n$ avec $n \in [0:3]$ ainsi le nombre maximum de cellules pour une section
+du microcanal est de 64. Nous allons comparer les profils de DSMC avec les profils
+analytiques de  l'équation (\ref{The04444}). D'une part nous comparons les résultats des
+deux approches dans le cas idéal de l'accommodation
+totale, d'autre part  nous les comparons aussi lorsque l'on utilise le coefficient
+d'accommodation tiré de nos mesures expérimentales qui reflètent une accommodation
+partielle ($\alpha = 0.91$).
+Enfin nous estimons  l'influence du coefficient d'accommodation  du lors du passage de la
+valeur théorique $\alpha = 1$ au $\alpha = 0.91$ expérimental.
+
+\begin{figure}[t!]
+  \hspace{-0.3cm}
+  \begin{picture}(0,0)%
+    \includegraphics{profila}%
+  \end{picture}%
+  \begingroup
+  \setlength{\unitlength}{0.0200bp}%
+  \begin{picture}(10800,10800)(0,0)%
+    \put(1925,2367){\makebox(0,0)[r]{\strut{} 4}}%
+    \put(1925,3800){\makebox(0,0)[r]{\strut{} 6}}%
+    \put(1925,5233){\makebox(0,0)[r]{\strut{} 8}}%
+    \put(1925,6667){\makebox(0,0)[r]{\strut{} 10}}%
+    \put(1925,8100){\makebox(0,0)[r]{\strut{} 12}}%
+    \put(1925,9533){\makebox(0,0)[r]{\strut{} 14}}%
+    \put(2200,1100){\makebox(0,0){\strut{} 0}}%
+    \put(3755,1100){\makebox(0,0){\strut{} 0.1}}%
+    \put(5310,1100){\makebox(0,0){\strut{} 0.2}}%
+    \put(6865,1100){\makebox(0,0){\strut{} 0.3}}%
+    \put(8420,1100){\makebox(0,0){\strut{} 0.4}}%
+    \put(9975,1100){\makebox(0,0){\strut{} 0.5}}%
+  \put(2100,10700){\makebox(0,0)[l]{\strut{}a)}}%
+  \put(7000,9500){\makebox(0,0)[l]{\strut{}$Kn_m = 0.1$}}%
+  \put(550,5950){\rotatebox{90}{\makebox(0,0){\strut{}$u(y) \, [m/s]$}}}%
+  \put(6087,275){\makebox(0,0){\strut{}$y/H$}}%
+  \put(7425,3325){\makebox(0,0)[r]{\strut{}$\sigma_p = 1.016$}}%
+  \put(7425,2775){\makebox(0,0)[r]{\strut{}$\sigma_p = 0.886$}}%
+  \put(7425,2225){\makebox(0,0)[r]{\strut{}DSMC $\alpha = 1.00$}}%
+\end{picture}%
+\endgroup
+\begin{picture}(0,0)%
+  \includegraphics{profilb}%
+\end{picture}%
+\begingroup
+\setlength{\unitlength}{0.0200bp}%
+\begin{picture}(10800,10800)(0,0)%
+  \put(1925,2367){\makebox(0,0)[r]{\strut{} 4}}%
+  \put(1925,3800){\makebox(0,0)[r]{\strut{} 6}}%
+  \put(1925,5233){\makebox(0,0)[r]{\strut{} 8}}%
+  \put(1925,6667){\makebox(0,0)[r]{\strut{} 10}}%
+  \put(1925,8100){\makebox(0,0)[r]{\strut{} 12}}%
+  \put(1925,9533){\makebox(0,0)[r]{\strut{} 14}}%
+  \put(2200,1100){\makebox(0,0){\strut{} 0}}%
+  \put(3755,1100){\makebox(0,0){\strut{} 0.1}}%
+  \put(5310,1100){\makebox(0,0){\strut{} 0.2}}%
+  \put(6865,1100){\makebox(0,0){\strut{} 0.3}}%
+  \put(8420,1100){\makebox(0,0){\strut{} 0.4}}%
+  \put(9975,1100){\makebox(0,0){\strut{} 0.5}}%
+\put(2100,10700){\makebox(0,0)[l]{\strut{}b)}}%
+\put(7000,9500){\makebox(0,0)[l]{\strut{}$Kn_m = 0.1$}}%
+\put(550,5950){\rotatebox{90}{\makebox(0,0){\strut{}$u(y) \, [m/s]$}}}%
+\put(6087,275){\makebox(0,0){\strut{}$y/H$}}%
+\put(7975,3325){\makebox(0,0)[r]{\strut{}$\sigma_p = 1.204$}}%
+\put(7975,2775){\makebox(0,0)[r]{\strut{}DSMC $\alpha = 1.00$}}%
+\put(7975,2225){\makebox(0,0)[r]{\strut{}DSMC $\alpha = 0.91$}}%
+\end{picture}%
+\endgroup
+\caption{a) Profil de  vitesse en $[m/s]$ : la ligne continue provient de  l'équations
+(\ref{The04444}) avec $\sigma_p = 1.016$, la ligne en pointillée représente la même
+solution mais pour $\sigma_p = \sqrt{\pi}/2$. Les $\CIRCLE$ représentent le calcul de la
+simulation  pour $\alpha = 1$. b)  Profil de  vitesse en $[m/s]$ :  la ligne continue est
+la solution des équations continues avec $\sigma_p = 1.204$ \emph{i.e.} $\alpha = 0.91)$.
+Les $\CIRCLE$ représentent le calcul de  la simulation pour $\alpha = 1$, et les
+$\Circle$ montrent le résultat de la simulation pour $\alpha = 0.91$. Tous ces calculs
+sont effectués pour $Kn_m = 0.1128$. \label{RES2_11}}
+\end{figure}
+
+Sur la figure \ref{RES2_11}a, on a  tracé les profils correspondant à un nombre de
+Knudsen moyen légèrement  supérieur à $Kn_m = 0.1$. On peut distinguer les profils
+obtenus à partir  des équations NS  pour des conditions limites  du premier ordre avec
+deux coefficients de glissements différents obtenus tout deux
+pour une accommodation totale à la paroi ($\alpha  = 1$) : le premier $\sigma_p =
+\sqrt{\pi}/2$ est le coefficient historique obtenu par \cite{Maxwell:1878} à l'aide d'un
+bilan de quantité de mouvement
+qui néglige les effets de la couche de Knudsen,   le second  $\sigma_p = 1.016$ calculé
+par \cite{Albertoni:1963},  prend en compte   l'influence de la couche de Knudsen
+et fait autorité pour des parois complètement diffusives. Enfin on trouve aussi sur la
+figure le tracé de nos résultats numériques de DSMC pour l'accommodation totale ($\alpha = 1$).
+La comparaison entre ces différents tracés montre que  la solution analytique  théorique
+(surtout celle obtenue avec le $\sigma_p$ \cite{Albertoni:1963}) donne d'excellents résultats
+sauf dans une  zone très proche de la paroi (couche de Knudsen) dont l'épaisseur est
+estimée à $\sim  \lambda/2$ (on reviendra sur cet aspect du profil à la fin du paragraphe).
+D'autre part les expériences en microcanal présentées dans le paragraphe
+\ref{ResMicroCanal}  ont montré que,  pour ce domaine de $Kn_m$, la valeur expérimentale
+du coefficient de glissement pour un  écoulement  d'hélium était : $\sigma_p = 1.204$,
+\emph{i.e.} 0.91 pour le coefficient d'accommodation, comme nous l'avons indiqué dans
+l'introduction de ce paragraphe.
+Ces résultats ont permis de calculer le profil de vitesse analytique pour  $\sigma_p =
+1.204$.  Sur la figure \ref{RES2_11}b  ce profil analytique est comparé
+avec les profils donnés par la  modélisation DSMC :  les profils de Monte Carlo sont
+calculés d'une part à l'aide du  coefficient d'accommodation expérimental  $\alpha = 0.91$
+correspondant à nos mesures et d'autre part avec  le coefficient  $\alpha = 1$
+correspondant à une accommodation totale. On peut constater d'abord que les approches DSMC
+et continue correspondant aux mêmes $\alpha = 0.91$ sont en très bon accord sauf dans la
+couche de Knudsen. On peut constater ensuite
+que le passage entre l'accommodation totale et l'accommodation spéculaire diffuse
+($\alpha = 0.91$) a un impact sur l'ensemble  du profil de vitesses : quand le
+coefficient d'accommodation
+diminue de 1 à 0.91, on voit que  la vitesse à la paroi et la vitesse sur l'axe de
+symétrie augmentent simultanément.
+
+\begin{figure}[t!]
+\hspace{-0.3cm}
+\begin{picture}(0,0)%
+\includegraphics{profil2a}%
+\end{picture}%
+\begingroup
+\setlength{\unitlength}{0.0200bp}%
+\begin{picture}(10800,10800)(0,0)%
+\put(1925,2367){\makebox(0,0)[r]{\strut{} 4}}%
+\put(1925,3800){\makebox(0,0)[r]{\strut{} 6}}%
+\put(1925,5233){\makebox(0,0)[r]{\strut{} 8}}%
+\put(1925,6667){\makebox(0,0)[r]{\strut{} 10}}%
+\put(1925,8100){\makebox(0,0)[r]{\strut{} 12}}%
+\put(1925,9533){\makebox(0,0)[r]{\strut{} 14}}%
+\put(2200,1100){\makebox(0,0){\strut{} 0}}%
+\put(3755,1100){\makebox(0,0){\strut{} 0.1}}%
+\put(5310,1100){\makebox(0,0){\strut{} 0.2}}%
+\put(6865,1100){\makebox(0,0){\strut{} 0.3}}%
+\put(8420,1100){\makebox(0,0){\strut{} 0.4}}%
+\put(9975,1100){\makebox(0,0){\strut{} 0.5}}%
+\put(2100,10700){\makebox(0,0)[l]{\strut{}a)}}%
+\put(2700,2400){\makebox(0,0)[l]{\strut{}$Kn_m = 0.2$}}%
+\put(550,5950){\rotatebox{90}{\makebox(0,0){\strut{}$u(y) \, [m/s]$}}}%
+\put(6087,275){\makebox(0,0){\strut{}$y/H$}}%
+\put(7750,9675){\makebox(0,0)[r]{\strut{}$\sigma_p = 1.204$}}%
+\put(7750,9125){\makebox(0,0)[r]{\strut{}DSMC $\alpha = 1.00$}}%
+\put(7750,8575){\makebox(0,0)[r]{\strut{}DSMC $\alpha = 0.91$}}%
+\end{picture}%
+\endgroup
+\begin{picture}(0,0)%
+\includegraphics{profil3a}%
+\end{picture}%
+\begingroup
+\setlength{\unitlength}{0.0200bp}%
+\begin{picture}(10800,10800)(0,0)%
+\put(1925,2367){\makebox(0,0)[r]{\strut{} 4}}%
+\put(1925,3800){\makebox(0,0)[r]{\strut{} 6}}%
+\put(1925,5233){\makebox(0,0)[r]{\strut{} 8}}%
+\put(1925,6667){\makebox(0,0)[r]{\strut{} 10}}%
+\put(1925,8100){\makebox(0,0)[r]{\strut{} 12}}%
+\put(1925,9533){\makebox(0,0)[r]{\strut{} 14}}%
+\put(2200,1100){\makebox(0,0){\strut{} 0}}%
+\put(3755,1100){\makebox(0,0){\strut{} 0.1}}%
+\put(5310,1100){\makebox(0,0){\strut{} 0.2}}%
+\put(6865,1100){\makebox(0,0){\strut{} 0.3}}%
+\put(8420,1100){\makebox(0,0){\strut{} 0.4}}%
+\put(9975,1100){\makebox(0,0){\strut{} 0.5}}%
+\put(2100,10700){\makebox(0,0)[l]{\strut{}b)}}%
+\put(2700,2400){\makebox(0,0)[l]{\strut{}$Kn_m = 0.3$}}%
+\put(550,5950){\rotatebox{90}{\makebox(0,0){\strut{}$u(y) \, [m/s]$}}}%
+\put(6087,275){\makebox(0,0){\strut{}$y/H$}}%
+\put(7750,9675){\makebox(0,0)[r]{\strut{}$\sigma_p = 1.204$}}%
+\put(7750,9125){\makebox(0,0)[r]{\strut{}DSMC $\alpha = 1.00$}}%
+\put(7750,8575){\makebox(0,0)[r]{\strut{}DSMC $\alpha = 0.91$}}%
+\end{picture}%
+\endgroup
+\caption{a) Profil de  vitesse en $[m/s]$ : la ligne continue est la solution des
+équations continues (\ref{The04444}) avec $\sigma_p = 1.204$ \emph{i.e.} $\alpha = 0.91$.
+Les  $\CIRCLE$ représentent le calcul de la simulation  pour $\alpha = 1$ et les
+$\Circle$ montrent le résultat de la simulation pour $\alpha = 0.91$, les calculs sont
+effectués pour $Kn_m = 0.2256$. b)  Profil de  vitesse en $[m/s]$ :  la ligne continue
+est la solution des équations continues avec $\sigma_p = 1.204$. Les  $\Circle$ montrent
+le résultat de la simulation pour $\alpha = 0.91$,  les calculs sont effectués pour $Kn_m
+= 0.2973$.  \label{RES2_12}}
+\end{figure}
+
+On a vu sur les figures \ref{RES2_11}  que même pour un $Kn_m$ relativement faible ($\sim
+0.1$) l'adéquation entre les profils continus et les profils cinétiques (DSMC)
+ne peut se prolonger jusqu'à la paroi. Cela tient à la nature fictive de la vitesse de
+glissement $u_s$ introduite dans l'approche continue : $u_s$ ne représente pas
+la vitesse du gaz à la paroi mais la vitesse qui permet de corriger l'approche NS jusqu'à
+l'entrée de la couche de Knudsen dont l'épaisseur  est finalement négligée
+au niveau de la description macroscopique. Une évaluation de la vitesse réelle de
+glissement a été obtenue par \cite{Cercignani:1990} par la résolution de l'EBL pour le
+problème de Kramer pour une accommodation totale à la paroi.  La valeur réelle de la
+vitesse de glissement à la paroi (vitesse du gaz à la paroi) peut être exprimée en
+fonction de la vitesse fictive de glissement $u_s$ (provenant de l'équation
+(\ref{The01})) habituellement utilisée comme condition limite pour la résolution des
+équations NS.  Dans le cas d'une accommodation totale  à la paroi, \cite{Cercignani:1990}
+montre que $u_{gaz} = \frac{u_s}{\sqrt{2} \sigma_p} \sim 0.696$.  On peut donc estimer la
+vitesse réelle du gaz à la paroi à partir de la vitesse de glissement.  Dans notre cas
+pour une modélisation continue, avec $Kn_m = 0.1128$ et pour une accommodation totale à
+la paroi, la relation de Cercignani permet d'obtenir  $u_{gaz} = 3.3 \, m/s$.
+Par ailleurs dans les mêmes conditions   la simulation de Monte Carlo  nous donne une
+vitesse $u_{gaz} = 3.6 \, m/s$.
+On voit donc que par l'approche continue on peut finalement remonter à une vitesse réelle
+à la paroi assez proche de celle donnée par la simulation de Monte Carlo.
+L'information sur cette vitesse est très importante puisqu'elle est nécessaire pour
+calculer le coefficient de frottement à la paroi.
+
+Enfin sur les figures \ref{RES2_12} on a tracé les mêmes profils que sur la figure
+\ref{RES2_11}b mais pour des nombres de Knudsen plus élevés.
+Sur la figure \ref{RES2_12}a on a représenté le cas  $Kn_m = 0.2256$. On voit que les
+profils ne sont pas ici en parfait accord : le profil analytique
+sousestime la valeur de la vitesse sur l'axe  et  la surestime à la paroi : cependant ces
+différences ne dépassent guère  $5 \%$.
+Sur la figure \ref{RES2_12}b, avec l'augmentation du nombre de Knudsen ($Kn_m = 0.2973$),
+la différence entre les profils de  vitesses donnés respectivement par la solution
+analytique des équations continues  et par la simulation de Monte Carlo, augmente. Elle
+est de l'ordre de $10 \, \%$. Ce résultat indique probablement que la limite supérieure
+de validité de l'approche continue est atteinte. Nous avons tenu compte de cette
+indication pour limiter le domaine d'étude de ce régime dans les paragraphes précédents.
+
+\subsection{Régime transitionnel et moléculaire libre}
+\label{RegTranMollib}
+%\subsection{Débits massiques en le régime transitionnel et moléculaire libre}
+Nous allons à présent utiliser notre simulation pour reproduire les expériences que nous
+avons effectuées dans le microcanal pour
+un rapport de pression ${\cal P} = 3$. Dans ce paragraphe,  nous ne nous  sommes
+intéressés qu'aux débits massiques, c'est pourquoi la fonction zoom a été désactivée.
+Dans ce cas le schéma des  cellules est :  24 cellules dans le microcanal et 4 cellules
+dans chacun des réservoirs. Dans nos calculs DSMC,
+nous avons privilégié le coefficient $\alpha$ déterminé  dans le régime de glissement,
+notamment parceque la méthodologie utilisée dans ce régime
+pour déterminer le coefficient d'accommodation, nous semble plus satisfaisante que le
+contrôle visuel utilisé dans le régime transitionnel et  moléculaire libre du paragraphe \ref{libre}
+(voir aussi les remarques sur la modélisation développées par \cite{Sharipov:1999a} en
+transitionnel proche au chapitre \ref{chapitretheorie} ainsi qu'à la fin  de la section
+\ref{RegTranMollib}).
+Les résultats de cette première  comparaison sont présentés  sur la figure \ref{RES2_10}a.
+
+On voit que la coïncidence DSMC/expériences est bonne sauf peut être au voisinage du
+régime transitionnel commençant, où l'écart excède très légèrement les erreurs expérimentales.
+Mais l'aspect le plus important se trouve dans la comparaison faite sur la figure
+\ref{RES2_10}b entre le profil DSMC précédent (${\cal P} = 3$) et le profil BGK de
+\cite{Loyalka:1975a}
+qui, comme on l'a vu, optimise l'accord du modèle cinétique avec l'ensemble des points
+expérimentaux (le modèle Loyalka/Sharipov en effet est supposé ne pas dépendre de ${\cal
+P}$) pour $\alpha = 0.96$.
+On voit que l'accord entre les  deux courbes est parfait si l'on exclut les très forts
+nombres de Knudsen pour lesquels l'un et l'autre de ces modèles souffrent de ne pas tenir
+compte de la largeur limitée du microconduit.
+Dans la mesure où la courbe DSMC a vocation à représenter l'ensemble des points
+expérimentaux (il faudrait s'en assurer en testant la sensibilité de la méthode par
+rapport à ${\cal P}$),  cette comparaison  plaide   en faveur d'une valeur du
+coefficient d'accommodation $\alpha$ plus proche de 0.91 (provenant de l'étude continue)
+que de 0.96 (provenant
+de l'approche cinétique) et cela sur l'ensemble des régimes.
+
+
+
+%$\clubsuit  \clubsuit  \clubsuit $
+%Au début du régime de glissement ($\delta_m < 7$, \emph{i.e.} $ Kn_m < 0.13$ ), les
+% points expérimentaux et numériques sont en bon accord au vue des erreurs
+% expérimentales. Au delà, pour des  nombres de Knudsen plus élevés ($1 < \delta_m < 7$,
+% \emph{i.e.} $ 0.13 < Kn_m < 0.88$) les débits numérique sont supérieurs d'environ $5
+% \%$ aux débits expérimentaux. Sur la dernière partie de la courbe ($1 < \delta_m < 0.1$
+% ,\emph{i.e.} $ 0.88 < Kn_m < 8.86$), les deux jeux de données sont en meilleur accord.
+% Cette première analyse avec celle faite dans les paragraphes précédent  montrerait que
+% l'accommodation n'est pas constante dans tous les régimes. Cela dit, la prudence
+% s'impose car la différence excède au maximum $5 \%$. La conclusion de cette dernière
+% figure est que le coefficient d'accommodation  est constant sur l'ensemble des régimes
+% d'écoulements d'hélium, sauf, peut être,dans la zone du régime de glissement et du
+% début de régime transitionnel ou la différence  entre le débit mesuré et le débit
+% modélisé avec la méthode de Monte Carlo avec le
+%coefficient d'accommodation expérimentale dépasse $5 \, \%$. On peut donc utiliser
+% l'opérateur classique \guillemotleft scatteing kernel\guillemotright \, maxwellien pour modéliser
+%l'ensemble des régimes d'écoulements.
+
+\begin{figure}[t!]
+\begin{center}
+\begin{picture}(0,0)%
+\includegraphics{DSMC11}%
+\end{picture}%
+\begingroup
+\setlength{\unitlength}{0.0200bp}%
+\begin{picture}(18000,9720)(0,0)%
+\put(2200,1650){\makebox(0,0)[r]{\strut{} 1}}%
+\put(2200,3530){\makebox(0,0)[r]{\strut{} 1.5}}%
+\put(2200,5410){\makebox(0,0)[r]{\strut{} 2}}%
+\put(2200,7290){\makebox(0,0)[r]{\strut{} 2.5}}%
+\put(2200,9170){\makebox(0,0)[r]{\strut{} 3}}%
+\put(2475,1100){\makebox(0,0){\strut{} 0.1}}%
+\put(9825,1100){\makebox(0,0){\strut{} 1}}%
+\put(17175,1100){\makebox(0,0){\strut{} 10}}%
+\put(550,5410){\rotatebox{90}{\makebox(0,0){\strut{}$G$}}}%
+\put(9825,275){\makebox(0,0){\strut{}$\delta_m$ }}%
+\put(8250,8595){\makebox(0,0)[r]{\strut{}${\cal{P}} = 3$}}%
+\put(8250,8045){\makebox(0,0)[r]{\strut{}DSMC $\alpha = 0.91$}}%
+\put(2900,9700){\makebox(0,0)[r]{a)}}%
+\end{picture}%
+\endgroup
+
+\begin{picture}(0,0)%
+\includegraphics{DSMC22}%
+\end{picture}%
+\begingroup
+\setlength{\unitlength}{0.0200bp}%
+\begin{picture}(18000,9720)(0,0)%
+\put(2200,1650){\makebox(0,0)[r]{\strut{} 1}}%
+\put(2200,3530){\makebox(0,0)[r]{\strut{} 1.5}}%
+\put(2200,5410){\makebox(0,0)[r]{\strut{} 2}}%
+\put(2200,7290){\makebox(0,0)[r]{\strut{} 2.5}}%
+\put(2200,9170){\makebox(0,0)[r]{\strut{} 3}}%
+\put(2475,1100){\makebox(0,0){\strut{} 0.1}}%
+\put(9825,1100){\makebox(0,0){\strut{} 1}}%
+\put(17175,1100){\makebox(0,0){\strut{} 10}}%
+\put(550,5410){\rotatebox{90}{\makebox(0,0){\strut{}$G$}}}%
+\put(9825,275){\makebox(0,0){\strut{}$\delta_m$ }}%
+\put(9075,8595){\makebox(0,0)[r]{\strut{}${\cal{P}} = 5, 4$ \textit{\&} 3}}%
+\put(9075,8045){\makebox(0,0)[r]{\strut{}DSMC $\alpha = 0.91$, ${\cal{P}} = 3$}}%
+\put(9075,7495){\makebox(0,0)[r]{\strut{}Loyalka $\alpha = 1.00$}}%
+\put(9075,6945){\makebox(0,0)[r]{\strut{}Loyalka $\alpha = 0.96$}}%
+\put(9075,6395){\makebox(0,0)[r]{\strut{}Loyalka $\alpha = 0.92$}}%
+\put(2900,9700){\makebox(0,0)[r]{b)}}%
+\end{picture}%
+\endgroup
+\caption{Débis massiques expérimentaux, numériques et théoriques, normalisés selon
+l'équation  (\ref{The12})  pour des rapports de pression différents ${\cal P}$ = 3, 4
+\textit{\&} 5. \label{RES2_10}}
+\end{center}
+\end{figure}
+
+%Une autre analyse intéressante consiste à  comparer les résultats des simulations DSMC
+% avec les solutions numériques de l'équation cinétique BGK obtenues avec des conditions
+% spéculaires diffuses à la paroi (\cite{Loyalka:1975a}). La géométrie considérée par
+% \cite{Loyalka:1975a} est la même que dans notre simulation Monte Carlo :  un écoulement
+%entre deux plaques parallèles infinies. Les résultats de cette comparaison sont
+% présentées sur la  figure \ref{RES2_10}. Les différences  entre les débits obtenus par la méthode
+%de Monte Carlo avec le coefficient d'accommodation expérimentale $\alpha = 0.91$ et les
+% résultats numériques de la résolution de l'équation BGK avec $\alpha = 0.96$ n'excède
+%pas $5 \,  \%$ sur quasiment toute  la courbe.
+%$\clubsuit  \clubsuit  \clubsuit $
+
+%Les résultats de la simulation DSMC ne sont pas sur la courbe théorique la plus adaptée
+% ($\alpha = 0.92$) mais sur celle où $\alpha = 0.96$ à l'exception des points disposés
+% vers le régime moléculaire libre ($0.3 < \delta_m $, \emph{i.e.} $Kn_m > 3$)  où ils se
+% rapprochent de $\alpha = 1$. Les différences n'excèdent pas $5\%$ sur quasiment tout la
+% courbe, seul les derniers points sont éloignés d'environ $8 \%$.
+
+Finalement notre simulation DSMC est un outil performant pour modéliser nos résultats
+concernant le débit massique et surtout pour calculer les profils de vitesse. La fonction zoom
+est un outil puissant qui permet d'obtenir ces profils  tout en diminuant
+considérablement  le temps de calcul.  La comparaison des profils de vitesse a montré
+toute l'importance  de la loi de réflexion sur la surface solide et du degré
+d'accommodation du gaz à la paroi.

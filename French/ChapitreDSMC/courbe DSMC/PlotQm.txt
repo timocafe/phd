@@ -1,0 +1,28 @@
+set terminal epslatex
+#set grid
+#set key box
+set size 1,0.9
+#set logscale x
+#set xrange [0.01:100]
+#set yrange [0:6]
+set ytics 1E-012
+set xtics 0.0002
+set key right top
+set ylabel "$Q_m [kg/s]$"
+set xlabel "$t [s]$"
+
+set style line 1 lt 1 lw 1
+set style line 2 lt 1 pt 8 ps 1
+set style line 3 lt 1 pt 7 ps 1
+set style line 4 lt 1 pt 2 ps 1
+set style line 5 lt 1 pt 6 ps 1
+set style line 6 lt 2 lw 1
+
+set out "DebitQ.eps";plot     "Debit.txt"   using  1:2   title "$Q_{m_{in}} $"  linestyle 1 w l
+set out "DebitQ.eps";replot   "Debit.txt"   using  1:3   title "$Q_{m_{out}}$"  linestyle 6 w l
+
+
+
+set output
+set terminal pop
+
